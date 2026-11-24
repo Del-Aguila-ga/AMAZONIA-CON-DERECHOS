@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
+import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle, IconSparkles } from './Icons';
 
 export default function Header({ onQuickExit }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,16 +68,21 @@ export default function Header({ onQuickExit }) {
               </a>
             </li>
             <li>
-              <a href="#derechos" onClick={() => setMenuOpen(false)}>Conoce tus Derechos</a>
+              <a href="#juego" className="nav-game-link" onClick={() => setMenuOpen(false)}>
+                🎮 Minijuego Interactivo
+              </a>
             </li>
             <li>
-              <a href="#mapa" onClick={() => setMenuOpen(false)}>Mapa de Desigualdades</a>
+              <a href="#derechos" onClick={() => setMenuOpen(false)}>Derechos</a>
+            </li>
+            <li>
+              <a href="#mapa" onClick={() => setMenuOpen(false)}>Mapa Desigualdades</a>
             </li>
             <li>
               <a href="#historias" onClick={() => setMenuOpen(false)}>Historias</a>
             </li>
             <li>
-              <a href="#ayuda" onClick={() => setMenuOpen(false)}>Dónde Recibir Ayuda</a>
+              <a href="#ayuda" onClick={() => setMenuOpen(false)}>Ayuda Urgente</a>
             </li>
             <li>
               <a href="#propuestas" onClick={() => setMenuOpen(false)}>Propuestas</a>
