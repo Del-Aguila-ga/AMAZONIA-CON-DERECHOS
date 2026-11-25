@@ -4161,3 +4161,730 @@ html, body, *, *::before, *::after {
   letter-spacing: 0.08em;
   color: #a7f3d0;
 }
+
+/* ===================================================
+   ANIMACIÓN DEL CURSOR AL HACER CLIC EN BOTONES
+   =================================================== */
+
+.girl-action-wrapper {
+  transition: transform 0.15s ease-out;
+  transform-origin: 12px 10px;
+}
+
+.girl-action-wrapper.is-clicking {
+  animation: girl-joyful-jump 0.36s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes girl-joyful-jump {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.32) translateY(-14px) rotate(-14deg);
+    filter: drop-shadow(0 0 10px #fde047) brightness(1.2);
+  }
+  70% {
+    transform: scale(1.15) translateY(-6px) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+/* ===================================================
+   OPTIMIZACIÓN RESPONSIVA Y REDIMENSIÓN PARA CELULARES
+   =================================================== */
+
+/* En dispositivos táctiles (smartphones), permitir interacción táctil nativa */
+@media (pointer: coarse) {
+  html, body, *, *::before, *::after, button, a, input, select, textarea {
+    cursor: auto !important;
+  }
+  .indigenous-cursor-container {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Contenedores y secciones */
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-padding {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Header y navegación móvil */
+  .emergency-ribbon {
+    font-size: 0.75rem;
+    padding: 6px 0;
+  }
+
+  .ribbon-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ribbon-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand-logo {
+    gap: 10px;
+  }
+
+  .logo-badge {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-title {
+    font-size: 0.96rem;
+  }
+
+  .logo-subtitle {
+    font-size: 0.68rem;
+  }
+
+  /* Hero Section en celular */
+  .hero-section {
+    padding: 40px 0 52px;
+  }
+
+  .hero-badge {
+    font-size: 0.72rem;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.22;
+    margin-bottom: 14px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 0.92rem;
+  }
+
+  /* Fotografía del Hero en celular */
+  .hero-photo-showcase {
+    margin-bottom: 28px;
+  }
+
+  .hero-loreto-image {
+    height: 220px;
+  }
+
+  .photo-overlay-badge {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    top: 10px;
+    left: 10px;
+  }
+
+  .photo-caption-bar {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .caption-text {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  /* Métricas del Hero en celular */
+  .hero-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-val {
+    font-size: 1.9rem;
+  }
+
+  .metric-title {
+    font-size: 0.88rem;
+  }
+
+  .metric-note {
+    font-size: 0.78rem;
+  }
+
+  .metric-source-badge {
+    font-size: 0.68rem;
+  }
+
+  /* Pobreza Multidimensional */
+  .tab-pills-wrapper {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tab-pill {
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .multidimensional-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dimension-btn {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .dim-btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dim-btn-text strong {
+    font-size: 0.88rem;
+  }
+
+  .dimension-detail-card {
+    padding: 20px 16px;
+  }
+
+  .detail-title {
+    font-size: 1.35rem;
+  }
+
+  .detail-stat-box {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+  }
+
+  .detail-item {
+    font-size: 0.88rem;
+  }
+
+  .comparator-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .comp-card {
+    padding: 20px 16px;
+  }
+
+  /* Fuentes Confiables */
+  .sources-official-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .source-card-header {
+    padding: 18px 16px 12px;
+  }
+
+  .source-institution-title {
+    font-size: 1rem;
+  }
+
+  .source-card-body {
+    padding: 0 16px 12px;
+  }
+
+  .source-card-footer {
+    padding: 10px 16px;
+  }
+
+  .sources-guarantee-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  /* Condorcanqui */
+  .case-spotlight-ribbon {
+    font-size: 0.72rem;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+  }
+
+  .condorcanqui-metrics-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .case-metric-box {
+    padding: 14px 10px;
+  }
+
+  .case-metric-number {
+    font-size: 1.7rem;
+  }
+
+  .case-metric-label {
+    font-size: 0.74rem;
+  }
+
+  .case-content-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .demands-box {
+    padding: 20px 16px;
+  }
+
+  .demands-header h3 {
+    font-size: 1.25rem;
+  }
+
+  .demand-item {
+    font-size: 0.85rem;
+  }
+
+  .case-action-callout {
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .callout-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .callout-actions .btn {
+    width: 100%;
+  }
+
+  /* Minijuego en celular */
+  .game-stage-wrapper {
+    padding: 12px;
+  }
+
+  .game-stats-header {
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .stat-pill {
+    padding: 6px 10px;
+  }
+
+  .stat-pill .lbl {
+    font-size: 0.65rem;
+  }
+
+  .stat-pill .val {
+    font-size: 1.15rem;
+  }
+
+  .game-river-arena {
+    height: 360px;
+  }
+
+  .game-overlay-card {
+    padding: 16px 12px;
+  }
+
+  .game-overlay-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .game-overlay-card p {
+    font-size: 0.82rem;
+  }
+
+  .game-legend-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .legend-item {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* Derechos */
+  .search-input-wrapper {
+    max-width: 100%;
+  }
+
+  .search-field {
+    padding: 10px 36px 10px 38px;
+    font-size: 0.88rem;
+  }
+
+  .chip-btn {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+
+  .right-card-header {
+    padding: 16px;
+  }
+
+  .right-title {
+    font-size: 1.1rem;
+  }
+
+  .right-card-body {
+    padding: 0 16px 18px;
+  }
+
+  .right-intro-text {
+    font-size: 0.92rem;
+    padding: 12px 0;
+  }
+
+  .right-rules-box {
+    padding: 14px;
+  }
+
+  /* Mapa de Desigualdades */
+  .map-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .metric-toggle-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .metric-toggle-btn {
+    width: 100%;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+
+  .region-filter-group {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .map-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .provinces-cards-list {
+    padding: 16px;
+  }
+
+  .provinces-scroll-area {
+    max-height: 320px;
+  }
+
+  .inspector-card {
+    padding: 20px 16px;
+  }
+
+  .inspector-title {
+    font-size: 1.5rem;
+  }
+
+  .inspector-kpis {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-box {
+    padding: 12px 8px;
+  }
+
+  .kpi-val {
+    font-size: 1.4rem;
+  }
+
+  .inspector-details-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .map-methodology-footer {
+    padding: 16px 14px;
+  }
+
+  .methodology-sources-pills {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Historias */
+  .stories-container-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .story-tab-card {
+    padding: 14px;
+  }
+
+  .story-featured-card {
+    padding: 20px 16px;
+  }
+
+  .featured-title {
+    font-size: 1.45rem;
+  }
+
+  .featured-quote {
+    padding: 14px 16px;
+  }
+
+  .featured-quote p {
+    font-size: 0.98rem;
+  }
+
+  .featured-body-text p {
+    font-size: 0.92rem;
+  }
+
+  /* Ayuda y Hotlines */
+  .emergency-hotlines-banner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hotline-card {
+    padding: 18px 16px;
+  }
+
+  .hotline-details h3 {
+    font-size: 1.45rem;
+  }
+
+  .help-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Propuestas */
+  .proposals-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .proposal-card {
+    padding: 20px 16px;
+  }
+
+  .add-proposal-container {
+    padding: 20px 16px;
+  }
+
+  .add-proposal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .form-row-two {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .form-submit-row .btn {
+    width: 100%;
+  }
+
+  /* Registro y Carnet */
+  .registry-nav-tabs {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reg-tab-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+  }
+
+  .registry-filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .dropdowns-row {
+    flex-direction: column;
+  }
+
+  .select-wrap {
+    width: 100%;
+  }
+
+  .select-wrap select {
+    width: 100%;
+  }
+
+  .orgs-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .org-card {
+    padding: 20px 16px;
+  }
+
+  .form-card-wrapper {
+    padding: 20px 16px;
+  }
+
+  .form-header-box h3 {
+    font-size: 1.4rem;
+  }
+
+  .form-grid-two {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .credential-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .credential-instructions h3 {
+    font-size: 1.45rem;
+  }
+
+  .credential-actions-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .credential-actions-btns .btn {
+    width: 100%;
+  }
+
+  .id-card-body {
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .id-card-footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 48px 0 28px;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  /* Botones flotantes móviles */
+  .scroll-top-widget-always {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .scroll-top-arrow-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .arrow-up-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .arrow-btn-text {
+    font-size: 0.55rem;
+  }
+
+  .glitter-control-widget {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .glitter-toggle-btn {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+}

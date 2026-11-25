@@ -7,7 +7,8 @@ import {
   IconAlertCircle, 
   IconFilter, 
   IconScale, 
-  IconUsers 
+  IconUsers,
+  IconCheckCircle2 
 } from './Icons';
 
 export default function InequalityMap() {
@@ -16,9 +17,24 @@ export default function InequalityMap() {
   const [filterRegion, setFilterRegion] = useState('all');
 
   const metrics = [
-    { id: 'pobrezaMultidimensional', label: 'Pobreza Multidimensional (%)', unit: '%' },
-    { id: 'sinAguaPotable', label: 'Sin Agua Potable de Red (%)', unit: '%' },
-    { id: 'anemiaInfantil', label: 'Anemia en Menores de 3 años (%)', unit: '%' },
+    { 
+      id: 'pobrezaMultidimensional', 
+      label: 'Pobreza Multidimensional (%)', 
+      unit: '%',
+      source: 'INEI - Encuesta Nacional de Hogares (ENAHO) / Informe Técnico de Pobreza Multidimensional'
+    },
+    { 
+      id: 'sinAguaPotable', 
+      label: 'Sin Agua Potable de Red (%)', 
+      unit: '%',
+      source: 'SUNASS / Programa Nacional de Saneamiento Rural (PNSR) & Censo Nacional INEI'
+    },
+    { 
+      id: 'anemiaInfantil', 
+      label: 'Anemia en Menores de 3 años (%)', 
+      unit: '%',
+      source: 'INEI - Encuesta Demográfica y de Salud Familiar (ENDES 2023-2024)'
+    },
   ];
 
   const filteredProvinces = PROVINCES_DATA.filter((p) => {
@@ -26,11 +42,13 @@ export default function InequalityMap() {
     return p.region === filterRegion;
   });
 
+  const activeMetricObj = metrics.find(m => m.id === selectedMetric) || metrics[0];
+
   return (
     <section id="mapa" className="section-padding">
       <div className="container">
         <div className="section-header text-center">
-          <span className="section-kicker">OBSERVATORIO TERRITORIAL</span>
+          <span className="section-kicker">OBSERVATORIO TERRITORIAL DE LORETO</span>
           <h2 className="section-title">Mapa de Desigualdades Amazónicas</h2>
           <p className="section-subtitle">
             Compara la realidad de las 8 provincias de Loreto y la provincia de Condorcanqui (Amazonas). 
@@ -61,11 +79,19 @@ export default function InequalityMap() {
               onChange={(e) => setFilterRegion(e.target.value)}
               className="region-select"
             >
-              <option value="all">Todas las Regiones (Loreto + Amazonas)</option>
+              <option value="all">Todas las Regiones (Loreto + Condorcanqui)</option>
               <option value="Loreto">Solo Provincias de Loreto (8)</option>
               <option value="Amazonas">Solo Condorcanqui (Amazonas)</option>
             </select>
           </div>
+        </div>
+
+        {/* ACTIVE METRIC OFFICIAL SOURCE PILL */}
+        <div className="map-active-source-banner">
+          <span className="source-label-icon">📋</span>
+          <span>
+            <strong>Fuente oficial de este indicador ({activeMetricObj.label}):</strong> {activeMetricObj.source}
+          </span>
         </div>
 
         {/* Interactive Dashboard Grid */}
@@ -73,7 +99,7 @@ export default function InequalityMap() {
           {/* Provinces Comparative Cards List */}
           <div className="provinces-cards-list">
             <div className="list-heading">
-              <span>Provincias Amazónicas ({filteredProvinces.length})</span>
+              <span>Provincias Evaluadas ({filteredProvinces.length})</span>
               <span className="sub">Haz clic para ver el diagnóstico territorial</span>
             </div>
 
@@ -106,7 +132,7 @@ export default function InequalityMap() {
 
                     <div className="item-metric-row">
                       <span className="metric-name-txt">
-                        {metrics.find(m => m.id === selectedMetric)?.label}:
+                        {activeMetricObj.label}:
                       </span>
                       <strong className="metric-number-txt" style={{ color: barColor }}>
                         {metricValue}%
@@ -141,7 +167,7 @@ export default function InequalityMap() {
               <div className="inspector-card">
                 <div className="inspector-header">
                   <div className="header-meta">
-                    <span className="inspector-region-tag">{selectedProvince.region} • Frontera Amazónica</span>
+                    <span className="inspector-region-tag">{selectedProvince.region} • Cuenca Amazónica</span>
                     <h3 className="inspector-title">{selectedProvince.name}</h3>
                   </div>
                   <span className="inspector-status-badge">
@@ -153,18 +179,22 @@ export default function InequalityMap() {
                   <div className="kpi-box">
                     <span className="kpi-val red">{selectedProvince.pobrezaMultidimensional}%</span>
                     <span className="kpi-lbl">Pobreza Multidimensional</span>
+                    <span className="kpi-source-note">Fuente: INEI - ENAHO</span>
                   </div>
                   <div className="kpi-box">
                     <span className="kpi-val blue">{selectedProvince.sinAguaPotable}%</span>
                     <span className="kpi-lbl">Sin Red de Agua</span>
+                    <span className="kpi-source-note">Fuente: SUNASS / PNSR</span>
                   </div>
                   <div className="kpi-box">
                     <span className="kpi-val amber">{selectedProvince.anemiaInfantil}%</span>
                     <span className="kpi-lbl">Anemia Infantil</span>
+                    <span className="kpi-source-note">Fuente: INEI - ENDES</span>
                   </div>
                   <div className="kpi-box">
                     <span className="kpi-val orange">{selectedProvince.embarazoAdolescente}</span>
                     <span className="kpi-lbl">Embarazo Adolescente</span>
+                    <span className="kpi-source-note">Fuente: MINSA / MCLCP</span>
                   </div>
                 </div>
 
@@ -192,6 +222,7 @@ export default function InequalityMap() {
                     <span className="field-lbl">🩸 Situación de VIH y Salud Sexual:</span>
                     <div className="vih-alert-callout">
                       {selectedProvince.vihAlarm}
+                      <small className="vih-source-caption">Fuente: CDC Perú / MINSA - Vigilancia Epidemiológica</small>
                     </div>
                   </div>
                 </div>
@@ -210,6 +241,28 @@ export default function InequalityMap() {
                 <p>Selecciona una provincia para ver el diagnóstico territorial.</p>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* METHODOLOGICAL SOURCES FOOTER BANNER FOR THE MAP */}
+        <div className="map-methodology-footer">
+          <div className="methodology-title">
+            <IconScale size={18} />
+            <strong>Fuentes institucionales certificadas del Mapa de Desigualdades:</strong>
+          </div>
+          <div className="methodology-sources-pills">
+            <span className="method-pill">
+              <strong>Pobreza Multidimensional:</strong> INEI - Encuesta Nacional de Hogares (ENAHO)
+            </span>
+            <span className="method-pill">
+              <strong>Agua Potable y Saneamiento:</strong> SUNASS y Programa Nacional de Saneamiento Rural (PNSR)
+            </span>
+            <span className="method-pill">
+              <strong>Anemia Infantil:</strong> INEI - Encuesta Demográfica y de Salud Familiar (ENDES)
+            </span>
+            <span className="method-pill">
+              <strong>VIH y Salud Sexual:</strong> CDC Perú / DIRESA Loreto y DIRESA Amazonas
+            </span>
           </div>
         </div>
       </div>
