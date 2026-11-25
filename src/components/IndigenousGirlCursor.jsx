@@ -5,7 +5,6 @@ export default function IndigenousGirlCursor() {
   const [isClicking, setIsClicking] = useState(false);
   const [isOverGame, setIsOverGame] = useState(false);
   const [particles, setParticles] = useState([]);
-  const [showScrollTop, setShowScrollTop] = useState(false);
   const particleIdRef = useRef(0);
 
   useEffect(() => {
@@ -15,19 +14,22 @@ export default function IndigenousGirlCursor() {
       const { clientX, clientY } = e;
       setPos({ x: clientX, y: clientY });
 
-      // Check if mouse is hovering over the interactive game arena
-      const elementUnder = document.elementFromPoint(clientX, clientY);
-      const overGame = !!elementUnder?.closest('#juego, .game-river-arena, .game-stage-wrapper');
+      // Detect if mouse is over interactive game
+      const target = e.target;
+      const overGame = !!(target && (
+        target.closest('#juego') || 
+        target.closest('.game-river-arena') || 
+        target.closest('.game-stage-wrapper')
+      ));
       setIsOverGame(overGame);
 
-      // If hovering over game, don't spawn trail particles
       if (overGame) return;
 
-      // Spawn subtle glowing trail particles periodically
+      // Spawn subtle glowing trail particles
       if (!throttleTimer) {
         throttleTimer = setTimeout(() => {
           throttleTimer = null;
-        }, 60);
+        }, 55);
 
         const newParticle = {
           id: particleIdRef.current++,
@@ -37,31 +39,21 @@ export default function IndigenousGirlCursor() {
           size: Math.random() * 8 + 12,
         };
 
-        setParticles((prev) => [...prev.slice(-12), newParticle]);
+        setParticles((prev) => [...prev.slice(-10), newParticle]);
       }
     };
 
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
 
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -70,7 +62,7 @@ export default function IndigenousGirlCursor() {
     if (particles.length === 0) return;
     const timer = setTimeout(() => {
       setParticles((prev) => prev.slice(1));
-    }, 600);
+    }, 550);
     return () => clearTimeout(timer);
   }, [particles]);
 
@@ -80,31 +72,34 @@ export default function IndigenousGirlCursor() {
 
   return (
     <>
-      {/* Floating Button with Arrow Pointing Upwards (Scroll to Top) */}
-      <div className={`scroll-top-widget ${showScrollTop ? 'visible' : ''}`}>
+      {/* ALWAYS VISIBLE BUTTON WITH ARROW POINTING UPWARDS (Scroll to top) */}
+      <div className="scroll-top-widget-always">
         <button
           type="button"
-          className="scroll-top-btn"
+          className="scroll-top-arrow-btn"
           onClick={scrollToTop}
-          title="Volver hacia arriba"
+          title="Volver hacia arriba (Inicio)"
           aria-label="Volver hacia arriba"
         >
           <svg
-            width="22"
-            height="22"
+            width="26"
+            height="26"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="3"
+            strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            className="arrow-up-icon"
           >
-            <path d="m18 15-6-6-6 6" />
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
           </svg>
+          <span className="arrow-btn-text">SUBIR</span>
         </button>
       </div>
 
-      {/* Indigenous Girl Cursor Sprite (Hidden automatically when hovering over interactive game) */}
+      {/* Indigenous Girl Cursor Sprite (Completely hidden when hovering over the interactive game) */}
       {!isOverGame && (
         <div className="indigenous-cursor-container" aria-hidden="true">
           {/* Sparkle and Leaf Particles */}
@@ -129,7 +124,7 @@ export default function IndigenousGirlCursor() {
               transform: `translate3d(${pos.x - 12}px, ${pos.y - 10}px, 0)`,
             }}
           >
-            {/* SVG Illustration of Indigenous Amazonian Girl (Awajun/Wampis aesthetic) */}
+            {/* SVG Illustration of Indigenous Amazonian Girl */}
             <svg
               width="46"
               height="50"
@@ -138,9 +133,9 @@ export default function IndigenousGirlCursor() {
               xmlns="http://www.w3.org/2000/svg"
               className="girl-svg"
             >
-              {/* Magic Pointer Sparkle at finger tip / pointer point */}
-              <circle cx="12" cy="10" r="4" fill="#FFE066" className="pointer-glow" />
-              <circle cx="12" cy="10" r="2" fill="#FFFFFF" />
+              {/* Pointer Tip Sparkle */}
+              <circle cx="12" cy="10" r="4.5" fill="#FFE066" className="pointer-glow" />
+              <circle cx="12" cy="10" r="2.2" fill="#FFFFFF" />
 
               {/* Feather / Tawas Crown on Head */}
               <path d="M24 6 C24 1, 29 0, 31 4 C31 8, 27 9, 25 10 Z" fill="#EF4444" />
@@ -194,7 +189,6 @@ export default function IndigenousGirlCursor() {
                 d="M18 31 L15 44 C15 45, 35 45, 35 44 L32 31 Z"
                 fill="#DC2626"
               />
-              {/* Pattern on Dress */}
               <path
                 d="M17 38 L33 38"
                 stroke="#FDE047"

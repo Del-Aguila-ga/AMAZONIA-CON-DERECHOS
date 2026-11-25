@@ -3961,3 +3961,203 @@ html, body, *, *::before, *::after {
   margin-top: 8px;
   font-weight: 600;
 }
+
+/* ===================================================
+   SECCIÓN DE FUENTES CONFIABLES Y OFICIALES
+   =================================================== */
+.reliable-sources-section {
+  background: #f8faf9;
+  border-top: 1px solid var(--border-medium);
+  border-bottom: 1px solid var(--border-medium);
+}
+
+.sources-official-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+  .sources-official-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .sources-official-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.source-official-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform var(--transition-fast);
+}
+
+.source-official-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.source-card-header {
+  padding: 24px 24px 16px;
+  border-left: 5px solid var(--green-emerald);
+}
+
+.source-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+}
+
+.source-institution-title {
+  font-size: 1.15rem;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.source-report-name {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.source-card-body {
+  padding: 0 24px 16px;
+  flex-grow: 1;
+}
+
+.data-certified-heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.source-data-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.source-data-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.source-card-footer {
+  padding: 14px 24px;
+  background: #fafdfc;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.sources-guarantee-banner {
+  background: #ffffff;
+  border-left: 5px solid var(--green-emerald);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.guarantee-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--green-light);
+  color: var(--green-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guarantee-text h4 {
+  font-size: 1.1rem;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+}
+
+.guarantee-text p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ===================================================
+   BOTÓN FLECHA ARRIBA SIEMPRE VISIBLE (ESQUINA INFERIOR IZQUIERDA)
+   =================================================== */
+.scroll-top-widget-always {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999999;
+}
+
+.scroll-top-arrow-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b382c 0%, #175e47 100%);
+  border: 3px solid #34d399;
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(6, 40, 30, 0.45), 0 0 15px rgba(52, 211, 153, 0.4);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+.scroll-top-arrow-btn:hover {
+  background: linear-gradient(135deg, #175e47 0%, #208363 100%);
+  border-color: #fde047;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 12px 30px rgba(6, 40, 30, 0.6), 0 0 20px rgba(253, 224, 71, 0.5);
+}
+
+.arrow-up-icon {
+  animation: bounce-arrow 1.6s infinite ease-in-out;
+}
+
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.arrow-btn-text {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a7f3d0;
+}

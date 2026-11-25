@@ -2,6 +2,7 @@ import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import MultidimensionalPoverty from './components/MultidimensionalPoverty';
+import ReliableSources from './components/ReliableSources';
 import CondorcanquiCase from './components/CondorcanquiCase';
 import AmazonGame from './components/AmazonGame';
 import KnowYourRights from './components/KnowYourRights';
@@ -35,7 +36,10 @@ function App() {
         {/* 1. Multidimensional Poverty in Loreto (Beyond monetary poverty) */}
         <MultidimensionalPoverty />
 
-        {/* 2. Key Emblematic Example: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
+        {/* 2. Fuentes Oficiales Confiables de los Porcentajes e Indicadores */}
+        <ReliableSources />
+
+        {/* 3. Key Emblematic Example: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
         <CondorcanquiCase />
 
         {/* 3. Interactive Minigame: River Defense Mission (Controlled by Mouse / Indigenous Girl) */}
