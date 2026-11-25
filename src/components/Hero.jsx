@@ -1,6 +1,7 @@
 import React from 'react';
 import { IconAlertCircle, IconDroplets, IconHeartPulse, IconShield, IconUsers, IconChevronRight } from './Icons';
 import { MULTIDIMENSIONAL_POVERTY } from '../data/platformData';
+import loretoHeroImg from '../assets/loreto-pobreza.jpg';
 
 export default function Hero() {
   return (
@@ -36,6 +37,32 @@ export default function Hero() {
           <a href="#voluntariado" className="btn btn-outline-light">
             <IconUsers size={18} /> Súmate al Voluntariado Loretano
           </a>
+        </div>
+
+        {/* FEATURED DOCUMENTARY PHOTOGRAPHY OF LORETO */}
+        <div className="hero-photo-showcase">
+          <div className="photo-frame">
+            <img 
+              src={loretoHeroImg} 
+              alt="Pobreza multidimensional en Loreto: palafitos en el río y canoas de madera sin agua potable" 
+              className="hero-loreto-image"
+            />
+            <div className="photo-overlay-badge">
+              <span className="live-dot"></span>
+              FOTOGRAFÍA DOCUMENTAL • COMUNIDAD FLUVIAL EN LORETO
+            </div>
+            <div className="photo-caption-bar">
+              <div className="caption-text">
+                <strong>La paradoja de Loreto:</strong> Familias que viven sobre las aguas más caudalosas del planeta, 
+                pero obligadas a consumir agua de río sin tratar ni clorar, expuestas a diarreas, parásitos y metales pesados.
+              </div>
+              <div className="caption-tags">
+                <span className="cap-tag urgent">84.7% Sin Agua Potable</span>
+                <span className="cap-tag">Palafitos sobre el Río</span>
+                <span className="cap-tag">Aislamiento Fluvial</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Key Alarm Metrics Grid */}
