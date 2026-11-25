@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle, IconSparkles } from './Icons';
+import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Header({ onQuickExit }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,7 +32,7 @@ export default function Header({ onQuickExit }) {
         </div>
       </div>
 
-      {/* Main navigation */}
+      {/* Main navigation with ONLY 4 BUTTONS */}
       <nav className="main-nav">
         <div className="container nav-content">
           <a href="#inicio" className="brand-logo">
@@ -57,35 +57,22 @@ export default function Header({ onQuickExit }) {
             <span className="hamburger-line"></span>
           </button>
 
-          {/* Navigation links */}
+          {/* Navigation links - STRICTLY 4 BUTTONS */}
           <ul className={`nav-menu ${menuOpen ? 'is-open' : ''}`}>
             <li>
-              <a href="#pobreza" onClick={() => setMenuOpen(false)}>Pobreza Multidimensional</a>
-            </li>
-            <li>
-              <a href="#condorcanqui" className="nav-highlight" onClick={() => setMenuOpen(false)}>
-                Ejemplo Condorcanqui
+              <a href="#pobreza" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
+                Pobreza Multidimensional
               </a>
             </li>
             <li>
-              <a href="#juego" className="nav-game-link" onClick={() => setMenuOpen(false)}>
-                🎮 Minijuego Interactivo
+              <a href="#derechos" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
+                Derechos
               </a>
             </li>
             <li>
-              <a href="#derechos" onClick={() => setMenuOpen(false)}>Derechos</a>
-            </li>
-            <li>
-              <a href="#mapa" onClick={() => setMenuOpen(false)}>Mapa Loretano</a>
-            </li>
-            <li>
-              <a href="#historias" onClick={() => setMenuOpen(false)}>Historias</a>
-            </li>
-            <li>
-              <a href="#ayuda" onClick={() => setMenuOpen(false)}>Ayuda Urgente</a>
-            </li>
-            <li>
-              <a href="#propuestas" onClick={() => setMenuOpen(false)}>Propuestas</a>
+              <a href="#ayuda" className="nav-btn-link nav-btn-urgent" onClick={() => setMenuOpen(false)}>
+                Ayuda Urgente
+              </a>
             </li>
             <li>
               <a href="#voluntariado" className="nav-cta" onClick={() => setMenuOpen(false)}>
