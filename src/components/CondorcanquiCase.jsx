@@ -38,6 +38,9 @@ export default function CondorcanquiCase() {
             <div key={i} className="case-metric-box">
               <span className="case-metric-number">{metric.value}</span>
               <span className="case-metric-label">{metric.label}</span>
+              {metric.source && (
+                <span className="case-metric-source">📋 {metric.source}</span>
+              )}
             </div>
           ))}
         </div>

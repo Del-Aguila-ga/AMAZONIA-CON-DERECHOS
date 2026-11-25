@@ -1,7 +1,7 @@
 import React from 'react';
 import { IconScale, IconPhone, IconShield, IconHeartPulse, IconUsers } from './Icons';
 
-export default function Footer({ onQuickExit }) {
+export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-content">
@@ -58,17 +58,6 @@ export default function Footer({ onQuickExit }) {
                 <strong>SíseVe (Minedu):</strong> Reporte contra violencia escolar
               </li>
             </ul>
-
-            <div className="footer-quick-exit-box">
-              <span>¿Necesitas salir de esta página rápidamente?</span>
-              <button 
-                type="button" 
-                className="btn-exit-footer"
-                onClick={onQuickExit}
-              >
-                🛡️ Botón de Salida Rápida
-              </button>
-            </div>
           </div>
         </div>
 

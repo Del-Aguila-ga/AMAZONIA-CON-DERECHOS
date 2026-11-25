@@ -1,20 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 export default function IndigenousGirlCursor() {
-  const [enabled, setEnabled] = useState(true);
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [isClicking, setIsClicking] = useState(false);
+  const [isOverGame, setIsOverGame] = useState(false);
   const [particles, setParticles] = useState([]);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const particleIdRef = useRef(0);
 
   useEffect(() => {
-    if (!enabled) return;
-
     let throttleTimer = null;
 
     const handleMouseMove = (e) => {
       const { clientX, clientY } = e;
       setPos({ x: clientX, y: clientY });
+
+      // Check if mouse is hovering over the interactive game arena
+      const elementUnder = document.elementFromPoint(clientX, clientY);
+      const overGame = !!elementUnder?.closest('#juego, .game-river-arena, .game-stage-wrapper');
+      setIsOverGame(overGame);
+
+      // If hovering over game, don't spawn trail particles
+      if (overGame) return;
 
       // Spawn subtle glowing trail particles periodically
       if (!throttleTimer) {
@@ -37,16 +44,26 @@ export default function IndigenousGirlCursor() {
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
 
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('scroll', handleScroll);
     };
-  }, [enabled]);
+  }, []);
 
   // Clean up particles
   useEffect(() => {
@@ -57,24 +74,38 @@ export default function IndigenousGirlCursor() {
     return () => clearTimeout(timer);
   }, [particles]);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <>
-      {/* Floating Widget to Toggle / Explain the Girl Cursor */}
-      <div className="cursor-control-widget">
+      {/* Floating Button with Arrow Pointing Upwards (Scroll to Top) */}
+      <div className={`scroll-top-widget ${showScrollTop ? 'visible' : ''}`}>
         <button
           type="button"
-          className={`cursor-toggle-btn ${enabled ? 'active' : ''}`}
-          onClick={() => setEnabled(!enabled)}
-          title="Activar o desactivar cursor de niña indígena"
+          className="scroll-top-btn"
+          onClick={scrollToTop}
+          title="Volver hacia arriba"
+          aria-label="Volver hacia arriba"
         >
-          <span className="cursor-btn-avatar">👧🏽</span>
-          <span className="cursor-btn-text">
-            Cursor Niña Indígena: <strong>{enabled ? 'ACTIVADO' : 'NORMAL'}</strong>
-          </span>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m18 15-6-6-6 6" />
+          </svg>
         </button>
       </div>
 
-      {enabled && (
+      {/* Indigenous Girl Cursor Sprite (Hidden automatically when hovering over interactive game) */}
+      {!isOverGame && (
         <div className="indigenous-cursor-container" aria-hidden="true">
           {/* Sparkle and Leaf Particles */}
           {particles.map((p) => (

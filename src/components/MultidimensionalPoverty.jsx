@@ -97,6 +97,9 @@ export default function MultidimensionalPoverty() {
                 </div>
                 <div className="stat-label">
                   {selectedDimension.statLabel}
+                  <div className="stat-source-tag">
+                    📋 {selectedDimension.source || "Fuente oficial: INEI - ENAHO"}
+                  </div>
                 </div>
               </div>
 

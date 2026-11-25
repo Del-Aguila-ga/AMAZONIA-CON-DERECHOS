@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
 
-export default function Header({ onQuickExit }) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -20,14 +20,6 @@ export default function Header({ onQuickExit }) {
             <a href="tel:113" className="ribbon-btn health">
               <IconPhone size={14} /> Línea 113 (VIH / Salud)
             </a>
-            <button 
-              type="button" 
-              className="quick-exit-btn"
-              onClick={onQuickExit}
-              title="Cierra esta página rápidamente y abre Google por seguridad"
-            >
-              🛡️ Salida Rápida
-            </button>
           </div>
         </div>
       </div>

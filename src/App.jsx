@@ -16,11 +16,6 @@ import GlitterRain from './components/GlitterRain';
 import './App.css';
 
 function App() {
-  // Quick safety escape function
-  const handleQuickExit = () => {
-    window.location.replace('https://www.google.com');
-  };
-
   return (
     <div className="app-layout">
       {/* Falling Glitter / Brillantina Effect */}
@@ -30,7 +25,7 @@ function App() {
       <IndigenousGirlCursor />
 
       {/* Top Header with navigation & emergency links */}
-      <Header onQuickExit={handleQuickExit} />
+      <Header />
 
       {/* Main Content */}
       <main>
@@ -66,7 +61,7 @@ function App() {
       </main>
 
       {/* Footer */}
-      <Footer onQuickExit={handleQuickExit} />
+      <Footer />
     </div>
   );
 }

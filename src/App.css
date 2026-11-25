@@ -3873,3 +3873,91 @@
     padding: 16px;
   }
 }
+
+/* ===================================================
+   CURSORES, BOTÓN FLECHA ARRIBA Y FUENTES CONFIABLES
+   =================================================== */
+
+/* Ocultar permanentemente la flecha por defecto del sistema operativo */
+html, body, *, *::before, *::after {
+  cursor: none !important;
+}
+
+/* Botón flotante con Flecha hacia arriba (Volver arriba) */
+.scroll-top-widget {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 100000;
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.scroll-top-widget.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-top-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--green-deep);
+  border: 2px solid #34d399;
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(6, 40, 30, 0.4);
+  transition: all var(--transition-normal);
+}
+
+.scroll-top-btn:hover {
+  background: var(--green-emerald);
+  color: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 24px rgba(29, 112, 86, 0.5);
+}
+
+/* En el juego interactivo, el cursor no debe tapar al personaje */
+#juego, 
+.game-stage-wrapper, 
+.game-river-arena,
+.game-river-arena * {
+  cursor: none !important;
+}
+
+/* Badges de Fuentes Oficiales Confiables */
+.metric-source-badge {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.metric-source-badge strong {
+  color: #fef08a;
+}
+
+.stat-source-tag {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 6px;
+  background: rgba(0, 0, 0, 0.04);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.case-metric-source {
+  display: block;
+  font-size: 0.72rem;
+  color: #fca5a5;
+  margin-top: 8px;
+  font-weight: 600;
+}

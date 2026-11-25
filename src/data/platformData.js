@@ -1,6 +1,34 @@
 // Datos integrales y rigurosos para la plataforma "Amazonía con Derechos"
 // Pobreza multidimensional en Loreto y la crisis en Condorcanqui (Awajún y Wampís)
 
+export const OFFICIAL_SOURCES = [
+  {
+    institution: "INEI - Instituto Nacional de Estadística e Informática",
+    report: "Informe Técnico: Evolución de la Pobreza Monetaria y Multidimensional en el Perú (ENAHO)",
+    scope: "Pobreza multidimensional rural en Loreto (81.2%) y pobreza monetaria departamental (39.8%)."
+  },
+  {
+    institution: "INEI - ENDES (Encuesta Demográfica y de Salud Familiar)",
+    report: "Resultados de Salud Materno Infantil y Estado Nutricional en Loreto",
+    scope: "Tasa de anemia infantil en menores de 3 años en Loreto (61.3%)."
+  },
+  {
+    institution: "SUNASS y Programa Nacional de Saneamiento Rural (PNSR)",
+    report: "Diagnóstico de Acceso a Servicios de Agua y Saneamiento en la Amazonía",
+    scope: "Población rural loretana sin acceso a red pública de agua potable (84.7%)."
+  },
+  {
+    institution: "Defensoría del Pueblo del Perú",
+    report: "Informe de Supervisión sobre Denuncias de Violencia Sexual contra Escolares en la UGEL Condorcanqui",
+    scope: "+524 denuncias registradas de abusos sistemáticos en residencias escolares rurales."
+  },
+  {
+    institution: "MINSA - Centro Nacional de Epidemiología (CDC Perú)",
+    report: "Boletín Epidemiológico Nacional: Vigilancia Epidemiológica del VIH en Comunidades Nativas",
+    scope: "Incidencia de VIH en cuencas del Marañón, Nieva y Cenepa (+1,200 diagnosticados)."
+  }
+];
+
 export const MULTIDIMENSIONAL_POVERTY = {
   general: {
     title: "¿Por qué la pobreza en Loreto va más allá del dinero?",
@@ -10,6 +38,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
     loretoMonetaryRate: "39.8%",
     loretoMultidimensionalRate: "62.4%",
     ruralLoretoMultidimensionalRate: "81.2%",
+    source: "INEI - Encuesta Nacional de Hogares (ENAHO) / Informe Técnico de Pobreza",
   },
   dimensions: [
     {
@@ -19,6 +48,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
       color: "#e05353",
       stat: "61.3%",
       statLabel: "de niñas y niños menores de 3 años padecen anemia en Loreto",
+      source: "Fuente oficial: INEI - Encuesta Demográfica y de Salud Familiar (ENDES)",
       details: [
         "Desabastecimiento crónico de tratamientos antirretrovirales (TARV) para el VIH en cuencas amazónicas.",
         "Postas de salud clasificadas como I-1 o I-2: sin médicos especialistas, sin luz continua y sin cadena de frío para vacunas.",
@@ -33,6 +63,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
       color: "#2a9d8f",
       stat: "84.7%",
       statLabel: "de la población rural amazónica consume agua sin tratamiento de red pública",
+      source: "Fuente oficial: SUNASS / Programa Nacional de Saneamiento Rural (PNSR)",
       details: [
         "Familias enteras recolectan agua directamente de ríos y cochas contaminados por derrames de hidrocarburos y minería ilegal.",
         "En comunidades indígenas, solo el 5.2% cuenta con servicios higiénicos o alcantarillado adecuado.",
@@ -47,6 +78,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
       color: "#e76f51",
       stat: "+500",
       statLabel: "casos denunciados de agresiones sexuales a niñas y adolescentes escolares en Condorcanqui",
+      source: "Fuente oficial: Defensoría del Pueblo / Informe UGEL Condorcanqui",
       details: [
         "Inexistencia de Fiscalías Especializadas y Centros Emergencia Mujer (CEM) permanentes en las comunidades más alejadas.",
         "Barreras lingüísticas críticas: falta de traductores e intérpretes judiciales en lenguas Awajún, Wampís, Kukama y Kichwa.",
@@ -61,6 +93,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
       color: "#e9c46a",
       stat: "43.2%",
       statLabel: "de deserción escolar en adolescentes indígenas debido a embarazo temprano y violencia",
+      source: "Fuente oficial: Ministerio de Educación (MINEDU - ESCALE) / MCLCP",
       details: [
         "Carencia de residencias escolares con condiciones dignas y protocolos de protección contra agresores.",
         "Falta de docentes bilingües certificados con formación en derechos humanos y enfoque de género.",
@@ -75,6 +108,7 @@ export const MULTIDIMENSIONAL_POVERTY = {
       color: "#457b9d",
       stat: "91%",
       statLabel: "de comunidades originarias en cuencas de Loreto no tienen señal telefónica ni internet",
+      source: "Fuente oficial: MTC - Pronatel / Diagnóstico Territorial Loreto",
       details: [
         "Imposibilidad de realizar llamadas de auxilio a la Línea 100 o solicitar evacuaciones aeromédicas a tiempo.",
         "El transporte depende exclusivamente del combustible fluvial, con costos prohibitivos para las familias en situación de extrema pobreza.",
@@ -90,10 +124,10 @@ export const CONDORCANQUI_CASE = {
   summary: 
     "En la provincia de Condorcanqui (Amazonas), limítrofe con el Datem del Marañón en Loreto, se destapó una de las mayores crisis de derechos humanos de la historia reciente de nuestro país: más de 500 denuncias de abusos sexuales cometidos sistemáticamente contra niñas y adolescentes Awajún y Wampís por parte de profesores y directivos en residencias escolares rurales, provocando una alarmante cadena de embarazos infantiles forzados e infecciones por VIH.",
   keyMetrics: [
-    { value: "+524", label: "Denuncias documentadas en UGEL Condorcanqui desde 2010" },
-    { value: "48%", label: "De casos de VIH en la provincia corresponden a mujeres y adolescentes" },
-    { value: "0", label: "Fiscalías bilingües de emergencia permanentes en comunidades del Cenepa y Nieva" },
-    { value: "93%", label: "De las comunidades sin acceso rápido a Profilaxis Post-Exposición (PEP)" }
+    { value: "+524", label: "Denuncias documentadas en UGEL Condorcanqui desde 2010", source: "Fuente: Defensoría del Pueblo" },
+    { value: "48%", label: "De casos de VIH en la provincia corresponden a mujeres y adolescentes", source: "Fuente: CDC Perú / MINSA" },
+    { value: "0", label: "Fiscalías bilingües de emergencia permanentes en comunidades del Cenepa y Nieva", source: "Fuente: Ministerio Público" },
+    { value: "93%", label: "De las comunidades sin acceso rápido a Profilaxis Post-Exposición (PEP)", source: "Fuente: DIRESA / MINSA" }
   ],
   chronology: [
     {
