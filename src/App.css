@@ -3655,3 +3655,106 @@
   gap: 14px;
   flex-wrap: wrap;
 }
+
+/* ===================================================
+   ESTILOS DE LLUVIA DE BRILLANTINA (GLITTER RAIN)
+   =================================================== */
+
+.glitter-rain-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999990;
+  overflow: hidden;
+}
+
+.glitter-flake {
+  position: absolute;
+  top: -40px;
+  pointer-events: none;
+  animation-name: glitter-fall, glitter-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+@keyframes glitter-fall {
+  0% {
+    top: -40px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 105vh;
+    opacity: 0;
+  }
+}
+
+@keyframes glitter-sway {
+  0% {
+    transform: translateX(-18px) rotate(0deg) scale(0.85);
+  }
+  50% {
+    transform: translateX(18px) rotate(180deg) scale(1.2);
+    filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.9)) brightness(1.4);
+  }
+  100% {
+    transform: translateX(-18px) rotate(360deg) scale(0.85);
+  }
+}
+
+/* Floating Glitter Control Widget (Bottom Right) */
+.glitter-control-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100000;
+}
+
+.glitter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 2px solid #facc15;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-size: 0.82rem;
+  color: #854d0e;
+}
+
+.glitter-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
+}
+
+.glitter-toggle-btn.active {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  color: #fef08a;
+  border-color: #fde047;
+}
+
+.glitter-toggle-btn.active strong {
+  color: #fef9c3;
+  text-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
+}
+
+.glitter-icon {
+  font-size: 1.15rem;
+  animation: glitter-twinkle 1.5s infinite alternate;
+}
+
+@keyframes glitter-twinkle {
+  0% { transform: scale(0.9) rotate(0deg); opacity: 0.8; }
+  100% { transform: scale(1.25) rotate(20deg); opacity: 1; filter: drop-shadow(0 0 6px #facc15); }
+}

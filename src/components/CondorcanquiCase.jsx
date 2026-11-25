@@ -17,14 +17,18 @@ export default function CondorcanquiCase() {
         {/* Warning / Focus Ribbon */}
         <div className="case-spotlight-ribbon">
           <IconShieldAlert size={20} />
-          <span>CASO EMBLEMÁTICO DE VULNERACIÓN SISTÉMICA DE DERECHOS HUMANOS</span>
+          <span>EJEMPLO VIVO DE LA POBREZA MULTIDIMENSIONAL EN LA FRONTERA LORETO - AMAZONAS</span>
         </div>
 
         <div className="section-header text-center">
-          <span className="section-kicker kicker-urgent">FRONTERA AMAZONAS - LORETO</span>
-          <h2 className="section-title text-white">{CONDORCANQUI_CASE.title}</h2>
+          <span className="section-kicker kicker-urgent">EJEMPLO EMBLEMÁTICO EN TODOS LOS SENTIDOS</span>
+          <h2 className="section-title text-white">
+            Condorcanqui: El Reflejo de la Pobreza Multidimensional en la Niñez Indígena
+          </h2>
           <p className="section-subtitle text-light">
-            {CONDORCANQUI_CASE.summary}
+            ¿Por qué la pobreza no es solo dinero? Porque en la provincia de Condorcanqui (limítrofe y conectada con la provincia de <strong>Datem del Marañón en Loreto</strong>), 
+            la pobreza se manifiesta en su forma más brutal: <strong>escuelas sin protección</strong> donde docentes abusaron de más de 500 niñas escolares Awajún y Wampís, 
+            <strong>postas sin kits de profilaxis ni antirretrovirales</strong> que provocaron contagios masivos de VIH, y la <strong>falta total de justicia en lengua originaria</strong>.
           </p>
         </div>
 
@@ -80,7 +84,7 @@ export default function CondorcanquiCase() {
                 </span>
                 <h3>Exigencias de las Madres y Lideresas Awajún y Wampís</h3>
                 <p>
-                  No son favores ni promesas: son derechos fundamentales que el Estado peruano debe cumplir hoy.
+                  Estas demandas son el camino para superar la pobreza multidimensional en cuencas de Loreto y Amazonas:
                 </p>
               </div>
 
@@ -109,8 +113,8 @@ export default function CondorcanquiCase() {
         {/* Callout bar */}
         <div className="case-action-callout">
           <div className="callout-text">
-            <strong>¿Eres docente, estudiante o líder comunal en la Amazonía?</strong>
-            <span>Conoce tus derechos ante la ley peruana o reporta de inmediato cualquier situación de riesgo.</span>
+            <strong>¿Vives o trabajas en Loreto o zonas de frontera amazónica?</strong>
+            <span>Conoce tus derechos ante la ley peruana o reporta de inmediato cualquier situación de riesgo o desabastecimiento de salud.</span>
           </div>
           <div className="callout-actions">
             <a href="#derechos" className="btn btn-primary">

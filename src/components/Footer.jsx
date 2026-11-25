@@ -12,12 +12,12 @@ export default function Footer({ onQuickExit }) {
               <span className="footer-logo-badge">
                 <IconScale size={24} />
               </span>
-              <span className="footer-brand-title">AMAZONÍA CON DERECHOS</span>
+              <span className="footer-brand-title">AMAZONÍA LORETANA CON DERECHOS</span>
             </div>
             <p className="footer-mission">
-              Plataforma cívica independiente para la visibilización de la pobreza multidimensional, 
-              la exigencia de justicia en el caso de las niñas Awajún y Wampís en Condorcanqui, 
-              y la articulación de organizaciones juveniles en Loreto y cuencas amazónicas del Perú.
+              Plataforma cívica independiente para la visibilización de la pobreza multidimensional en la 
+              <strong> Región Loreto</strong>, la exigencia de justicia tomando como ejemplo emblemático el caso de Condorcanqui, 
+              y la articulación de organizaciones juveniles en las cuencas de Loreto y la Amazonía peruana.
             </p>
             <div className="footer-emergency-pill">
               <IconPhone size={16} />
@@ -29,14 +29,15 @@ export default function Footer({ onQuickExit }) {
           <div className="footer-col">
             <h4 className="footer-col-title">Secciones de la Plataforma</h4>
             <ul className="footer-links">
-              <li><a href="#pobreza">Pobreza Multidimensional</a></li>
-              <li><a href="#condorcanqui">Caso Condorcanqui (Awajún y Wampís)</a></li>
+              <li><a href="#pobreza">Pobreza Multidimensional en Loreto</a></li>
+              <li><a href="#condorcanqui">Ejemplo Emblemático: Condorcanqui</a></li>
+              <li><a href="#juego">Minijuego Fluvial de los Derechos</a></li>
               <li><a href="#derechos">Conoce tus Derechos (Leyes)</a></li>
-              <li><a href="#mapa">Mapa de Desigualdades Amazónicas</a></li>
+              <li><a href="#mapa">Mapa de las 8 Provincias de Loreto</a></li>
               <li><a href="#historias">Historias y Testimonios</a></li>
               <li><a href="#ayuda">Dónde Puedo Recibir Ayuda</a></li>
-              <li><a href="#propuestas">Propuestas Ciudadanas</a></li>
-              <li><a href="#voluntariado">Registro de Organizaciones y Voluntariado</a></li>
+              <li><a href="#propuestas">Propuestas Ciudadanas Loretanas</a></li>
+              <li><a href="#voluntariado">Registro de Voluntariados de Loreto</a></li>
             </ul>
           </div>
 
@@ -74,11 +75,11 @@ export default function Footer({ onQuickExit }) {
         {/* Bottom bar */}
         <div className="footer-bottom-bar">
           <p className="copyright-text">
-            © {new Date().getFullYear()} Amazonía con Derechos. Desarrollado con pertinencia cultural en solidaridad con las naciones 
-            Awajún, Wampís, Kukama Kukamiria, Shawii, Kichwa, Matsés, Tikuna y todos los pueblos de la Amazonía peruana.
+            © {new Date().getFullYear()} Amazonía Loretana con Derechos. Desarrollado con pertinencia cultural en solidaridad con los pueblos 
+            Kukama Kukamiria, Awajún, Wampís, Shawii, Kichwa, Matsés, Tikuna, Urarina, Murui y todas las familias de la Región Loreto.
           </p>
           <div className="bottom-badges">
-            <span className="bottom-tag">Acceso Libre</span>
+            <span className="bottom-tag">Región Loreto</span>
             <span className="bottom-tag">Justicia Social</span>
             <span className="bottom-tag">Cero Violencia a la Niñez</span>
           </div>

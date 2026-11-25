@@ -9,29 +9,32 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-badge">
           <span className="pulse-dot"></span>
-          OBSERVATORIO Y ACCIÓN CIUDADANA • LORETO Y AMAZONAS
+          OBSERVATORIO Y ACCIÓN CIUDADANA • REGIÓN LORETO, PERÚ
         </div>
 
         <h1 className="hero-title">
-          La pobreza en la Amazonía <span className="highlight-text">no se mide solo en soles</span>, sino en vidas y derechos vulnerados.
+          En la <span className="highlight-text">Región Loreto</span>, la pobreza no se mide solo en soles, sino en derechos vulnerados.
         </h1>
 
         <p className="hero-description">
-          En Loreto y en comunidades fronterizas como <strong>Condorcanqui</strong>, la pobreza multidimensional 
-          significa beber agua de ríos contaminados, no tener postas médicas con medicamentos para el <strong>VIH</strong>, 
-          y enfrentar una alarmante desprotección ante abusos que truncan la vida de niñas y adolescentes <strong>Awajún y Wampís</strong>.
+          La <strong>pobreza multidimensional en Loreto</strong> significa carecer de agua potable, postas sin medicinas para el <strong>VIH</strong>, 
+          escuelas desprotegidas y aislamiento fluvial extremo. Como ejemplo desgarrador de esta desprotección total, el caso de <strong>Condorcanqui</strong> (en la frontera con Datem del Marañón, Loreto) 
+          demuestra cómo la ausencia del Estado termina en abusos sistemáticos, embarazos forzados y contagios de VIH en niñas y adolescentes <strong>Awajún y Wampís</strong>.
         </p>
 
         {/* Quick CTA Actions */}
         <div className="hero-actions">
           <a href="#condorcanqui" className="btn btn-primary">
-            Ver Caso Condorcanqui <IconChevronRight size={18} />
+            Ver Ejemplo Emblemático (Condorcanqui) <IconChevronRight size={18} />
           </a>
           <a href="#mapa" className="btn btn-outline">
-            Explorar Mapa de Desigualdades
+            Explorar Mapa de Provincias de Loreto
           </a>
-          <a href="#voluntariado" className="btn btn-accent">
-            <IconUsers size={18} /> Súmate como Voluntario/a
+          <a href="#juego" className="btn btn-accent">
+            🎮 Jugar Misión Fluvial con el Cursor
+          </a>
+          <a href="#voluntariado" className="btn btn-outline-light">
+            <IconUsers size={18} /> Súmate al Voluntariado Loretano
           </a>
         </div>
 
@@ -40,48 +43,48 @@ export default function Hero() {
           <div className="metric-card">
             <div className="metric-header">
               <span className="metric-icon red"><IconAlertCircle size={22} /></span>
-              <span className="metric-tag">Brecha Real</span>
+              <span className="metric-tag">Brecha Loretana</span>
             </div>
             <div className="metric-val">{MULTIDIMENSIONAL_POVERTY.general.ruralLoretoMultidimensionalRate}</div>
             <div className="metric-title">Pobreza Multidimensional Rural</div>
             <p className="metric-note">
-              Más del 80% de familias en cuencas de Loreto carecen simultáneamente de agua segura, salud y luz continua.
+              Más del 80% de familias en cuencas de Loreto carecen simultáneamente de agua potable, salud continua y justicia.
             </p>
           </div>
 
           <div className="metric-card">
             <div className="metric-header">
               <span className="metric-icon blue"><IconDroplets size={22} /></span>
-              <span className="metric-tag">Agua y Salud</span>
+              <span className="metric-tag">Cuencas de Loreto</span>
             </div>
             <div className="metric-val">84.7%</div>
-            <div className="metric-title">Sin Agua de Red Pública</div>
+            <div className="metric-title">Sin Red Pública de Agua</div>
             <p className="metric-note">
-              Consumo forzado de agua fluvial expuesta a metales pesados, derrames y parásitos crónicos.
+              Consumo forzado de agua fluvial expuesta a metales pesados, derrames y parásitos crónicos en comunidades nativas.
             </p>
           </div>
 
           <div className="metric-card highlight-card">
             <div className="metric-header">
               <span className="metric-icon amber"><IconHeartPulse size={22} /></span>
-              <span className="metric-tag urgent">Crisis Condorcanqui</span>
+              <span className="metric-tag urgent">Ejemplo Emblemático</span>
             </div>
             <div className="metric-val">+500</div>
             <div className="metric-title">Denuncias en Residencias Escolares</div>
             <p className="metric-note">
-              Niñas y escolares Awajún contagiadas con VIH y obligadas a maternar en impunidad.
+              El caso Condorcanqui / Datem del Marañón: niñas Awajún víctimas de abuso y VIH por abandono del Estado.
             </p>
           </div>
 
           <div className="metric-card">
             <div className="metric-header">
               <span className="metric-icon green"><IconShield size={22} /></span>
-              <span className="metric-tag">Infancia</span>
+              <span className="metric-tag">Infancia Loretana</span>
             </div>
             <div className="metric-val">61.3%</div>
             <div className="metric-title">Anemia Infantil en Loreto</div>
             <p className="metric-note">
-              La tasa más alta del Perú, comprometiendo el desarrollo cognitivo y el futuro de una generación.
+              La tasa de anemia más alta de todo el Perú, comprometiendo el desarrollo y futuro de una generación entera.
             </p>
           </div>
         </div>

@@ -12,6 +12,7 @@ import ProposalsSection from './components/ProposalsSection';
 import YouthRegistry from './components/YouthRegistry';
 import Footer from './components/Footer';
 import IndigenousGirlCursor from './components/IndigenousGirlCursor';
+import GlitterRain from './components/GlitterRain';
 import './App.css';
 
 function App() {
@@ -22,6 +23,9 @@ function App() {
 
   return (
     <div className="app-layout">
+      {/* Falling Glitter / Brillantina Effect */}
+      <GlitterRain />
+
       {/* Interactive Indigenous Girl Cursor with trail & toggle */}
       <IndigenousGirlCursor />
 
@@ -30,13 +34,13 @@ function App() {
 
       {/* Main Content */}
       <main>
-        {/* Hero Banner with core impact message */}
+        {/* Hero Banner with core impact message (Loreto Region) */}
         <Hero />
 
         {/* 1. Multidimensional Poverty in Loreto (Beyond monetary poverty) */}
         <MultidimensionalPoverty />
 
-        {/* 2. Key Emblematic Case: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
+        {/* 2. Key Emblematic Example: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
         <CondorcanquiCase />
 
         {/* 3. Interactive Minigame: River Defense Mission (Controlled by Mouse / Indigenous Girl) */}
@@ -45,7 +49,7 @@ function App() {
         {/* 4. Conoce tus Derechos (Human rights & legal protocols) */}
         <KnowYourRights />
 
-        {/* 5. Mapa de Desigualdades Amazónicas (Loreto + Condorcanqui dashboard) */}
+        {/* 5. Mapa de Desigualdades Amazónicas (Focus on Loreto's 8 Provinces) */}
         <InequalityMap />
 
         {/* 6. Historias que Necesitan ser Escuchadas (Testimonies & Dignity) */}
@@ -57,7 +61,7 @@ function App() {
         {/* 8. Propuestas para una Amazonía con Derechos (Structural solutions & citizen endorsement) */}
         <ProposalsSection />
 
-        {/* 9. Registro de Organizaciones Juveniles y Voluntariados (The ultimate key tool) */}
+        {/* 9. Registro de Organizaciones Juveniles y Voluntariados de Loreto */}
         <YouthRegistry />
       </main>
 

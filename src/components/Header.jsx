@@ -11,7 +11,7 @@ export default function Header({ onQuickExit }) {
         <div className="container ribbon-content">
           <div className="ribbon-alert">
             <IconAlertCircle size={16} />
-            <span>¿En situación de violencia o emergencia médica?</span>
+            <span>Región Loreto • ¿En situación de violencia o emergencia médica?</span>
           </div>
           <div className="ribbon-links">
             <a href="tel:100" className="ribbon-btn urgent">
@@ -40,8 +40,8 @@ export default function Header({ onQuickExit }) {
               <IconScale size={24} />
             </span>
             <div className="logo-text">
-              <span className="logo-title">AMAZONÍA CON DERECHOS</span>
-              <span className="logo-subtitle">Loreto & Cuencas Amazónicas • Perú</span>
+              <span className="logo-title">AMAZONÍA LORETANA CON DERECHOS</span>
+              <span className="logo-subtitle">Región Loreto & Cuencas Amazónicas • Perú</span>
             </div>
           </a>
 
@@ -64,7 +64,7 @@ export default function Header({ onQuickExit }) {
             </li>
             <li>
               <a href="#condorcanqui" className="nav-highlight" onClick={() => setMenuOpen(false)}>
-                Caso Condorcanqui
+                Ejemplo Condorcanqui
               </a>
             </li>
             <li>
@@ -76,7 +76,7 @@ export default function Header({ onQuickExit }) {
               <a href="#derechos" onClick={() => setMenuOpen(false)}>Derechos</a>
             </li>
             <li>
-              <a href="#mapa" onClick={() => setMenuOpen(false)}>Mapa Desigualdades</a>
+              <a href="#mapa" onClick={() => setMenuOpen(false)}>Mapa Loretano</a>
             </li>
             <li>
               <a href="#historias" onClick={() => setMenuOpen(false)}>Historias</a>

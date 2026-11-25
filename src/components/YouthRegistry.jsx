@@ -20,7 +20,7 @@ export default function YouthRegistry() {
   // Load from localStorage or fallback to INITIAL_YOUTH_ORGS
   const [organizations, setOrganizations] = useState(() => {
     try {
-      const saved = localStorage.getItem('amazonia_youth_orgs');
+      const saved = localStorage.getItem('amazonia_loretana_youth_orgs');
       if (saved) return JSON.parse(saved);
     } catch (e) {
       console.error(e);
@@ -40,19 +40,19 @@ export default function YouthRegistry() {
     leader: '',
     email: '',
     phone: '',
-    province: 'Condorcanqui (Santa María de Nieva)',
+    province: 'Maynas (Iquitos)',
     focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
     membersCount: 15,
     description: '',
   });
 
-  const [lastRegistered, setLastRegistered] = useState(INITIAL_YOUTH_ORGS[0]);
+  const [lastRegistered, setLastRegistered] = useState(INITIAL_YOUTH_ORGS[2] || INITIAL_YOUTH_ORGS[0]);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   // Sync with localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('amazonia_youth_orgs', JSON.stringify(organizations));
+      localStorage.setItem('amazonia_loretana_youth_orgs', JSON.stringify(organizations));
     } catch (e) {
       console.error(e);
     }
@@ -77,9 +77,9 @@ export default function YouthRegistry() {
       province: formData.province,
       focusArea: formData.focusArea,
       membersCount: parseInt(formData.membersCount, 10) || 1,
-      description: formData.description || 'Comprometidos con la sensibilización y defensa de los derechos de la persona en comunidades amazónicas.',
+      description: formData.description || 'Comprometidos con la sensibilización y defensa de los derechos de la persona en comunidades de Loreto.',
       verified: true,
-      badges: ['Defensoría Juvenil', 'Sensibilización DDHH', 'Amazonía Unida']
+      badges: ['Defensoría Juvenil Loreto', 'Sensibilización DDHH', 'Amazonía Loretana']
     };
 
     setOrganizations([newOrg, ...organizations]);
@@ -94,7 +94,7 @@ export default function YouthRegistry() {
       leader: '',
       email: '',
       phone: '',
-      province: 'Condorcanqui (Santa María de Nieva)',
+      province: 'Maynas (Iquitos)',
       focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
       membersCount: 15,
       description: '',
@@ -127,14 +127,14 @@ export default function YouthRegistry() {
     <section id="voluntariado" className="section-padding youth-registry-section">
       <div className="container">
         <div className="section-header text-center">
-          <span className="section-kicker kicker-green">RED DE ACCIÓN CIUDADANA</span>
+          <span className="section-kicker kicker-green">RED LORETANA DE ACCIÓN CIUDADANA</span>
           <h2 className="section-title">
-            Registro de Organizaciones Juveniles y Voluntariados
+            Registro de Organizaciones Juveniles y Voluntariados de Loreto
           </h2>
           <p className="section-subtitle">
-            La transformación nace de las juventudes organizadas. Esta plataforma conecta a colectivos, voluntariados 
+            La transformación de la Región Loreto nace de sus juventudes organizadas. Esta plataforma conecta a colectivos, voluntariados 
             estudiantiles y promotores comunitarios dedicados a <strong>sensibilizar y dar a conocer los derechos humanos</strong> en 
-            Loreto, Amazonas y cada rincón de nuestra Amazonía.
+            Iquitos, Nauta, Yurimaguas, San Lorenzo, Requena, Contamana, el Putumayo y cuencas amazónicas.
           </p>
         </div>
 
@@ -144,7 +144,7 @@ export default function YouthRegistry() {
             <IconCheckCircle2 size={24} className="text-green" />
             <div>
               <strong>¡Registro completado con éxito!</strong>
-              <p>Tu colectivo ha sido incorporado al Directorio Activo y se ha generado tu Credencial Digital de Defensor/a.</p>
+              <p>Tu colectivo ha sido incorporado al Directorio Activo de Loreto y se ha generado tu Credencial Digital de Defensor/a.</p>
             </div>
           </div>
         )}
@@ -156,21 +156,21 @@ export default function YouthRegistry() {
             className={`reg-tab-btn ${activeTab === 'directorio' ? 'active' : ''}`}
             onClick={() => setActiveTab('directorio')}
           >
-            <IconBuilding size={18} /> Directorio Activo ({organizations.length})
+            <IconBuilding size={18} /> Directorio Loretano Activo ({organizations.length})
           </button>
           <button
             type="button"
             className={`reg-tab-btn highlight ${activeTab === 'registro' ? 'active' : ''}`}
             onClick={() => setActiveTab('registro')}
           >
-            <IconSparkles size={18} /> Registrar mi Organización / Voluntariado
+            <IconSparkles size={18} /> Inscribir Colectivo / Voluntariado
           </button>
           <button
             type="button"
             className={`reg-tab-btn ${activeTab === 'carnet' ? 'active' : ''}`}
             onClick={() => setActiveTab('carnet')}
           >
-            <IconAward size={18} /> Credencial Digital de Defensor/a
+            <IconAward size={18} /> Credencial Digital Loretana
           </button>
         </div>
 
@@ -183,7 +183,7 @@ export default function YouthRegistry() {
                 <IconSearch size={18} className="search-icon" />
                 <input 
                   type="text"
-                  placeholder="Buscar por nombre, líder, provincia o tema..."
+                  placeholder="Buscar por nombre, líder, provincia de Loreto o tema..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="search-input"
@@ -197,13 +197,16 @@ export default function YouthRegistry() {
                     value={selectedProvinceFilter}
                     onChange={(e) => setSelectedProvinceFilter(e.target.value)}
                   >
-                    <option value="all">Todas las Provincias</option>
-                    <option value="Condorcanqui">Condorcanqui (Amazonas)</option>
-                    <option value="Maynas">Maynas (Iquitos)</option>
-                    <option value="Datem del Marañón">Datem del Marañón</option>
+                    <option value="all">Todas las Provincias de Loreto</option>
+                    <option value="Maynas">Maynas (Iquitos / Belén)</option>
+                    <option value="Datem del Marañón">Datem del Marañón (San Lorenzo)</option>
                     <option value="Alto Amazonas">Alto Amazonas (Yurimaguas)</option>
                     <option value="Loreto">Loreto (Nauta)</option>
-                    <option value="Castilla">Mariscal Ramón Castilla</option>
+                    <option value="Castilla">Mariscal Ramón Castilla (Caballococha)</option>
+                    <option value="Requena">Requena</option>
+                    <option value="Ucayali">Ucayali (Contamana)</option>
+                    <option value="Putumayo">Putumayo</option>
+                    <option value="Condorcanqui">Frontera Condorcanqui</option>
                   </select>
                 </div>
 
@@ -230,7 +233,7 @@ export default function YouthRegistry() {
                 <div className="no-orgs-found">
                   <IconUsers size={40} />
                   <h3>No se encontraron iniciativas con estos filtros</h3>
-                  <p>¿Perteneces a un colectivo en esta zona? Sé el primero en registrarlo.</p>
+                  <p>¿Perteneces a un colectivo en esta zona de Loreto? Sé el primero en registrarlo.</p>
                   <button 
                     type="button" 
                     className="btn btn-primary"
@@ -301,11 +304,11 @@ export default function YouthRegistry() {
           <div className="registry-form-view">
             <div className="form-card-wrapper">
               <div className="form-header-box">
-                <span className="badge-tag">CONVOCATORIA ABIERTA</span>
-                <h3>Formulario de Inscripción: Defensores y Defensoras Amazónicas</h3>
+                <span className="badge-tag">CONVOCATORIA LORETO 2026</span>
+                <h3>Formulario de Inscripción: Defensores y Defensoras de Loreto</h3>
                 <p>
-                  Inscribe a tu colectivo juvenil, voluntariado universitario, brigada comunitaria o postúlate como voluntario/a individual. 
-                  Tu labor ayudará a llevar información vital de derechos humanos y prevención a las comunidades.
+                  Inscribe a tu colectivo juvenil, voluntariado universitario loretano, brigada comunitaria o postúlate como voluntario/a individual. 
+                  Tu labor ayudará a llevar información vital de derechos humanos y prevención a las comunidades ribereñas e indígenas de Loreto.
                 </p>
               </div>
 
@@ -321,10 +324,10 @@ export default function YouthRegistry() {
                       className="form-control"
                       required
                     >
-                      <option value="Organización Juvenil">Organización Juvenil / Colectivo</option>
-                      <option value="Voluntariado Estudiantil">Voluntariado Universitario / Escolar</option>
+                      <option value="Organización Juvenil Loretana">Organización Juvenil / Colectivo Loretano</option>
+                      <option value="Voluntariado Universitario Loreto">Voluntariado Universitario / Estudiantil</option>
                       <option value="Brigada Indígena Comunitaria">Brigada Indígena Comunitaria</option>
-                      <option value="Voluntario/a Individual">Voluntario/a Individual Activo</option>
+                      <option value="Voluntario/a Individual Loretano">Voluntario/a Individual Activo</option>
                     </select>
                   </div>
 
@@ -334,7 +337,7 @@ export default function YouthRegistry() {
                     <input 
                       type="text"
                       name="name"
-                      placeholder="Ej. Juventudes por los Derechos del Cenepa"
+                      placeholder="Ej. Jóvenes por los Derechos de Belén e Iquitos"
                       value={formData.name}
                       onChange={handleInputChange}
                       className="form-control"
@@ -386,7 +389,7 @@ export default function YouthRegistry() {
 
                   {/* Provincia / Localidad */}
                   <div className="form-group">
-                    <label>Provincia / Cuenca de Incidencia *</label>
+                    <label>Provincia de Incidencia (Loreto) *</label>
                     <select 
                       name="province" 
                       value={formData.province} 
@@ -394,16 +397,15 @@ export default function YouthRegistry() {
                       className="form-control"
                       required
                     >
-                      <option value="Condorcanqui (Santa María de Nieva)">Condorcanqui (Amazonas)</option>
-                      <option value="Datem del Marañón (San Lorenzo)">Datem del Marañón (Loreto)</option>
-                      <option value="Maynas (Iquitos / Belén)">Maynas (Iquitos)</option>
+                      <option value="Maynas (Iquitos / Belén / Punchana)">Maynas (Iquitos)</option>
+                      <option value="Datem del Marañón (San Lorenzo)">Datem del Marañón (San Lorenzo)</option>
                       <option value="Alto Amazonas (Yurimaguas)">Alto Amazonas (Yurimaguas)</option>
                       <option value="Loreto (Nauta)">Loreto (Nauta)</option>
                       <option value="Mariscal Ramón Castilla (Caballococha)">Mariscal Ramón Castilla</option>
                       <option value="Requena">Requena</option>
                       <option value="Ucayali (Contamana)">Ucayali (Contamana)</option>
-                      <option value="Putumayo (El Estrecho)">Putumayo</option>
-                      <option value="Nivel Nacional / Interregional">Nivel Nacional / Virtual</option>
+                      <option value="Putumayo (San Antonio del Estrecho)">Putumayo</option>
+                      <option value="Condorcanqui (Frontera Amazonas-Loreto)">Condorcanqui (Frontera)</option>
                     </select>
                   </div>
 
@@ -426,14 +428,14 @@ export default function YouthRegistry() {
                       <option value="Vigilancia y Protección en Residencias Escolares">
                         Vigilancia y Protección en Residencias Escolares
                       </option>
-                      <option value="Talleres de Derechos en Lenguas Originarias (Awajún/Wampís)">
-                        Talleres de Derechos en Lenguas Originarias (Awajún/Wampís)
+                      <option value="Talleres en Lenguas Originarias (Kukama/Kichwa/Awajún)">
+                        Talleres en Lenguas Originarias (Kukama/Kichwa/Awajún)
                       </option>
                       <option value="Agua Segura y Salud Comunitaria">
                         Agua Segura y Salud Comunitaria
                       </option>
-                      <option value="Asesoría Legal e Incidencia Política">
-                        Asesoría Legal e Incidencia Política
+                      <option value="Asesoría Legal Gratuita e Incidencia">
+                        Asesoría Legal Gratuita e Incidencia
                       </option>
                     </select>
                   </div>
@@ -455,11 +457,11 @@ export default function YouthRegistry() {
 
                 {/* Descripción de actividades */}
                 <div className="form-group full-width">
-                  <label>¿Qué actividades de sensibilización o ayuda realizan o planean realizar? *</label>
+                  <label>¿Qué actividades de sensibilización o ayuda realizan o planean realizar en Loreto? *</label>
                   <textarea 
                     name="description"
                     rows="4"
-                    placeholder="Describe tus talleres, charlas, visitas a colegios rurales o apoyo comunitario a niñas, mujeres y familias en la Amazonía..."
+                    placeholder="Describe tus talleres, charlas, visitas a colegios de cuencas de Loreto o apoyo comunitario a niñas, mujeres y familias..."
                     value={formData.description}
                     onChange={handleInputChange}
                     className="form-control"
@@ -471,12 +473,12 @@ export default function YouthRegistry() {
                   <div className="terms-checkbox">
                     <input type="checkbox" id="terms" required defaultChecked />
                     <label htmlFor="terms">
-                      Nos comprometemos a actuar con respeto a la dignidad humana, pertinencia intercultural y salvaguarda estricta de la niñez.
+                      Nos comprometemos a actuar con respeto a la dignidad humana, pertinencia intercultural y salvaguarda estricta de la niñez loretana.
                     </label>
                   </div>
 
                   <button type="submit" className="btn btn-primary btn-large">
-                    <IconSparkles size={20} /> Registrar y Generar Credencial Digital
+                    <IconSparkles size={20} /> Registrar y Generar Credencial Digital de Loreto
                   </button>
                 </div>
               </form>
@@ -489,12 +491,12 @@ export default function YouthRegistry() {
           <div className="registry-credential-view">
             <div className="credential-container">
               <div className="credential-instructions">
-                <span className="badge-kicker">HERRAMIENTA DIGITAL</span>
-                <h3>Tu Credencial Oficial de Defensor/a Juvenil Amazónico</h3>
+                <span className="badge-kicker">HERRAMIENTA DIGITAL LORETO</span>
+                <h3>Tu Credencial Oficial de Defensor/a Juvenil Loretano</h3>
                 <p>
                   Esta credencial simboliza tu compromiso ético y ciudadano con la defensa de los derechos 
-                  de la niñez y las mujeres en Loreto y Amazonas. Puedes compartirla en tus redes y presentarla 
-                  en tus actividades de sensibilización comunitaria.
+                  de la niñez y las mujeres en la <strong>Región Loreto</strong>. Puedes compartirla en tus redes y presentarla 
+                  en tus actividades de sensibilización comunitaria en postas, colegios y cuencas.
                 </p>
                 <div className="credential-actions-btns">
                   <button 
@@ -509,7 +511,7 @@ export default function YouthRegistry() {
                     className="btn btn-primary"
                     onClick={() => setActiveTab('directorio')}
                   >
-                    Ver Directorio Completo
+                    Ver Directorio Loretano Completo
                   </button>
                 </div>
               </div>
@@ -518,8 +520,8 @@ export default function YouthRegistry() {
               <div className="id-card-element">
                 <div className="id-card-header">
                   <div className="id-header-top">
-                    <span className="id-flag">🇵🇪 RED AMAZONÍA CON DERECHOS</span>
-                    <span className="id-serial">N° DEF-{lastRegistered.id.slice(-6).toUpperCase()}</span>
+                    <span className="id-flag">🇵🇪 RED AMAZONÍA LORETANA CON DERECHOS</span>
+                    <span className="id-serial">N° DEF-LOR-{lastRegistered.id.slice(-6).toUpperCase()}</span>
                   </div>
                   <h4 className="id-org-title">CREDENCIAL DE VOLUNTARIADO Y SENSIBILIZACIÓN</h4>
                 </div>
@@ -544,7 +546,7 @@ export default function YouthRegistry() {
                     </div>
 
                     <div className="id-field">
-                      <span className="lbl">ÁMBITO TERRITORIAL:</span>
+                      <span className="lbl">ÁMBITO TERRITORIAL (LORETO):</span>
                       <span className="val">{lastRegistered.province}</span>
                     </div>
 
@@ -557,11 +559,11 @@ export default function YouthRegistry() {
 
                 <div className="id-card-footer">
                   <div className="id-commitment">
-                    "Por una Amazonía con justicia, salud intercultural y sin violencia hacia las niñas Awajún y Wampís."
+                    "Por una Amazonía Loretana con justicia, salud intercultural y sin violencia hacia las niñas y mujeres."
                   </div>
                   <div className="id-seal">
                     <IconShield size={24} />
-                    <span>ACREDITACIÓN CIUDADANA</span>
+                    <span>ACREDITACIÓN LORETO</span>
                   </div>
                 </div>
               </div>
