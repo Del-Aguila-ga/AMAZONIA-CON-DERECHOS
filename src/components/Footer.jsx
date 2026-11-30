@@ -1,76 +1,61 @@
 import React from 'react';
-import { IconScale, IconPhone, IconShield, IconHeartPulse, IconUsers } from './Icons';
+import { IconScale, IconPhone, IconShield, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-content">
-        <div className="footer-main-grid">
-          {/* Brand Col */}
-          <div className="footer-col brand-col">
-            <div className="footer-brand">
-              <span className="footer-logo-badge">
-                <IconScale size={24} />
-              </span>
-              <span className="footer-brand-title">AMAZONÍA LORETANA CON DERECHOS</span>
-            </div>
-            <p className="footer-mission">
-              Plataforma cívica independiente para la visibilización de la pobreza multidimensional en la 
-              <strong> Región Loreto</strong>, la exigencia de justicia tomando como ejemplo emblemático el caso de Condorcanqui, 
-              y la articulación de organizaciones juveniles en las cuencas de Loreto y la Amazonía peruana.
-            </p>
-            <div className="footer-emergency-pill">
-              <IconPhone size={16} />
-              <span>Línea 100 y Línea 113 gratuitas las 24 horas</span>
+      <div className="container footer-content-summarized">
+        {/* Brand & Purpose in a concise, high-contrast summary */}
+        <div className="footer-summary-top">
+          <div className="footer-brand-simple">
+            <span className="footer-logo-badge">
+              <IconScale size={24} />
+            </span>
+            <div>
+              <h3 className="footer-title-bold">AMAZONÍA LORETANA CON DERECHOS</h3>
+              <p className="footer-subtitle-concise">
+                Observatorio cívico por la niñez y las cuencas de Loreto • Frente a la pobreza multidimensional y por justicia social.
+              </p>
             </div>
           </div>
 
-          {/* Quick Nav Col */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Secciones de la Plataforma</h4>
-            <ul className="footer-links">
-              <li><a href="#pobreza">Pobreza Multidimensional en Loreto</a></li>
-              <li><a href="#condorcanqui">Ejemplo Emblemático: Condorcanqui</a></li>
-              <li><a href="#juego">Minijuego Fluvial de los Derechos</a></li>
-              <li><a href="#derechos">Conoce tus Derechos (Leyes)</a></li>
-              <li><a href="#mapa">Mapa de las 8 Provincias de Loreto</a></li>
-              <li><a href="#historias">Historias y Testimonios</a></li>
-              <li><a href="#ayuda">Dónde Puedo Recibir Ayuda</a></li>
-              <li><a href="#propuestas">Propuestas Ciudadanas Loretanas</a></li>
-              <li><a href="#voluntariado">Registro de Voluntariados de Loreto</a></li>
-            </ul>
-          </div>
+          {/* Quick Access to the 4 Core Sections */}
+          <nav className="footer-nav-simple" aria-label="Navegación del pie de página">
+            <a href="#pobreza" className="footer-quick-link">Pobreza Multidimensional</a>
+            <a href="#derechos" className="footer-quick-link">Derechos</a>
+            <a href="#ayuda" className="footer-quick-link urgent-link">Ayuda Urgente</a>
+            <a href="#voluntariado" className="footer-quick-link">Registro Voluntariado</a>
+          </nav>
+        </div>
 
-          {/* Emergency & Solidarity Col */}
-          <div className="footer-col">
-            <h4 className="footer-col-title">Líneas de Auxilio Urgente</h4>
-            <ul className="footer-hotlines-list">
-              <li>
-                <strong>Línea 100:</strong> Violencia familiar y sexual (MIMP)
-              </li>
-              <li>
-                <strong>Línea 113 (Op. 4):</strong> Salud, VIH y Tratamiento TARV (MINSA)
-              </li>
-              <li>
-                <strong>0800-15170:</strong> Defensoría del Pueblo (Gratuito nacional)
-              </li>
-              <li>
-                <strong>SíseVe (Minedu):</strong> Reporte contra violencia escolar
-              </li>
-            </ul>
+        {/* Compact Emergency Hotlines Banner */}
+        <div className="footer-emergency-strip">
+          <div className="emergency-strip-label">
+            <IconAlertCircle size={18} />
+            <span>Auxilio Gratuito 24/7:</span>
+          </div>
+          <div className="emergency-strip-pills">
+            <a href="tel:100" className="footer-pill-btn hotline-100">
+              <IconPhone size={14} /> Línea 100 (Violencia)
+            </a>
+            <a href="tel:113" className="footer-pill-btn hotline-113">
+              <IconPhone size={14} /> Línea 113 (Salud y VIH)
+            </a>
+            <a href="tel:080015170" className="footer-pill-btn hotline-defensoria">
+              <IconShield size={14} /> Defensoría: 0800-15170
+            </a>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="footer-bottom-bar">
-          <p className="copyright-text">
-            © {new Date().getFullYear()} Amazonía Loretana con Derechos. Desarrollado con pertinencia cultural en solidaridad con los pueblos 
-            Kukama Kukamiria, Awajún, Wampís, Shawii, Kichwa, Matsés, Tikuna, Urarina, Murui y todas las familias de la Región Loreto.
+        {/* Clean bottom line with copyright & source reference */}
+        <div className="footer-summary-bottom">
+          <p className="footer-copy-text">
+            © {new Date().getFullYear()} Amazonía Loretana con Derechos • Respaldado con datos oficiales de INEI, ENDES, SUNASS, Defensoría del Pueblo y CDC Perú.
           </p>
-          <div className="bottom-badges">
-            <span className="bottom-tag">Región Loreto</span>
-            <span className="bottom-tag">Justicia Social</span>
-            <span className="bottom-tag">Cero Violencia a la Niñez</span>
+          <div className="footer-simple-tags">
+            <span className="footer-tag-clean">Región Loreto</span>
+            <span className="footer-tag-clean">Pueblos Originarios</span>
+            <span className="footer-tag-clean">Derechos de la Niñez</span>
           </div>
         </div>
       </div>

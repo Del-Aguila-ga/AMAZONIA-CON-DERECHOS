@@ -2945,168 +2945,193 @@
   color: var(--green-emerald);
 }
 
-/* 11. FOOTER */
+/* 11. FOOTER (RESUMIDO, LIMPIO Y DE ALTA VISIBILIDAD) */
 .site-footer {
-  background: var(--green-deep);
+  background: linear-gradient(180deg, #07261d 0%, #041a13 100%);
   color: #ffffff;
-  padding: 80px 0 36px;
+  padding: 48px 0 28px;
+  border-top: 3px solid var(--green-emerald);
   margin-top: auto;
 }
 
-.footer-main-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 54px;
+.footer-content-summarized {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
-@media (max-width: 900px) {
-  .footer-main-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
+.footer-summary-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.footer-brand {
+.footer-brand-simple {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
 }
 
 .footer-logo-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   background: var(--green-emerald);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
-.footer-brand-title {
+.footer-title-bold {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
+  color: #ffffff;
   letter-spacing: -0.01em;
+  margin-bottom: 4px;
 }
 
-.footer-mission {
-  font-size: 0.9rem;
+.footer-subtitle-concise {
+  font-size: 0.95rem;
   color: #a7f3d0;
-  line-height: 1.65;
-  margin-bottom: 24px;
-  max-width: 420px;
+  line-height: 1.45;
+  max-width: 580px;
 }
 
-.footer-emergency-pill {
-  display: inline-flex;
+.footer-nav-simple {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-quick-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.footer-quick-link:hover {
+  background: var(--green-emerald);
+  color: #ffffff;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.footer-quick-link.urgent-link {
+  background: rgba(217, 56, 58, 0.25);
+  border-color: rgba(217, 56, 58, 0.5);
+  color: #fecaca;
+}
+
+.footer-quick-link.urgent-link:hover {
+  background: var(--urgent-red);
+  color: #ffffff;
+}
+
+/* Tira de líneas de auxilio de emergencia */
+.footer-emergency-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 14px 22px;
+  flex-wrap: wrap;
+}
+
+.emergency-strip-label {
+  display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
+  font-weight: 800;
   color: #ffd880;
-  font-weight: 600;
 }
 
-.footer-col-title {
-  font-size: 1.05rem;
-  color: #ffffff;
-  margin-bottom: 18px;
-  position: relative;
-  padding-bottom: 8px;
-}
-
-.footer-col-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 32px;
-  height: 2px;
-  background: var(--green-emerald);
-}
-
-.footer-links {
-  list-style: none;
+.emergency-strip-pills {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
-.footer-links a {
-  font-size: 0.88rem;
-  color: #cbd5e1;
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.footer-links a:hover {
-  color: #34d399;
-  padding-left: 4px;
-}
-
-.footer-hotlines-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 0.85rem;
-  color: #e2e8f0;
-  margin-bottom: 24px;
-}
-
-.footer-quick-exit-box {
-  background: rgba(255, 255, 255, 0.06);
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: #cbd5e1;
-}
-
-.btn-exit-footer {
-  background: #ffffff;
-  color: var(--green-deep);
-  border: none;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
+.footer-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
   font-weight: 700;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: opacity var(--transition-fast);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.btn-exit-footer:hover {
-  opacity: 0.9;
+.footer-pill-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
 }
 
-.footer-bottom-bar {
+.footer-pill-btn.hotline-100 {
+  background: var(--urgent-red);
+}
+
+.footer-pill-btn.hotline-113 {
+  background: #2563eb;
+}
+
+.footer-pill-btn.hotline-defensoria {
+  background: var(--green-forest);
+  border: 1px solid #34d399;
+}
+
+/* Pie inferior conciso */
+.footer-summary-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 28px;
+  padding-top: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.copyright-text {
-  font-size: 0.82rem;
-  color: #94a3b8;
-  max-width: 700px;
-  line-height: 1.5;
+.footer-copy-text {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  max-width: 680px;
 }
 
-.bottom-badges {
+.footer-simple-tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.footer-tag-clean {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a7f3d0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .bottom-tag {
@@ -4193,6 +4218,7 @@ html, body, *, *::before, *::after {
 
 /* ===================================================
    OPTIMIZACIÓN RESPONSIVA Y REDIMENSIÓN PARA CELULARES
+   (Diseñado para evitar fatiga mental, sobrecarga cognitiva y maximizar visibilidad tipográfica)
    =================================================== */
 
 /* En dispositivos táctiles (smartphones), permitir interacción táctil nativa */
@@ -4206,276 +4232,426 @@ html, body, *, *::before, *::after {
 }
 
 @media (max-width: 768px) {
-  /* Contenedores y secciones */
+  /* Contenedores y secciones con descanso visual */
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .section-padding {
-    padding: 48px 0;
+    padding: 54px 0;
   }
 
   .section-header {
-    margin-bottom: 28px;
+    margin-bottom: 34px;
   }
 
   .section-title {
-    font-size: 1.65rem;
-    line-height: 1.2;
-    margin-bottom: 10px;
+    font-size: 1.85rem;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: var(--green-deep);
   }
 
   .section-subtitle {
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    font-weight: 500;
   }
 
-  /* Header y navegación móvil */
+  /* Header y navegación móvil clara y legible */
   .emergency-ribbon {
-    font-size: 0.75rem;
-    padding: 6px 0;
+    font-size: 0.85rem;
+    padding: 8px 0;
   }
 
   .ribbon-content {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .ribbon-alert {
+    font-size: 0.85rem;
+    font-weight: 700;
   }
 
   .ribbon-links {
     width: 100%;
+    display: flex;
+    gap: 8px;
     justify-content: space-between;
   }
 
+  .ribbon-btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    padding: 7px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    min-height: 38px;
+  }
+
   .brand-logo {
-    gap: 10px;
+    gap: 12px;
   }
 
   .logo-badge {
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
   }
 
   .logo-title {
-    font-size: 0.96rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.15;
   }
 
   .logo-subtitle {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
   }
 
-  /* Hero Section en celular */
+  /* Menú desplegable móvil */
+  .nav-menu.is-open {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 18px;
+    gap: 12px;
+    background: #ffffff;
+    border-bottom: 3px solid var(--green-emerald);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .nav-btn-link, .nav-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 1.02rem;
+    font-weight: 750;
+    border-radius: 10px;
+    min-height: 48px;
+    text-align: center;
+  }
+
+  /* Hero Section en celular: espacioso, sin agobio visual */
   .hero-section {
-    padding: 40px 0 52px;
+    padding: 44px 0 56px;
   }
 
   .hero-badge {
-    font-size: 0.72rem;
-    padding: 4px 12px;
-    margin-bottom: 16px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    margin-bottom: 18px;
   }
 
   .hero-title {
-    font-size: 1.75rem;
-    line-height: 1.22;
-    margin-bottom: 14px;
+    font-size: 1.95rem;
+    line-height: 1.28;
+    margin-bottom: 16px;
+    font-weight: 850;
   }
 
   .hero-description {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    font-size: 1.05rem;
+    line-height: 1.68;
+    margin-bottom: 24px;
+    color: #f1fdf6;
+    font-weight: 500;
   }
 
   .hero-actions {
     flex-direction: column;
     width: 100%;
-    gap: 10px;
-    margin-bottom: 32px;
+    gap: 12px;
+    margin-bottom: 34px;
   }
 
   .hero-actions .btn {
     width: 100%;
-    padding: 12px 18px;
-    font-size: 0.92rem;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 750;
+    min-height: 48px;
+    border-radius: 12px;
   }
 
-  /* Fotografía del Hero en celular */
+  /* Fotografía del Hero en celular con textos nítidos */
   .hero-photo-showcase {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
 
   .hero-loreto-image {
-    height: 220px;
+    height: 240px;
+    border-radius: 16px;
   }
 
   .photo-overlay-badge {
-    font-size: 0.68rem;
-    padding: 4px 10px;
-    top: 10px;
-    left: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    top: 12px;
+    left: 12px;
   }
 
   .photo-caption-bar {
-    padding: 12px 14px;
+    padding: 14px 16px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-  }
-
-  .caption-text {
-    font-size: 0.78rem;
-    line-height: 1.45;
-  }
-
-  /* Métricas del Hero en celular */
-  .hero-metrics-grid {
-    grid-template-columns: 1fr;
     gap: 12px;
   }
 
+  .caption-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #ffffff;
+  }
+
+  .cap-tag {
+    font-size: 0.82rem;
+    font-weight: 750;
+    padding: 5px 10px;
+  }
+
+  /* Métricas del Hero en celular: tarjetas limpias y legibles */
+  .hero-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
   .metric-card {
-    padding: 16px;
+    padding: 22px 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1.5px solid #d1ded7;
+    box-shadow: 0 4px 14px rgba(6, 40, 30, 0.05);
   }
 
   .metric-val {
-    font-size: 1.9rem;
+    font-size: 2.3rem;
+    font-weight: 850;
+    color: var(--green-deep);
   }
 
   .metric-title {
-    font-size: 0.88rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--green-deep);
+    margin-bottom: 8px;
   }
 
   .metric-note {
-    font-size: 0.78rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-main);
+    margin-bottom: 14px;
   }
 
   .metric-source-badge {
-    font-size: 0.68rem;
+    font-size: 0.84rem;
+    font-weight: 750;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #e8f5f0;
+    color: #0f3d2e;
+    border: 1px solid #c3ded2;
   }
 
-  /* Pobreza Multidimensional */
+  /* Pobreza Multidimensional: interactiva y sin estrés visual */
   .tab-pills-wrapper {
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: 10px;
+    margin-bottom: 26px;
   }
 
   .tab-pill {
     width: 100%;
     text-align: center;
-    padding: 10px 14px;
-    font-size: 0.85rem;
+    padding: 13px 18px;
+    font-size: 0.98rem;
+    font-weight: 750;
+    min-height: 48px;
+    border-radius: 12px;
   }
 
   .multidimensional-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .dimension-btn {
-    padding: 12px 14px;
-    gap: 12px;
+    padding: 14px 16px;
+    gap: 14px;
+    min-height: 52px;
+    border-radius: 12px;
   }
 
   .dim-btn-icon {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .dim-btn-text strong {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .dim-btn-text span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
   }
 
   .dimension-detail-card {
-    padding: 20px 16px;
+    padding: 24px 18px;
+    border-radius: 18px;
+    border: 1.5px solid #d1ded7;
   }
 
   .detail-title {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
+    font-weight: 850;
+    margin-bottom: 14px;
   }
 
   .detail-stat-box {
-    padding: 14px 16px;
+    padding: 16px 18px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 22px;
+    border-radius: 12px;
   }
 
   .stat-number {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
+    font-weight: 850;
   }
 
   .stat-label {
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 750;
+    color: var(--green-deep);
   }
 
   .detail-item {
-    font-size: 0.88rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-main);
   }
 
   .comparator-cards {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .comp-card {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 16px;
   }
 
-  /* Fuentes Confiables */
+  .comp-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .comp-list li {
+    font-size: 0.96rem;
+    line-height: 1.58;
+    color: var(--text-main);
+  }
+
+  /* Fuentes Confiables: bloques contrastados y descansados */
   .sources-official-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .source-card-header {
-    padding: 18px 16px 12px;
+    padding: 20px 18px 14px;
   }
 
   .source-institution-title {
-    font-size: 1rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .source-role-badge {
+    font-size: 0.84rem;
+    font-weight: 750;
+    padding: 5px 10px;
   }
 
   .source-card-body {
-    padding: 0 16px 12px;
+    padding: 0 18px 14px;
+  }
+
+  .source-data-list li {
+    font-size: 0.96rem;
+    line-height: 1.58;
+    color: var(--text-main);
   }
 
   .source-card-footer {
-    padding: 10px 16px;
+    padding: 12px 18px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
   }
 
   .sources-guarantee-banner {
     flex-direction: column;
-    text-align: center;
-    padding: 18px 16px;
-    gap: 12px;
+    text-align: left;
+    padding: 22px 18px;
+    gap: 14px;
+    border-radius: 16px;
   }
 
-  /* Condorcanqui */
+  .guarantee-text h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .guarantee-text p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  /* Condorcanqui: impacto respetuoso y tipografía clara */
   .case-spotlight-ribbon {
-    font-size: 0.72rem;
-    padding: 8px 14px;
-    margin-bottom: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 8px 16px;
+    margin-bottom: 22px;
   }
 
   .condorcanqui-metrics-row {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 28px;
   }
 
   .case-metric-box {
-    padding: 14px 10px;
+    padding: 16px 12px;
+    border-radius: 14px;
   }
 
   .case-metric-number {
-    font-size: 1.7rem;
+    font-size: 1.95rem;
+    font-weight: 850;
   }
 
   .case-metric-label {
-    font-size: 0.74rem;
+    font-size: 0.88rem;
+    font-weight: 750;
+    color: var(--text-main);
+    line-height: 1.35;
   }
 
   .case-content-grid {
@@ -4484,136 +4660,174 @@ html, body, *, *::before, *::after {
   }
 
   .demands-box {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
   .demands-header h3 {
-    font-size: 1.25rem;
+    font-size: 1.35rem;
+    font-weight: 800;
   }
 
   .demand-item {
-    font-size: 0.85rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
   }
 
   .case-action-callout {
-    padding: 16px;
+    padding: 20px 18px;
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
+    gap: 16px;
+    border-radius: 16px;
   }
 
   .callout-actions {
     flex-direction: column;
     width: 100%;
+    gap: 10px;
   }
 
   .callout-actions .btn {
     width: 100%;
+    min-height: 48px;
+    font-size: 0.98rem;
+    font-weight: 750;
   }
 
-  /* Minijuego en celular */
+  /* Minijuego en celular: controles y textos cómodos */
   .game-stage-wrapper {
-    padding: 12px;
+    padding: 14px;
+    border-radius: 16px;
   }
 
   .game-stats-header {
-    gap: 6px;
+    gap: 8px;
     justify-content: space-between;
   }
 
   .stat-pill {
-    padding: 6px 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
   }
 
   .stat-pill .lbl {
-    font-size: 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--green-deep);
   }
 
   .stat-pill .val {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
+    font-weight: 850;
   }
 
   .game-river-arena {
-    height: 360px;
+    height: 380px;
+    border-radius: 16px;
   }
 
   .game-overlay-card {
-    padding: 16px 12px;
+    padding: 22px 16px;
+    border-radius: 16px;
   }
 
   .game-overlay-card h3 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    font-weight: 800;
   }
 
   .game-overlay-card p {
-    font-size: 0.82rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
 
   .game-legend-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 18px;
   }
 
   .legend-item {
-    padding: 6px 10px;
-    font-size: 0.75rem;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 8px;
   }
 
-  /* Derechos */
+  /* Derechos: buscador y tarjetas legibles */
   .search-input-wrapper {
     max-width: 100%;
   }
 
   .search-field {
-    padding: 10px 36px 10px 38px;
-    font-size: 0.88rem;
+    padding: 12px 38px 12px 42px;
+    font-size: 0.98rem;
+    min-height: 48px;
+    border-radius: 12px;
   }
 
   .chip-btn {
-    font-size: 0.78rem;
-    padding: 6px 12px;
+    font-size: 0.88rem;
+    font-weight: 750;
+    padding: 8px 16px;
+    min-height: 42px;
+    border-radius: 20px;
   }
 
   .right-card-header {
-    padding: 16px;
+    padding: 18px;
   }
 
   .right-title {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
+    font-weight: 800;
   }
 
   .right-card-body {
-    padding: 0 16px 18px;
+    padding: 0 18px 20px;
   }
 
   .right-intro-text {
-    font-size: 0.92rem;
-    padding: 12px 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 14px 0;
+    color: var(--text-main);
   }
 
   .right-rules-box {
-    padding: 14px;
+    padding: 16px;
+    border-radius: 12px;
   }
 
-  /* Mapa de Desigualdades */
+  .rule-row {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+
+  /* Mapa de Desigualdades: navegación fluida */
   .map-toolbar {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 14px;
   }
 
   .metric-toggle-group {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 8px;
   }
 
   .metric-toggle-btn {
     width: 100%;
     text-align: center;
-    font-size: 0.8rem;
-    padding: 8px 12px;
+    font-size: 0.92rem;
+    font-weight: 750;
+    padding: 11px 14px;
+    min-height: 46px;
+    border-radius: 10px;
   }
 
   .region-filter-group {
@@ -4623,153 +4837,231 @@ html, body, *, *::before, *::after {
 
   .map-dashboard-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
   }
 
   .provinces-cards-list {
-    padding: 16px;
+    padding: 18px;
+    border-radius: 16px;
   }
 
   .provinces-scroll-area {
-    max-height: 320px;
+    max-height: 340px;
+  }
+
+  .prov-select-btn {
+    padding: 12px 14px;
+    min-height: 48px;
+    border-radius: 10px;
+  }
+
+  .prov-btn-name {
+    font-size: 0.98rem;
+    font-weight: 800;
   }
 
   .inspector-card {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
   .inspector-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 850;
   }
 
   .inspector-kpis {
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 20px;
   }
 
   .kpi-box {
-    padding: 12px 8px;
+    padding: 14px 10px;
+    border-radius: 12px;
   }
 
   .kpi-val {
-    font-size: 1.4rem;
+    font-size: 1.65rem;
+    font-weight: 850;
+  }
+
+  .kpi-lbl {
+    font-size: 0.86rem;
+    font-weight: 750;
+    color: var(--text-muted);
   }
 
   .inspector-details-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .prov-detail-item {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--text-main);
   }
 
   .map-methodology-footer {
-    padding: 16px 14px;
+    padding: 18px 16px;
+    border-radius: 14px;
   }
 
   .methodology-sources-pills {
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
-  /* Historias */
+  .source-pill-tag {
+    font-size: 0.85rem;
+    font-weight: 750;
+    padding: 6px 12px;
+  }
+
+  /* Historias: lectura agradable y testimonios visibles */
   .stories-container-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
   }
 
   .story-tab-card {
-    padding: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    min-height: 48px;
   }
 
   .story-featured-card {
-    padding: 20px 16px;
+    padding: 24px 18px;
+    border-radius: 18px;
   }
 
   .featured-title {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
+    font-weight: 850;
   }
 
   .featured-quote {
-    padding: 14px 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin: 18px 0;
   }
 
   .featured-quote p {
-    font-size: 0.98rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--green-deep);
+    font-weight: 600;
   }
 
   .featured-body-text p {
-    font-size: 0.92rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-main);
   }
 
-  /* Ayuda y Hotlines */
+  /* Ayuda y Hotlines: números grandes y claros */
   .emergency-hotlines-banner {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .hotline-card {
-    padding: 18px 16px;
+    padding: 20px 18px;
+    border-radius: 16px;
   }
 
   .hotline-details h3 {
-    font-size: 1.45rem;
+    font-size: 1.65rem;
+    font-weight: 850;
+  }
+
+  .hotline-desc {
+    font-size: 0.96rem;
+    line-height: 1.5;
   }
 
   .help-cards-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
-  /* Propuestas */
+  .help-center-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  /* Propuestas: tarjetas limpias y formulario espacioso */
   .proposals-cards-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .proposal-card {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .prop-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .prop-desc {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-main);
   }
 
   .add-proposal-container {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
   .add-proposal-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 12px;
   }
 
   .form-row-two {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .form-submit-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 14px;
   }
 
   .form-submit-row .btn {
     width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    font-weight: 750;
   }
 
-  /* Registro y Carnet */
+  /* Registro y Carnet Digital */
   .registry-nav-tabs {
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .reg-tab-btn {
     width: 100%;
     justify-content: center;
-    font-size: 0.85rem;
-    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-weight: 750;
+    padding: 12px 16px;
+    min-height: 48px;
+    border-radius: 12px;
   }
 
   .registry-filters-bar {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .search-box {
@@ -4778,6 +5070,7 @@ html, body, *, *::before, *::after {
 
   .dropdowns-row {
     flex-direction: column;
+    gap: 10px;
   }
 
   .select-wrap {
@@ -4786,105 +5079,221 @@ html, body, *, *::before, *::after {
 
   .select-wrap select {
     width: 100%;
+    min-height: 48px;
+    font-size: 0.95rem;
+    border-radius: 10px;
   }
 
   .orgs-cards-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 
   .org-card {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .org-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .org-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--text-main);
   }
 
   .form-card-wrapper {
-    padding: 20px 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
   .form-header-box h3 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
+    font-weight: 850;
   }
 
   .form-grid-two {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
+  }
+
+  .form-group label {
+    font-size: 0.96rem;
+    font-weight: 750;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-height: 48px;
+    font-size: 1rem;
+    padding: 12px 14px;
+    border-radius: 10px;
   }
 
   .credential-container {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
   }
 
   .credential-instructions h3 {
     font-size: 1.45rem;
+    font-weight: 850;
   }
 
   .credential-actions-btns {
     flex-direction: column;
     width: 100%;
+    gap: 10px;
   }
 
   .credential-actions-btns .btn {
     width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    font-weight: 750;
   }
 
   .id-card-body {
     flex-direction: column;
     align-items: center;
-    padding: 18px 14px;
-    gap: 14px;
+    padding: 20px 16px;
+    gap: 16px;
     text-align: center;
   }
 
   .id-card-footer {
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     text-align: center;
   }
 
-  /* Footer */
+  /* Footer en celular: completamente resumido y legible */
   .site-footer {
-    padding: 48px 0 28px;
+    padding: 38px 0 24px;
   }
 
-  .footer-main-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .footer-content-summarized {
+    gap: 20px;
   }
 
-  .footer-bottom-bar {
+  .footer-summary-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .footer-brand-simple {
+    gap: 12px;
+  }
+
+  .footer-logo-badge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .footer-title-bold {
+    font-size: 1.15rem;
+    font-weight: 850;
+  }
+
+  .footer-subtitle-concise {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .footer-nav-simple {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .footer-quick-link {
+    width: 100%;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    font-weight: 750;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-emergency-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .emergency-strip-pills {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .footer-pill-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 750;
+    min-height: 44px;
+  }
+
+  .footer-summary-bottom {
     flex-direction: column;
     text-align: center;
     gap: 14px;
   }
 
-  /* Botones flotantes móviles */
+  .footer-copy-text {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .footer-simple-tags {
+    justify-content: center;
+  }
+
+  /* Botones flotantes móviles ergonómicos */
   .scroll-top-widget-always {
-    bottom: 16px;
+    bottom: 18px;
     left: 16px;
   }
 
   .scroll-top-arrow-btn {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+    border-width: 2.5px;
   }
 
   .arrow-up-icon {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
   .arrow-btn-text {
-    font-size: 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 800;
   }
 
   .glitter-control-widget {
-    bottom: 16px;
+    bottom: 18px;
     right: 16px;
   }
 
   .glitter-toggle-btn {
-    padding: 6px 12px;
-    font-size: 0.72rem;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-weight: 750;
+    border-radius: 20px;
   }
 }
