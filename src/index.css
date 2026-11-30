@@ -1,43 +1,45 @@
-/* Reset y Sistema de Diseño para "Amazonía con Derechos" */
+/* Reset y Sistema de Diseño para "Amazonía con Derechos" - Paleta Clara, Fresca y Ultra-Legible */
 :root {
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Paleta Inspirada en la Amazonía */
-  --green-deep: #06281e;
-  --green-dark: #0d382b;
-  --green-forest: #144e3d;
-  --green-emerald: #1d7056;
-  --green-light: #e8f5f0;
-  --green-subtle: #f0f7f4;
+  /* Paleta Clara y Luminosa Inspirada en la Amazonía */
+  --green-deep: #064e3b;      /* Verde esmeralda profundo para encabezados (máxima legibilidad) */
+  --green-dark: #047857;      /* Verde esmeralda institucional */
+  --green-forest: #059669;    /* Verde esmeralda vivo para botones primarios */
+  --green-emerald: #10b981;   /* Verde brillante para acentos */
+  --green-light: #ecfdf5;     /* Fondo menta claro luminoso */
+  --green-subtle: #f0fdf4;    /* Fondo menta suave */
 
-  --terracotta: #c85a32;
-  --terracotta-hover: #b34a24;
-  --terracotta-light: #fbeee9;
+  --terracotta: #c2410c;
+  --terracotta-hover: #9a3412;
+  --terracotta-light: #fff7ed;
 
-  --gold: #d99b26;
-  --gold-light: #fef6e7;
+  --gold: #b45309;
+  --gold-light: #fef3c7;
 
-  --urgent-red: #d9383a;
-  --urgent-red-hover: #b8282a;
-  --urgent-light: #feecec;
+  --urgent-red: #dc2626;
+  --urgent-red-hover: #b91c1c;
+  --urgent-light: #fef2f2;
 
-  --text-main: #0e1e17;
-  --text-muted: #2a4338;
-  --text-light: #446054;
+  /* Tipografías Ultra-Legibles y de Alto Contraste */
+  --text-main: #0f172a;       /* Slate 900: negro nítido, fácil de leer en cualquier pantalla */
+  --text-muted: #334155;      /* Slate 700: texto secundario oscuro y nítido */
+  --text-light: #475569;      /* Slate 600: subtítulos perfectamente legibles */
   --text-white: #ffffff;
 
-  --bg-main: #f5f8f6;
-  --bg-card: #ffffff;
-  --bg-alt: #edf4f0;
+  /* Fondos 100% Claros, Limpios y Luminosos */
+  --bg-main: #f8fafc;         /* Blanco roto fresco */
+  --bg-card: #ffffff;         /* Blanco puro */
+  --bg-alt: #f1f5f9;          /* Gris claro suave para contrastar */
 
-  --border-light: #d1ded7;
-  --border-medium: #b4cbc0;
+  --border-light: #e2e8f0;    /* Bordes sutiles y limpios */
+  --border-medium: #cbd5e1;   /* Bordes definidos */
 
-  --shadow-sm: 0 2px 6px rgba(6, 40, 30, 0.05);
-  --shadow-md: 0 6px 18px rgba(6, 40, 30, 0.08);
-  --shadow-lg: 0 14px 34px rgba(6, 40, 30, 0.12);
-  --shadow-hover: 0 10px 24px rgba(29, 112, 86, 0.15);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 10px 24px rgba(5, 150, 105, 0.12);
 
   --radius-sm: 8px;
   --radius-md: 14px;

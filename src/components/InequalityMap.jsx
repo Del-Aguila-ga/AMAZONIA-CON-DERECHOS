@@ -56,28 +56,34 @@ export default function InequalityMap() {
           </p>
         </div>
 
-        {/* Metric Selector & Filter Bar */}
-        <div className="map-toolbar">
-          <div className="metric-toggle-group">
-            <span className="toolbar-label">Indicador a comparar:</span>
+        {/* Selector de Indicador Organizado y Limpio */}
+        <div className="map-toolbar-organized">
+          <div className="metric-step-header">
+            <span className="step-number-tag">Paso 1</span>
+            <span className="toolbar-label">Elige qué indicador deseas comparar:</span>
+          </div>
+          <div className="metric-toggle-group-clean">
             {metrics.map((m) => (
               <button
                 key={m.id}
                 type="button"
-                className={`metric-toggle-btn ${selectedMetric === m.id ? 'active' : ''}`}
+                className={`metric-toggle-btn-clean ${selectedMetric === m.id ? 'active' : ''}`}
                 onClick={() => setSelectedMetric(m.id)}
               >
-                {m.label}
+                <span className="metric-btn-label">{m.label}</span>
               </button>
             ))}
           </div>
 
-          <div className="region-filter-group">
-            <IconFilter size={16} />
+          <div className="region-filter-wrap">
+            <label htmlFor="region-filter" className="region-filter-lbl">
+              <IconFilter size={16} /> Filtrar zona:
+            </label>
             <select 
+              id="region-filter"
               value={filterRegion} 
               onChange={(e) => setFilterRegion(e.target.value)}
-              className="region-select"
+              className="region-select-clean"
             >
               <option value="all">Todas las Regiones (Loreto + Condorcanqui)</option>
               <option value="Loreto">Solo Provincias de Loreto (8)</option>
@@ -90,8 +96,30 @@ export default function InequalityMap() {
         <div className="map-active-source-banner">
           <span className="source-label-icon">📋</span>
           <span>
-            <strong>Fuente oficial de este indicador ({activeMetricObj.label}):</strong> {activeMetricObj.source}
+            <strong>Fuente oficial ({activeMetricObj.label}):</strong> {activeMetricObj.source}
           </span>
+        </div>
+
+        {/* SELECTOR RÁPIDO PARA CELULAR (Organizado e Inmediato) */}
+        <div className="mobile-province-quickpicker">
+          <div className="quickpicker-header">
+            <span className="step-number-tag">Paso 2</span>
+            <strong>Selecciona una provincia para ver su diagnóstico:</strong>
+          </div>
+          <select
+            value={selectedProvince.id}
+            onChange={(e) => {
+              const found = PROVINCES_DATA.find(p => p.id === e.target.value);
+              if (found) setSelectedProvince(found);
+            }}
+            className="mobile-province-select"
+          >
+            {filteredProvinces.map((prov) => (
+              <option key={prov.id} value={prov.id}>
+                📍 {prov.name} ({prov.region}) — {prov[selectedMetric]}%
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Interactive Dashboard Grid */}

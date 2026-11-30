@@ -38,21 +38,23 @@ export default function MultidimensionalPoverty() {
           </p>
         </div>
 
-        {/* Tab switchers */}
-        <div className="tab-pills-wrapper">
+        {/* Selector de Vista Limpio y Organizado */}
+        <div className="tab-pills-wrapper-organized">
           <button 
             type="button"
-            className={`tab-pill ${activeTab === 'dimensiones' ? 'active' : ''}`}
+            className={`tab-pill-clean ${activeTab === 'dimensiones' ? 'active' : ''}`}
             onClick={() => setActiveTab('dimensiones')}
           >
-            Las 5 Dimensiones de la Privación Amazónica
+            <span className="tab-pill-icon">📊</span>
+            <span className="tab-pill-text">1. Las 5 Dimensiones en Loreto</span>
           </button>
           <button 
             type="button"
-            className={`tab-pill ${activeTab === 'comparador' ? 'active' : ''}`}
+            className={`tab-pill-clean ${activeTab === 'comparador' ? 'active' : ''}`}
             onClick={() => setActiveTab('comparador')}
           >
-            Comparador: Pobreza Monetaria vs. Pobreza Multidimensional
+            <span className="tab-pill-icon">⚖️</span>
+            <span className="tab-pill-text">2. Comparativa Loreto vs. Lima</span>
           </button>
         </div>
 

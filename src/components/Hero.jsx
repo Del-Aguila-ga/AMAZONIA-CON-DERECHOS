@@ -25,17 +25,33 @@ export default function Hero() {
           de este abandono estatal sobre niñas y escolares <strong>Awajún y Wampís</strong>.
         </p>
 
-        {/* Quick CTA Actions (Streamlined for Mobile & Desktop) */}
-        <div className="hero-actions">
-          <a href="#condorcanqui" className="btn btn-primary">
-            Ver Caso Condorcanqui <IconChevronRight size={18} />
-          </a>
-          <a href="#juego" className="btn btn-accent">
-            🎮 Minijuego Fluvial
-          </a>
-          <a href="#mapa" className="btn btn-outline">
-            Mapa de Loreto
-          </a>
+        {/* Botones Principales Claros y Organizados */}
+        <div className="hero-actions-organized">
+          <div className="hero-primary-btns">
+            <a href="#pobreza" className="btn btn-primary-clean">
+              📊 Ver Diagnóstico de Pobreza
+            </a>
+            <a href="#ayuda" className="btn btn-urgent-clean">
+              🚨 Líneas de Ayuda Urgente 24/7
+            </a>
+          </div>
+
+          {/* Accesos directos secundarios organizados */}
+          <div className="hero-shortcuts-row">
+            <span className="shortcuts-label">Accesos directos:</span>
+            <a href="#mapa" className="hero-shortcut-chip">
+              📍 Mapa de 8 Provincias
+            </a>
+            <a href="#condorcanqui" className="hero-shortcut-chip">
+              ⚖️ Caso Condorcanqui
+            </a>
+            <a href="#juego" className="hero-shortcut-chip">
+              🎮 Minijuego Fluvial
+            </a>
+            <a href="#voluntariado" className="hero-shortcut-chip">
+              🤝 Voluntariado
+            </a>
+          </div>
         </div>
 
         {/* FEATURED DOCUMENTARY PHOTOGRAPHY OF LORETO (Responsive) */}
