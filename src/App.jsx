@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
+import TelemetryHUD from './components/TelemetryHUD';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import LoretoGallery from './components/LoretoGallery';
 import MultidimensionalPoverty from './components/MultidimensionalPoverty';
 import ReliableSources from './components/ReliableSources';
 import CondorcanquiCase from './components/CondorcanquiCase';
@@ -13,11 +15,21 @@ import YouthRegistry from './components/YouthRegistry';
 import Footer from './components/Footer';
 import IndigenousGirlCursor from './components/IndigenousGirlCursor';
 import './App.css';
+import './beauvoir.css';
 
 function App() {
+  const [themeMode, setThemeMode] = useState('dark'); // 'dark' | 'light'
+
+  const toggleTheme = () => {
+    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="app-layout">
-      {/* Interactive Indigenous Girl Cursor with subtle trail & scroll-to-top arrow */}
+    <div className={`app-layout beauvoir-theme beauvoir-${themeMode}`} data-beauvoir-mode={themeMode}>
+      {/* Beauvoir Studio Chapter Rail, Style Shifter & River Audio */}
+      <TelemetryHUD themeMode={themeMode} onToggleTheme={toggleTheme} />
+
+      {/* Interactive Indigenous Girl Cursor & Scroll-to-Top Arrow */}
       <IndigenousGirlCursor />
 
       {/* Top Header with navigation & emergency links */}
@@ -25,34 +37,37 @@ function App() {
 
       {/* Main Content */}
       <main>
-        {/* Hero Banner with core impact message (Loreto Region) */}
+        {/* 01. Hero Banner with Real Loreto Photography */}
         <Hero />
 
-        {/* 1. Multidimensional Poverty in Loreto (Beyond monetary poverty) */}
+        {/* 02. Horizontal Scrolling Real Documentary Gallery (Beauvoir Style) */}
+        <LoretoGallery />
+
+        {/* 03. Multidimensional Poverty in Loreto + Interactive Gap Simulator */}
         <MultidimensionalPoverty />
 
-        {/* 2. Fuentes Oficiales Confiables de los Porcentajes e Indicadores */}
+        {/* 04. Fuentes Oficiales Confiables */}
         <ReliableSources />
 
-        {/* 3. Key Emblematic Example: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
+        {/* 05. Emblematic Case: Condorcanqui & Datem del Marañón */}
         <CondorcanquiCase />
 
-        {/* 4. Conoce tus Derechos (Human rights & legal protocols) */}
+        {/* 06. Conoce tus Derechos */}
         <KnowYourRights />
 
-        {/* 5. Mapa de Desigualdades Amazónicas (Focus on Loreto's 8 Provinces) */}
+        {/* 07. Interactive River Map & Provincial Observatory */}
         <InequalityMap />
 
-        {/* 6. Historias que Necesitan ser Escuchadas (Testimonies & Dignity) */}
+        {/* 08. Historias que Necesitan ser Escuchadas */}
         <StoriesSection />
 
-        {/* 7. Dónde Puedo Recibir Ayuda (Emergency hotlines & centers directory) */}
+        {/* 09. Dónde Puedo Recibir Ayuda */}
         <HelpCenter />
 
-        {/* 8. Propuestas para una Amazonía con Derechos (Structural solutions & citizen endorsement) */}
+        {/* 10. Propuestas para una Amazonía con Derechos */}
         <ProposalsSection />
 
-        {/* 9. Registro de Organizaciones Juveniles y Voluntariados de Loreto */}
+        {/* 11. Registro de Organizaciones Juveniles y Voluntariados de Loreto */}
         <YouthRegistry />
       </main>
 

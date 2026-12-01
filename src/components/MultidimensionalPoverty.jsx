@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
 import { MULTIDIMENSIONAL_POVERTY } from '../data/platformData';
+import imgNauta from '../assets/real/real-nauta-loreto.jpg';
+import imgRios from '../assets/real/real-floating-belen.jpg';
+import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
+import imgBelen from '../assets/real-belen-palafitos.jpg';
+import imgLancha from '../assets/real/real-yurimaguas-lancha.jpg';
 import { 
   IconHeartPulse, 
   IconDroplets, 
@@ -10,9 +15,26 @@ import {
   IconAlertCircle 
 } from './Icons';
 
+const DIMENSION_IMAGES = {
+  salud: { src: imgNauta, caption: 'Foto real (Nauta, Loreto): traslados fluviales largos hacia postas con escasez de especialistas.' },
+  agua: { src: imgRios, caption: 'Foto real (Belén, Iquitos): viviendas flotantes rodeadas de río pero sin red pública de agua potable.' },
+  violencia: { src: imgEscuela, caption: 'Foto real (Escuela Awajún): defensa y resguardo de niñas y adolescentes escolares en cuencas.' },
+  educacion: { src: imgEscuela, caption: 'Foto real (Educación Intercultural): necesidad urgente de escuelas seguras y docentes bilingües.' },
+  conectividad: { src: imgLancha, caption: 'Foto real (Yurimaguas, Loreto): transporte nocturno por río en zonas sin señal telefónica ni carreteras.' },
+};
+
+const GAP_SCENARIOS = {
+  salud: { urban: 29, rural: 61.3, label: 'Anemia / Brecha de atención médica' },
+  agua: { urban: 18, rural: 84.7, label: 'Sin acceso a red de agua segura' },
+  violencia: { urban: 22, rural: 88, label: 'Falta de defensa legal oportuna' },
+  educacion: { urban: 14, rural: 43.2, label: 'Deserción escolar adolescente' },
+  conectividad: { urban: 12, rural: 91, label: 'Sin señal móvil ni internet' },
+};
+
 export default function MultidimensionalPoverty() {
   const [selectedDimension, setSelectedDimension] = useState(MULTIDIMENSIONAL_POVERTY.dimensions[0]);
   const [activeTab, setActiveTab] = useState('dimensiones'); // 'dimensiones' | 'comparador'
+  const [simScope, setSimScope] = useState('rural'); // 'rural' | 'urbano'
 
   const getDimensionIcon = (id) => {
     switch (id) {
@@ -24,6 +46,10 @@ export default function MultidimensionalPoverty() {
       default: return <IconAlertCircle size={24} />;
     }
   };
+
+  const dimPhoto = DIMENSION_IMAGES[selectedDimension.id] || DIMENSION_IMAGES.salud;
+  const gapData = GAP_SCENARIOS[selectedDimension.id] || GAP_SCENARIOS.salud;
+  const currentBarValue = simScope === 'rural' ? gapData.rural : gapData.urban;
 
   return (
     <section id="pobreza" className="section-padding bg-light">
@@ -85,12 +111,50 @@ export default function MultidimensionalPoverty() {
 
             {/* Dimension Detail Card */}
             <div className="dimension-detail-card">
+              <div className="dimension-visual-banner">
+                <img src={dimPhoto.src} alt={selectedDimension.name} />
+                <span className="dimension-visual-caption">📷 {dimPhoto.caption}</span>
+              </div>
+
               <div className="detail-top" style={{ borderLeftColor: selectedDimension.color }}>
-                <div className="detail-badge" style={{ backgroundColor: `${selectedDimension.color}15`, color: selectedDimension.color }}>
+                <div className="detail-badge" style={{ backgroundColor: 'rgba(56, 189, 248, 0.14)', color: '#7dd3fc' }}>
                   {getDimensionIcon(selectedDimension.id)}
                   <span>Dimensión Evaluada</span>
                 </div>
                 <h3 className="detail-title">{selectedDimension.name}</h3>
+              </div>
+
+              {/* Interactive Urban vs Rural Gap Simulator */}
+              <div className="reality-simulator-box">
+                <div className="sim-header">
+                  <strong>🎛️ Simulador Interactivo de Brecha ({gapData.label}):</strong>
+                  <div className="sim-toggle-group">
+                    <button
+                      type="button"
+                      className={`sim-toggle-btn ${simScope === 'rural' ? 'active' : ''}`}
+                      onClick={() => setSimScope('rural')}
+                    >
+                      Cuenca Rural Loreto
+                    </button>
+                    <button
+                      type="button"
+                      className={`sim-toggle-btn ${simScope === 'urbano' ? 'active' : ''}`}
+                      onClick={() => setSimScope('urbano')}
+                    >
+                      Promedio Urbano
+                    </button>
+                  </div>
+                </div>
+                <div className="sim-bar-track">
+                  <div
+                    className={`sim-bar-fill ${simScope === 'rural' ? 'critical' : 'moderate'}`}
+                    style={{ width: `${currentBarValue}%` }}
+                  />
+                </div>
+                <div className="sim-readout">
+                  <span>Privación estimada en {simScope === 'rural' ? 'comunidades rurales de Loreto' : 'zonas urbanas conectadas'}:</span>
+                  <strong>{currentBarValue}%</strong>
+                </div>
               </div>
 
               <div className="detail-stat-box" style={{ borderColor: `${selectedDimension.color}40` }}>

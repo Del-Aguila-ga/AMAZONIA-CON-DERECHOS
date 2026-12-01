@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 import { PROVINCES_DATA } from '../data/platformData';
+import imgRios from '../assets/real-rio-tigre-loreto.jpg';
+import imgBelen from '../assets/real-belen-palafitos.jpg';
+import imgPosta from '../assets/real/real-nauta-loreto.jpg';
+import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
+import imgLancha from '../assets/real/real-yurimaguas-lancha.jpg';
+import imgMaranon from '../assets/real/real-maranon-river.jpg';
 import { 
   IconMapPin, 
   IconDroplets, 
@@ -10,6 +16,26 @@ import {
   IconUsers,
   IconCheckCircle2 
 } from './Icons';
+
+const MAP_NODE_COORDS = {
+  putumayo: { x: 245, y: 52, short: 'Putumayo' },
+  condorcanqui: { x: 64, y: 125, short: 'Condorcanqui' },
+  datem: { x: 132, y: 148, short: 'Datem' },
+  maynas: { x: 282, y: 152, short: 'Maynas (Iquitos)' },
+  'mariscal-ramon-castilla': { x: 382, y: 148, short: 'M. R. Castilla' },
+  'alto-amazonas': { x: 130, y: 238, short: 'Alto Amazonas' },
+  'loreto-nauta': { x: 222, y: 208, short: 'Loreto (Nauta)' },
+  requena: { x: 278, y: 268, short: 'Requena' },
+  'ucayali-contamana': { x: 220, y: 340, short: 'Ucayali (Contamana)' },
+};
+
+const PROVINCE_PHOTOS = {
+  maynas: imgBelen,
+  condorcanqui: imgEscuela,
+  datem: imgMaranon,
+  'alto-amazonas': imgLancha,
+  'loreto-nauta': imgPosta,
+};
 
 export default function InequalityMap() {
   const [selectedMetric, setSelectedMetric] = useState('pobrezaMultidimensional');
@@ -122,6 +148,77 @@ export default function InequalityMap() {
           </select>
         </div>
 
+        {/* INTERACTIVE SPATIAL RIVER CONSTELLATION MAP (Outreach Space Telemetry) */}
+        <div className="loreto-spatial-map-card">
+          <div className="spatial-map-header">
+            <div>
+              <span className="hud-coord-pill">🛰️ RADAR TERRITORIAL • RED FLUVIAL DE LORETO</span>
+              <h3>Explora las 8 Provincias de Loreto y Condorcanqui en el Mapa Interactivo</h3>
+            </div>
+            <div className="spatial-legend">
+              <span><i className="dot-critical" /> ≥80% Crítico</span>
+              <span><i className="dot-high" /> 65–79% Alto</span>
+              <span><i className="dot-mod" /> &lt;65% Moderado</span>
+            </div>
+          </div>
+
+          <div className="spatial-map-svg-wrap">
+            <svg viewBox="0 0 460 390" className="loreto-constellation-svg" role="img" aria-label="Mapa espacial interactivo de cuencas de Loreto">
+              <defs>
+                <radialGradient id="radarGlow" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stopColor="rgba(56, 189, 248, 0.2)" />
+                  <stop offset="100%" stopColor="rgba(6, 13, 19, 0)" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="230" cy="195" r="175" fill="url(#radarGlow)" stroke="rgba(125,211,252,0.14)" strokeWidth="1" strokeDasharray="4 4" />
+              <circle cx="230" cy="195" r="115" fill="none" stroke="rgba(125,211,252,0.12)" strokeWidth="1" />
+              <circle cx="230" cy="195" r="55" fill="none" stroke="rgba(125,211,252,0.1)" strokeWidth="1" />
+
+              {/* Stylized Amazonian Rivers Network */}
+              <path d="M 64 125 Q 110 140 132 148 T 222 208 T 282 152 T 382 148" fill="none" stroke="rgba(56,189,248,0.45)" strokeWidth="2.5" />
+              <path d="M 220 340 Q 250 300 278 268 T 222 208" fill="none" stroke="rgba(45,212,191,0.4)" strokeWidth="2" />
+              <path d="M 130 238 Q 175 225 222 208" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="1.8" />
+              <path d="M 245 52 Q 268 100 282 152" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="1.8" />
+
+              {filteredProvinces.map((prov) => {
+                const pos = MAP_NODE_COORDS[prov.id];
+                if (!pos) return null;
+                const val = prov[selectedMetric];
+                const isSelected = selectedProvince?.id === prov.id;
+                let nodeColor = '#38bdf8';
+                if (val >= 80) nodeColor = '#f87171';
+                else if (val >= 65) nodeColor = '#fb923c';
+                else if (val >= 50) nodeColor = '#fbbf24';
+
+                return (
+                  <g
+                    key={prov.id}
+                    className={`spatial-node-group ${isSelected ? 'selected' : ''}`}
+                    onClick={() => setSelectedProvince(prov)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    {isSelected && (
+                      <circle cx={pos.x} cy={pos.y} r="22" fill="none" stroke={nodeColor} strokeWidth="1.5" opacity="0.7" className="node-pulse-ring" />
+                    )}
+                    <circle cx={pos.x} cy={pos.y} r={isSelected ? 10 : 7} fill={nodeColor} stroke="#060d13" strokeWidth="2" />
+                    <text
+                      x={pos.x}
+                      y={pos.y - 14}
+                      textAnchor="middle"
+                      fill={isSelected ? '#ffffff' : '#cbd5e1'}
+                      fontSize={isSelected ? '11.5' : '10'}
+                      fontWeight={isSelected ? '800' : '600'}
+                    >
+                      {pos.short} ({val}%)
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
         {/* Interactive Dashboard Grid */}
         <div className="map-dashboard-grid">
           {/* Provinces Comparative Cards List */}
@@ -201,6 +298,13 @@ export default function InequalityMap() {
                   <span className="inspector-status-badge">
                     {selectedProvince.prioridad}
                   </span>
+                </div>
+
+                <div className="inspector-visual-strip">
+                  <img
+                    src={PROVINCE_PHOTOS[selectedProvince.id] || imgRios}
+                    alt={`Territorio amazónico de ${selectedProvince.name}`}
+                  />
                 </div>
 
                 <div className="inspector-kpis">

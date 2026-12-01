@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { INITIAL_YOUTH_ORGS } from '../data/platformData';
+import imgJuventud from '../assets/real-awajun-wampis.jpg';
 import { 
   IconUsers, 
   IconAward, 
@@ -136,6 +137,19 @@ export default function YouthRegistry() {
             estudiantiles y promotores comunitarios dedicados a <strong>sensibilizar y dar a conocer los derechos humanos</strong> en 
             Iquitos, Nauta, Yurimaguas, San Lorenzo, Requena, Contamana, el Putumayo y cuencas amazónicas.
           </p>
+        </div>
+
+        {/* Youth Documentary Showcase Banner */}
+        <div className="youth-visual-banner">
+          <img
+            src={imgJuventud}
+            alt="Jóvenes líderes de Loreto revisando mapas comunitarios en una maloca amazónica"
+            loading="lazy"
+          />
+          <div className="youth-visual-caption">
+            <span className="hud-coord-pill">🌿 RED LORETANA ACTIVA • 8 PROVINCIAS</span>
+            <strong>Juventudes de Iquitos, Datem, Alto Amazonas, Nauta, Requena, Contamana y Putumayo en acción</strong>
+          </div>
         </div>
 
         {/* Success toast */}

@@ -1,9 +1,30 @@
 import React, { useState } from 'react';
 import { STORIES_DATA } from '../data/platformData';
-import { IconMapPin, IconUsers, IconHeartPulse, IconChevronRight } from './Icons';
+import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
+import imgPosta from '../assets/real/real-nauta-loreto.jpg';
+import imgJuventud from '../assets/real-awajun-wampis.jpg';
+import { IconMapPin, IconUsers, IconHeartPulse } from './Icons';
+
+const STORY_IMAGES = {
+  'madres-cenepa': imgEscuela,
+  'travesia-maranon': imgPosta,
+  'liderazgo-joven': imgJuventud,
+};
 
 export default function StoriesSection() {
   const [selectedStory, setSelectedStory] = useState(STORIES_DATA[0]);
+  const [lightsCount, setLightsCount] = useState({
+    'madres-cenepa': 148,
+    'travesia-maranon': 112,
+    'liderazgo-joven': 194,
+  });
+  const [litMap, setLitMap] = useState({});
+
+  const handleLightCandle = (id) => {
+    if (litMap[id]) return;
+    setLightsCount((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+    setLitMap((prev) => ({ ...prev, [id]: true }));
+  };
 
   return (
     <section id="historias" className="section-padding bg-light">
@@ -42,6 +63,15 @@ export default function StoriesSection() {
 
           {/* Full Narrative Card */}
           <div className="story-featured-card">
+            <div className="story-photo-header">
+              <img
+                src={STORY_IMAGES[selectedStory.id] || imgEscuela}
+                alt={selectedStory.title}
+                loading="lazy"
+              />
+              <span className="hud-coord-pill">📍 {selectedStory.community}</span>
+            </div>
+
             <div className="story-featured-header">
               <div className="story-header-meta">
                 <span className="featured-badge">{selectedStory.theme}</span>
@@ -76,7 +106,13 @@ export default function StoriesSection() {
             </div>
 
             <div className="story-action-footer">
-              <span className="footer-prompt">¿Quieres apoyar la labor comunitaria de estas juventudes y lideresas?</span>
+              <button
+                type="button"
+                className={`btn btn-sm ${litMap[selectedStory.id] ? 'btn-accent' : 'btn-outline'}`}
+                onClick={() => handleLightCandle(selectedStory.id)}
+              >
+                🕯️ {litMap[selectedStory.id] ? 'Luz encendida' : 'Encender luz de solidaridad'} ({lightsCount[selectedStory.id] || 0})
+              </button>
               <a href="#voluntariado" className="btn btn-sm btn-primary">
                 Unirme a la Red de Voluntariados
               </a>

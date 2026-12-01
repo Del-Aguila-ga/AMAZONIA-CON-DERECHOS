@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   BEAUVOIR × AMAZONÍA LORETANA — ESTÉTICA AWWWARDS HIGH-CONTRAST STUDIO
+   Inspirado en beauvoir.ca: minimalismo de alto contraste (Negro #080808,
+   Blanco #FFFFFF, Turquesa #49C5B6), Style Shifter interactivo y galería horizontal.
+   ========================================================================== */
+
+.beauvoir-theme {
+  --bv-turquoise: #49c5b6;
+  --bv-turquoise-deep: #0f766e;
+  --bv-black: #080808;
+  --bv-surface-dark: #111111;
+  --bv-surface-dark-2: #18181b;
+  --bv-border-dark: rgba(255, 255, 255, 0.14);
+  --bv-white: #ffffff;
+  --bv-surface-light: #f4f4f5;
+  --bv-border-light: #d4d4d8;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ===================================================
+   MODO 1: ESTUDIO OSCURO (BEAUVOIR DEFAULT)
+   =================================================== */
+.beauvoir-dark {
+  background-color: var(--bv-black) !important;
+  color: #f4f4f5 !important;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 25vw 100%;
+}
+
+.beauvoir-dark main,
+.beauvoir-dark section,
+.beauvoir-dark .bg-light,
+.beauvoir-dark .reliable-sources-section,
+.beauvoir-dark .condorcanqui-section,
+.beauvoir-dark .youth-registry-section,
+.beauvoir-dark .hero-section {
+  background: transparent !important;
+  border-color: var(--bv-border-dark) !important;
+}
+
+.beauvoir-dark section {
+  border-bottom: 1px solid var(--bv-border-dark);
+}
+
+.beauvoir-dark h1,
+.beauvoir-dark h2,
+.beauvoir-dark h3,
+.beauvoir-dark h4,
+.beauvoir-dark .section-title,
+.beauvoir-dark .case-section-title,
+.beauvoir-dark .logo-title,
+.beauvoir-dark .footer-title-bold,
+.beauvoir-dark .metric-val,
+.beauvoir-dark .metric-title,
+.beauvoir-dark .dim-btn-text strong,
+.beauvoir-dark .detail-title,
+.beauvoir-dark .detail-list-wrapper h4,
+.beauvoir-dark .comp-stat-row .val,
+.beauvoir-dark .source-institution-title,
+.beauvoir-dark .data-certified-heading,
+.beauvoir-dark .guarantee-text h4,
+.beauvoir-dark .case-box-title,
+.beauvoir-dark .step-title,
+.beauvoir-dark .demands-header h3,
+.beauvoir-dark .callout-text strong,
+.beauvoir-dark .right-title,
+.beauvoir-dark .rules-heading,
+.beauvoir-dark .toolbar-label,
+.beauvoir-dark .list-heading span,
+.beauvoir-dark .item-name,
+.beauvoir-dark .inspector-title,
+.beauvoir-dark .field-lbl,
+.beauvoir-dark .methodology-title,
+.beauvoir-dark .story-tab-title,
+.beauvoir-dark .featured-title,
+.beauvoir-dark .impact-value,
+.beauvoir-dark .channel-name,
+.beauvoir-dark .channel-actions-list strong,
+.beauvoir-dark .channel-phone-display,
+.beauvoir-dark .prop-card-title,
+.beauvoir-dark .add-proposal-header h3,
+.beauvoir-dark .form-header-box h3,
+.beauvoir-dark .form-group label,
+.beauvoir-dark .credential-instructions h3,
+.beauvoir-dark .id-field .val,
+.beauvoir-dark .org-title,
+.beauvoir-dark .org-leader-info span,
+.beauvoir-dark .emergency-strip-label,
+.beauvoir-dark .stat-label,
+.beauvoir-dark .votes-num,
+.beauvoir-dark .panel-photo-title,
+.beauvoir-dark .slide-card-body h3 {
+  color: #ffffff !important;
+}
+
+.beauvoir-dark p,
+.beauvoir-dark .section-subtitle,
+.beauvoir-dark .case-section-subtitle,
+.beauvoir-dark .logo-subtitle,
+.beauvoir-dark .hero-description,
+.beauvoir-dark .metric-note,
+.beauvoir-dark .dim-stat-preview,
+.beauvoir-dark .detail-item,
+.beauvoir-dark .detail-footer-note,
+.beauvoir-dark .comp-stat-row .lbl,
+.beauvoir-dark .comp-explanation,
+.beauvoir-dark .source-report-name,
+.beauvoir-dark .source-data-list li,
+.beauvoir-dark .source-legal-basis,
+.beauvoir-dark .case-metric-label,
+.beauvoir-dark .step-desc,
+.beauvoir-dark .demand-item,
+.beauvoir-dark .callout-text span,
+.beauvoir-dark .right-summary,
+.beauvoir-dark .right-intro-text,
+.beauvoir-dark .rules-list li,
+.beauvoir-dark .channels-label,
+.beauvoir-dark .alert-content p,
+.beauvoir-dark .region-filter-lbl,
+.beauvoir-dark .list-heading .sub,
+.beauvoir-dark .metric-name-txt,
+.beauvoir-dark .item-tags-row,
+.beauvoir-dark .kpi-lbl,
+.beauvoir-dark .inspector-text,
+.beauvoir-dark .field-val,
+.beauvoir-dark .inspector-footer-help,
+.beauvoir-dark .story-tab-meta,
+.beauvoir-dark .featured-author-row,
+.beauvoir-dark .channel-entity,
+.beauvoir-dark .channel-meta-item,
+.beauvoir-dark .channel-desc,
+.beauvoir-dark .channel-actions-list ul,
+.beauvoir-dark .help-confidentiality-notice,
+.beauvoir-dark .prop-summary,
+.beauvoir-dark .votes-label,
+.beauvoir-dark .terms-checkbox,
+.beauvoir-dark .id-field .lbl,
+.beauvoir-dark .id-commitment,
+.beauvoir-dark .org-location-row,
+.beauvoir-dark .org-desc-text,
+.beauvoir-dark .org-leader-info strong,
+.beauvoir-dark .footer-subtitle-concise,
+.beauvoir-dark .footer-copy-text {
+  color: #d4d4d8 !important;
+}
+
+.beauvoir-dark .site-header {
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bv-border-dark);
+  box-shadow: none;
+}
+
+.beauvoir-dark .emergency-ribbon {
+  background: #000000;
+  border-bottom: 1px solid var(--bv-border-dark);
+}
+
+.beauvoir-dark .ribbon-alert {
+  color: #f4f4f5;
+}
+
+.beauvoir-dark .main-nav {
+  background: transparent;
+}
+
+.beauvoir-dark .nav-menu a {
+  color: #f4f4f5;
+}
+
+.beauvoir-dark .nav-menu a:hover {
+  color: var(--bv-turquoise);
+  background: rgba(73, 197, 182, 0.1);
+}
+
+.beauvoir-dark .hamburger-line {
+  background: #ffffff;
+}
+
+@media (max-width: 1080px) {
+  .beauvoir-dark .nav-menu {
+    background: #0c0c0c;
+    border-bottom: 2px solid var(--bv-turquoise);
+  }
+}
+
+/* Cards Dark Mode */
+.beauvoir-dark .metric-card,
+.beauvoir-dark .dimension-btn,
+.beauvoir-dark .dimension-detail-card,
+.beauvoir-dark .comp-card,
+.beauvoir-dark .comparator-summary-banner,
+.beauvoir-dark .source-official-card,
+.beauvoir-dark .sources-guarantee-banner,
+.beauvoir-dark .case-metric-box,
+.beauvoir-dark .timeline-step,
+.beauvoir-dark .demands-box,
+.beauvoir-dark .case-action-callout,
+.beauvoir-dark .right-card,
+.beauvoir-dark .rights-alert-box,
+.beauvoir-dark .map-toolbar-organized,
+.beauvoir-dark .mobile-province-quickpicker,
+.beauvoir-dark .provinces-cards-list,
+.beauvoir-dark .inspector-card,
+.beauvoir-dark .map-methodology-footer,
+.beauvoir-dark .story-tab-card,
+.beauvoir-dark .story-featured-card,
+.beauvoir-dark .help-channel-card,
+.beauvoir-dark .help-confidentiality-notice,
+.beauvoir-dark .proposal-card,
+.beauvoir-dark .add-proposal-container,
+.beauvoir-dark .org-card,
+.beauvoir-dark .form-card-wrapper,
+.beauvoir-dark .id-card-element,
+.beauvoir-dark .site-footer,
+.beauvoir-dark .no-results-box,
+.beauvoir-dark .no-help-results,
+.beauvoir-dark .no-orgs-found,
+.beauvoir-dark .beauvoir-slide-card,
+.beauvoir-dark .loreto-spatial-map-card {
+  background: var(--bv-surface-dark) !important;
+  border: 1px solid var(--bv-border-dark) !important;
+  box-shadow: none !important;
+}
+
+.beauvoir-dark .metric-source-badge,
+.beauvoir-dark .stat-source-tag,
+.beauvoir-dark .kpi-source-note,
+.beauvoir-dark .dim-btn-icon,
+.beauvoir-dark .detail-stat-box,
+.beauvoir-dark .right-card-body,
+.beauvoir-dark .right-rules-box,
+.beauvoir-dark .channel-pill,
+.beauvoir-dark .province-card-item,
+.beauvoir-dark .kpi-box,
+.beauvoir-dark .pueblo-tag,
+.beauvoir-dark .method-pill,
+.beauvoir-dark .story-impact-box,
+.beauvoir-dark .channel-languages,
+.beauvoir-dark .channel-card-bottom,
+.beauvoir-dark .prop-impact-box,
+.beauvoir-dark .org-focus-badge,
+.beauvoir-dark .mini-badge,
+.beauvoir-dark .source-card-footer,
+.beauvoir-dark .id-card-footer,
+.beauvoir-dark .footer-quick-link,
+.beauvoir-dark .footer-emergency-strip,
+.beauvoir-dark .reality-simulator-box {
+  background: var(--bv-surface-dark-2) !important;
+  border-color: var(--bv-border-dark) !important;
+  color: #f4f4f5 !important;
+}
+
+.beauvoir-dark input,
+.beauvoir-dark select,
+.beauvoir-dark textarea,
+.beauvoir-dark .select-wrap {
+  background: #080808 !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.beauvoir-dark select option {
+  background: #111111;
+  color: #ffffff;
+}
+
+.beauvoir-dark .featured-quote {
+  background: rgba(73, 197, 182, 0.1) !important;
+  border-left-color: var(--bv-turquoise) !important;
+}
+.beauvoir-dark .featured-quote p {
+  color: #ffffff !important;
+}
+
+.beauvoir-dark .quote-spotlight {
+  background: #000000 !important;
+  border-left: 4px solid var(--bv-turquoise) !important;
+}
+
+.beauvoir-dark .vih-alert-callout {
+  background: rgba(185, 28, 28, 0.24) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fecaca !important;
+}
+
+.beauvoir-dark .map-active-source-banner {
+  background: rgba(73, 197, 182, 0.12) !important;
+  border-color: rgba(73, 197, 182, 0.4) !important;
+  color: #ffffff !important;
+}
+
+.beauvoir-dark .comp-success {
+  background: rgba(73, 197, 182, 0.15) !important;
+  border-color: var(--bv-turquoise) !important;
+  color: #ccfbf1 !important;
+}
+
+.beauvoir-dark .comp-fail {
+  background: rgba(220, 38, 38, 0.18) !important;
+  border-color: #f87171 !important;
+  color: #fecaca !important;
+}
+
+/* ===================================================
+   MODO 2: EDITORIAL CLARO (BEAUVOIR PRINT WHITE)
+   =================================================== */
+.beauvoir-light {
+  background-color: #ffffff !important;
+  color: #0a0a0a !important;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 25vw 100%;
+}
+
+.beauvoir-light main,
+.beauvoir-light section,
+.beauvoir-light .hero-section {
+  background: transparent !important;
+}
+
+.beauvoir-light .bg-light,
+.beauvoir-light .reliable-sources-section,
+.beauvoir-light .condorcanqui-section,
+.beauvoir-light .youth-registry-section {
+  background: #f6f6f6 !important;
+}
+
+.beauvoir-light section {
+  border-bottom: 1px solid var(--bv-border-light);
+}
+
+.beauvoir-light h1,
+.beauvoir-light h2,
+.beauvoir-light h3,
+.beauvoir-light h4,
+.beauvoir-light .section-title,
+.beauvoir-light .case-section-title,
+.beauvoir-light .logo-title,
+.beauvoir-light .footer-title-bold,
+.beauvoir-light .metric-val,
+.beauvoir-light .metric-title,
+.beauvoir-light .dim-btn-text strong,
+.beauvoir-light .detail-title,
+.beauvoir-light .detail-list-wrapper h4,
+.beauvoir-light .comp-stat-row .val,
+.beauvoir-light .source-institution-title,
+.beauvoir-light .data-certified-heading,
+.beauvoir-light .guarantee-text h4,
+.beauvoir-light .case-box-title,
+.beauvoir-light .step-title,
+.beauvoir-light .demands-header h3,
+.beauvoir-light .callout-text strong,
+.beauvoir-light .right-title,
+.beauvoir-light .rules-heading,
+.beauvoir-light .toolbar-label,
+.beauvoir-light .list-heading span,
+.beauvoir-light .item-name,
+.beauvoir-light .inspector-title,
+.beauvoir-light .field-lbl,
+.beauvoir-light .methodology-title,
+.beauvoir-light .story-tab-title,
+.beauvoir-light .featured-title,
+.beauvoir-light .impact-value,
+.beauvoir-light .channel-name,
+.beauvoir-light .channel-actions-list strong,
+.beauvoir-light .channel-phone-display,
+.beauvoir-light .prop-card-title,
+.beauvoir-light .add-proposal-header h3,
+.beauvoir-light .form-header-box h3,
+.beauvoir-light .form-group label,
+.beauvoir-light .credential-instructions h3,
+.beauvoir-light .id-field .val,
+.beauvoir-light .org-title,
+.beauvoir-light .org-leader-info span,
+.beauvoir-light .emergency-strip-label,
+.beauvoir-light .stat-label,
+.beauvoir-light .votes-num,
+.beauvoir-light .slide-card-body h3 {
+  color: #0a0a0a !important;
+}
+
+.beauvoir-light p,
+.beauvoir-light .section-subtitle,
+.beauvoir-light .case-section-subtitle,
+.beauvoir-light .logo-subtitle,
+.beauvoir-light .hero-description,
+.beauvoir-light .metric-note,
+.beauvoir-light .detail-item,
+.beauvoir-light .step-desc,
+.beauvoir-light .demand-item,
+.beauvoir-light .inspector-text,
+.beauvoir-light .prop-summary,
+.beauvoir-light .org-desc-text,
+.beauvoir-light .footer-subtitle-concise,
+.beauvoir-light .footer-copy-text {
+  color: #27272a !important;
+}
+
+/* Override inline bright-on-white colors when Light Mode is active */
+.beauvoir-light .source-badge,
+.beauvoir-light .channel-type-badge,
+.beauvoir-light .stat-number,
+.beauvoir-light .dim-btn-icon,
+.beauvoir-light .detail-badge {
+  background-color: #0a0a0a !important;
+  color: var(--bv-turquoise) !important;
+  border: 1px solid #0a0a0a;
+}
+
+.beauvoir-light .check-bullet {
+  color: var(--bv-turquoise-deep) !important;
+}
+
+.beauvoir-light .site-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #d4d4d8;
+}
+
+.beauvoir-light .emergency-ribbon {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.beauvoir-light .metric-card,
+.beauvoir-light .beauvoir-slide-card,
+.beauvoir-light .loreto-spatial-map-card,
+.beauvoir-light .source-official-card,
+.beauvoir-light .dimension-detail-card,
+.beauvoir-light .inspector-card,
+.beauvoir-light .story-featured-card,
+.beauvoir-light .help-channel-card,
+.beauvoir-light .proposal-card,
+.beauvoir-light .org-card,
+.beauvoir-light .demands-box,
+.beauvoir-light .timeline-step,
+.beauvoir-light .case-metric-box {
+  background: #ffffff !important;
+  border: 1px solid #d4d4d8 !important;
+}
+
+/* ===================================================
+   ELEMENTOS FIRMA DE BEAUVOIR (Turquoise #49C5B6 + Noir + Blanc)
+   =================================================== */
+.beauvoir-theme .logo-badge {
+  background: #0a0a0a;
+  border: 1.5px solid var(--bv-turquoise);
+  color: var(--bv-turquoise);
+  border-radius: 6px;
+}
+
+.beauvoir-theme .nav-menu .nav-cta,
+.beauvoir-theme .btn-primary-clean,
+.beauvoir-theme .btn-primary,
+.beauvoir-theme .expedition-filter-btn.active,
+.beauvoir-theme .hero-scene-tab.active,
+.beauvoir-theme .tab-pill-clean.active,
+.beauvoir-theme .chip-btn.active,
+.beauvoir-theme .help-chip.active,
+.beauvoir-theme .metric-toggle-btn-clean.active,
+.beauvoir-theme .reg-tab-btn.active {
+  background: var(--bv-turquoise) !important;
+  border-color: var(--bv-turquoise) !important;
+  color: #050505 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(73, 197, 182, 0.25) !important;
+}
+
+.beauvoir-theme .btn-primary-clean:hover,
+.beauvoir-theme .btn-primary:hover {
+  background: #6ee0d2 !important;
+  color: #000000 !important;
+}
+
+.beauvoir-theme .hero-title .highlight-text {
+  color: var(--bv-turquoise);
+  text-decoration: underline;
+  text-decoration-color: var(--bv-turquoise);
+  text-decoration-thickness: 3px;
+}
+
+.beauvoir-light .hero-title .highlight-text {
+  color: var(--bv-turquoise-deep);
+  text-decoration-color: var(--bv-turquoise);
+}
+
+.beauvoir-theme .section-kicker {
+  background: transparent;
+  border: 1px solid var(--bv-turquoise);
+  color: var(--bv-turquoise);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.beauvoir-light .section-kicker {
+  color: var(--bv-turquoise-deep);
+  border-color: var(--bv-turquoise-deep);
+}
+
+.beauvoir-theme .hero-badge {
+  background: transparent;
+  border: 1px solid var(--bv-turquoise);
+  color: var(--bv-turquoise);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.beauvoir-light .hero-badge {
+  color: var(--bv-turquoise-deep);
+  border-color: var(--bv-turquoise-deep);
+}
+
+.beauvoir-theme .pulse-dot {
+  background: var(--bv-turquoise);
+}
+
+.beauvoir-theme .metric-card {
+  border-top: 3px solid var(--bv-turquoise) !important;
+}
+.beauvoir-theme .metric-card.highlight-card {
+  border-top: 3px solid #ef4444 !important;
+}
+
+.beauvoir-theme .btn-outline,
+.beauvoir-theme .hero-shortcut-chip,
+.beauvoir-theme .hero-scene-tab,
+.beauvoir-theme .expedition-filter-btn,
+.beauvoir-theme .tab-pill-clean,
+.beauvoir-theme .chip-btn,
+.beauvoir-theme .help-chip,
+.beauvoir-theme .metric-toggle-btn-clean,
+.beauvoir-theme .reg-tab-btn {
+  border-radius: 6px !important;
+}
+
+.beauvoir-dark .btn-outline,
+.beauvoir-dark .hero-shortcut-chip,
+.beauvoir-dark .hero-scene-tab,
+.beauvoir-dark .expedition-filter-btn,
+.beauvoir-dark .tab-pill-clean,
+.beauvoir-dark .chip-btn,
+.beauvoir-dark .help-chip,
+.beauvoir-dark .metric-toggle-btn-clean,
+.beauvoir-dark .reg-tab-btn,
+.beauvoir-dark .btn-support {
+  background: #141414 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.beauvoir-theme .dimension-btn.selected,
+.beauvoir-theme .province-card-item.selected,
+.beauvoir-theme .story-tab-card.active {
+  border-color: var(--bv-turquoise) !important;
+  box-shadow: 0 0 0 1px var(--bv-turquoise) !important;
+}
+
+/* ===================================================
+   BEAUVOIR STYLE SHIFTER & CHAPTER RAIL
+   =================================================== */
+.telemetry-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(128, 128, 128, 0.2);
+  z-index: 1200;
+}
+
+.telemetry-top-fill {
+  height: 100%;
+  background: var(--bv-turquoise);
+  transition: width 0.12s linear;
+}
+
+.beauvoir-style-shifter-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100000;
+}
+
+.beauvoir-shifter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a0a0a;
+  color: #ffffff;
+  border: 1.5px solid var(--bv-turquoise);
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.beauvoir-shifter-btn:hover {
+  transform: translateY(-2px);
+  background: var(--bv-turquoise);
+  color: #050505;
+}
+
+.shifter-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bv-turquoise);
+  border: 1px solid #ffffff;
+}
+
+.telemetry-chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 10px;
+}
+
+.rail-meta-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  color: var(--bv-turquoise);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 6px;
+  width: 100%;
+}
+
+.rail-pct {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.rail-dots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-end;
+}
+
+.rail-dot-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #a1a1aa;
+}
+
+.rail-dot-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.telemetry-chapter-rail:hover .rail-dot-label,
+.rail-dot-item.active .rail-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rail-dot-item.active .rail-dot-label {
+  color: var(--bv-turquoise);
+}
+
+.rail-dot-node {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.rail-dot-item.active .rail-dot-node {
+  background: var(--bv-turquoise);
+  transform: scale(1.4);
+}
+
+.telemetry-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(73, 197, 182, 0.14);
+  border: 1px solid var(--bv-turquoise);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: var(--bv-turquoise);
+}
+
+.telemetry-audio-btn.playing .audio-bars i:nth-child(1) { animation: eq-bounce 0.6s infinite alternate; }
+.telemetry-audio-btn.playing .audio-bars i:nth-child(2) { animation: eq-bounce 0.45s 0.15s infinite alternate; }
+.telemetry-audio-btn.playing .audio-bars i:nth-child(3) { animation: eq-bounce 0.7s 0.08s infinite alternate; }
+@keyframes eq-bounce { from { height: 3px; } to { height: 10px; } }
+
+@media (max-width: 1180px) {
+  .telemetry-chapter-rail {
+    display: none;
+  }
+}
+
+/* ===================================================
+   GALERÍA HORIZONTAL ESTILO BEAUVOIR (9 FOTOS REALES)
+   =================================================== */
+.beauvoir-section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.beauvoir-section-top .section-subtitle {
+  max-width: 680px;
+}
+
+.beauvoir-track-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.expedition-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.expedition-filter-btn {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.beauvoir-horizontal-track {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bv-turquoise) transparent;
+}
+
+.beauvoir-horizontal-track::-webkit-scrollbar {
+  height: 7px;
+}
+.beauvoir-horizontal-track::-webkit-scrollbar-track {
+  background: rgba(128, 128, 128, 0.15);
+  border-radius: 4px;
+}
+.beauvoir-horizontal-track::-webkit-scrollbar-thumb {
+  background: var(--bv-turquoise);
+  border-radius: 4px;
+}
+
+.beauvoir-slide-card {
+  flex: 0 0 360px;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.beauvoir-slide-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bv-turquoise) !important;
+}
+
+.slide-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.slide-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--bv-turquoise);
+}
+
+.slide-cat {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+}
+
+.slide-image-box {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.slide-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.beauvoir-slide-card:hover .slide-image-box img {
+  transform: scale(1.05);
+}
+
+.slide-stat-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #080808;
+  color: var(--bv-turquoise);
+  border: 1px solid var(--bv-turquoise);
+  font-weight: 850;
+  font-size: 0.9rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.slide-zoom-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(8, 8, 8, 0.8);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.slide-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.slide-card-body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.slide-loc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--bv-turquoise);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.beauvoir-light .slide-loc {
+  color: var(--bv-turquoise-deep);
+}
+
+.slide-card-body p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  flex-grow: 1;
+  margin-bottom: 10px;
+}
+
+.slide-credit {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* Lightbox Modal */
+.expedition-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.expedition-lightbox-modal {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  background: #0d0d0d;
+  border: 1px solid var(--bv-turquoise);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #080808;
+  border: 1px solid var(--bv-turquoise);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-full-img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-caption-footer {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.lightbox-caption-footer h4 {
+  color: #ffffff !important;
+  font-size: 1.2rem;
+  margin: 8px 0 4px;
+}
+
+.lightbox-caption-footer p {
+  color: #d4d4d8 !important;
+  font-size: 0.9rem;
+  max-width: 600px;
+}
+
+.lightbox-nav-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.hud-coord-pill {
+  display: inline-block;
+  background: #080808;
+  border: 1px solid var(--bv-turquoise);
+  color: var(--bv-turquoise);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* ===================================================
+   ESCENAS HERO + BANNERS DE FOTOS REALES + RADAR LORETO
+   =================================================== */
+.hero-scene-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-scene-tab {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.interactive-3d-frame {
+  border: 1px solid var(--bv-turquoise) !important;
+  transition: transform 0.18s ease-out;
+  transform-style: preserve-3d;
+}
+
+.dimension-visual-banner,
+.case-visual-dossier,
+.story-photo-header,
+.youth-visual-banner,
+.inspector-visual-strip {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  margin-bottom: 20px;
+}
+
+.dimension-visual-banner img,
+.story-photo-header img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.dimension-visual-caption {
+  display: block;
+  background: #080808;
+  color: #f4f4f5;
+  font-size: 0.82rem;
+  padding: 8px 14px;
+}
+
+.reality-simulator-box {
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--bv-turquoise) !important;
+}
+
+.sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.sim-toggle-group {
+  display: flex;
+  gap: 6px;
+}
+
+.sim-toggle-btn {
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  color: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sim-toggle-btn.active {
+  background: var(--bv-turquoise);
+  color: #050505;
+  border-color: var(--bv-turquoise);
+}
+
+.sim-bar-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(128, 128, 128, 0.22);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.sim-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sim-bar-fill.critical { background: linear-gradient(90deg, #f97316, #ef4444); }
+.sim-bar-fill.moderate { background: var(--bv-turquoise); }
+
+.sim-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.case-visual-dossier {
+  max-width: 980px;
+  margin: 0 auto 30px;
+}
+
+.case-dossier-img,
+.youth-visual-banner img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.case-dossier-overlay,
+.youth-visual-caption {
+  background: #080808;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-dossier-overlay p,
+.youth-visual-caption strong {
+  color: #f4f4f5 !important;
+  font-size: 0.92rem;
+}
+
+.story-photo-header .hud-coord-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+}
+
+.inspector-visual-strip img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Spatial River Constellation Map */
+.loreto-spatial-map-card {
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.spatial-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.spatial-map-header h3 {
+  font-size: 1.25rem;
+  margin-top: 8px;
+}
+
+.spatial-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.spatial-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spatial-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dot-critical { background: #f87171; }
+.dot-high { background: #fb923c; }
+.dot-mod { background: var(--bv-turquoise); }
+
+.spatial-map-svg-wrap {
+  background: #080808;
+  border: 1px solid rgba(73, 197, 182, 0.35);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.loreto-constellation-svg {
+  width: 100%;
+  max-height: 360px;
+  display: block;
+}
+
+.node-pulse-ring {
+  animation: radar-ping 1.8s infinite ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes radar-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Botón SUBIR alineado con Style Shifter */
+.beauvoir-theme .scroll-top-arrow-btn {
+  background: #0a0a0a;
+  border: 1.5px solid var(--bv-turquoise);
+  color: #ffffff;
+}
+.beauvoir-theme .arrow-btn-text {
+  color: var(--bv-turquoise);
+}
+
+/* ===================================================
+   RESPONSIVO CELULAR BEAUVOIR
+   =================================================== */
+@media (max-width: 768px) {
+  .beauvoir-slide-card {
+    flex: 0 0 82vw;
+  }
+
+  .slide-image-box {
+    height: 185px;
+  }
+
+  .case-dossier-img,
+  .youth-visual-banner img {
+    height: 190px;
+  }
+
+  .dimension-visual-banner img,
+  .story-photo-header img {
+    height: 165px;
+  }
+
+  .sim-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sim-toggle-group {
+    width: 100%;
+  }
+
+  .sim-toggle-btn {
+    flex: 1;
+    padding: 8px;
+  }
+
+  .lightbox-caption-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* En móvil: Style Shifter abajo a la izquierda, SUBIR abajo a la derecha */
+  .beauvoir-style-shifter-widget {
+    bottom: 16px;
+    left: 16px;
+    right: auto;
+  }
+
+  .beauvoir-shifter-btn {
+    padding: 8px 12px;
+    font-size: 0.68rem;
+  }
+}

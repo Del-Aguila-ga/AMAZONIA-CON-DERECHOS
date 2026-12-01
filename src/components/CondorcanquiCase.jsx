@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CONDORCANQUI_CASE } from '../data/platformData';
+import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
 import { 
   IconAlertCircle, 
   IconShieldAlert, 
@@ -30,6 +31,22 @@ export default function CondorcanquiCase() {
             la pobreza se manifiesta en su forma más brutal: <strong>escuelas sin protección</strong> donde docentes abusaron de más de 500 niñas escolares Awajún y Wampís, 
             <strong>postas sin kits de profilaxis ni antirretrovirales</strong> que provocaron contagios masivos de VIH, y la <strong>falta total de justicia en lengua originaria</strong>.
           </p>
+        </div>
+
+        {/* Visual Evidence Banner */}
+        <div className="case-visual-dossier">
+          <img
+            src={imgEscuela}
+            alt="Residencia y escuela rural en frontera amazónica Loreto - Condorcanqui"
+            className="case-dossier-img"
+            loading="lazy"
+          />
+          <div className="case-dossier-overlay">
+            <span className="hud-coord-pill">📡 SECTOR FRONTERIZO • DATEM DEL MARAÑÓN / CONDORCANQUI</span>
+            <p>
+              Residencias escolares en zonas de difícil acceso fluvial donde la ausencia de supervisión y de postas médicas equipadas agravó la crisis.
+            </p>
+          </div>
         </div>
 
         {/* Big numbers summary */}

@@ -1,80 +1,158 @@
-import React from 'react';
-import { IconAlertCircle, IconDroplets, IconHeartPulse, IconShield, IconUsers, IconChevronRight } from './Icons';
+import React, { useState } from 'react';
+import { IconAlertCircle, IconDroplets, IconHeartPulse, IconShield } from './Icons';
 import { MULTIDIMENSIONAL_POVERTY } from '../data/platformData';
-import loretoHeroImg from '../assets/loreto-pobreza.jpg';
+import realBelenPalafitos from '../assets/real-belen-palafitos.jpg';
+import realFloatingBelen from '../assets/real/real-floating-belen.jpg';
+import realNautaLoreto from '../assets/real/real-nauta-loreto.jpg';
+
+const HERO_SCENES = [
+  {
+    id: 'belen-canoas',
+    tabLabel: '01 · Puerto de Belén',
+    badge: 'FOTOGRAFÍA REAL • PUERTO DE BELÉN, IQUITOS (LORETO)',
+    captionTitle: 'Belén • Iquitos (Maynas):',
+    captionText:
+      'Familias y transportistas fluviales rodeados por el río Itaya y Amazonas, donde el 84.7% de zonas rurales aún carece de red de agua potable.',
+    tags: [
+      { label: '84.7% Sin Agua Potable', urgent: true },
+      { label: 'Foto Real • Wikimedia Commons', urgent: false },
+    ],
+    img: realBelenPalafitos,
+  },
+  {
+    id: 'belen-flotante',
+    tabLabel: '02 · Belén Flotante',
+    badge: 'FOTOGRAFÍA REAL • COMUNIDAD FLOTANTE DE BELÉN, IQUITOS',
+    captionTitle: 'Barrio Flotante de Belén:',
+    captionText:
+      'Viviendas sobre balsas expuestas a crecidas extremas del río y contaminación hídrica sin saneamiento básico.',
+    tags: [
+      { label: '81.2% Pobreza Multidimensional', urgent: true },
+      { label: 'Foto Real • Sascha Grabow', urgent: false },
+    ],
+    img: realFloatingBelen,
+  },
+  {
+    id: 'nauta',
+    tabLabel: '03 · Puerto de Nauta',
+    badge: 'FOTOGRAFÍA REAL • NAUTA, PROVINCIA DE LORETO',
+    captionTitle: 'Puerto Fluvial de Nauta • Río Marañón:',
+    captionText:
+      'Punto de conexión de comunidades ribereñas que viajan entre 8 y 24 horas en bote para acceder a hospitales o defensa legal.',
+    tags: [
+      { label: '61.3% Anemia Infantil', urgent: true },
+      { label: 'Foto Real • Nauta, Loreto', urgent: false },
+    ],
+    img: realNautaLoreto,
+  },
+];
 
 export default function Hero() {
+  const [activeSceneIdx, setActiveSceneIdx] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const scene = HERO_SCENES[activeSceneIdx];
+
+  const handlePhotoTilt = (e) => {
+    if (window.innerWidth < 768) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -(y * 4), ry: x * 5 });
+  };
+
+  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+
   return (
     <section id="inicio" className="hero-section">
-      <div className="hero-bg-overlay"></div>
       <div className="container hero-container">
         <div className="hero-badge">
           <span className="pulse-dot"></span>
-          🌿 OBSERVATORIO DE LA NIÑEZ • REGIÓN LORETO, PERÚ
+          OBSERVATORIO DOCUMENTAL • REGIÓN LORETO, PERÚ
         </div>
 
-        {/* Resumed & Impactful Title */}
         <h1 className="hero-title">
           En la Región Loreto, la pobreza se mide en <span className="highlight-text">derechos vulnerados</span>, no solo en soles.
         </h1>
 
-        {/* Resumed & Punchy Description */}
         <p className="hero-description">
           Más del <strong>81% de las cuencas rurales de Loreto</strong> carecen de agua segura, salud y protección. 
-          El caso de <strong>Condorcanqui y la frontera con Datem del Marañón</strong> es el testimonio más desgarrador 
-          de este abandono estatal sobre niñas y escolares <strong>Awajún y Wampís</strong>.
+          El caso de <strong>Condorcanqui y la frontera con Datem del Marañón</strong> expone el abandono estatal sobre 
+          niñas y escolares <strong>Awajún y Wampís</strong>.
         </p>
 
-        {/* Botones Principales Claros y Organizados */}
         <div className="hero-actions-organized">
           <div className="hero-primary-btns">
-            <a href="#pobreza" className="btn btn-primary-clean">
-              📊 Ver Diagnóstico de Pobreza
+            <a href="#galeria" className="btn btn-primary-clean">
+              📷 Galería Real de Loreto
             </a>
             <a href="#ayuda" className="btn btn-urgent-clean">
               🚨 Líneas de Ayuda Urgente 24/7
             </a>
           </div>
 
-          {/* Accesos directos secundarios organizados */}
           <div className="hero-shortcuts-row">
-            <span className="shortcuts-label">Accesos directos:</span>
+            <span className="shortcuts-label">Índice directo:</span>
+            <a href="#pobreza" className="hero-shortcut-chip">
+              03 · Pobreza 5D
+            </a>
             <a href="#mapa" className="hero-shortcut-chip">
-              📍 Mapa de 8 Provincias
+              07 · Mapa Loreto
             </a>
             <a href="#condorcanqui" className="hero-shortcut-chip">
-              ⚖️ Caso Condorcanqui
-            </a>
-            <a href="#derechos" className="hero-shortcut-chip">
-              🛡️ Tus Derechos
+              05 · Condorcanqui
             </a>
             <a href="#voluntariado" className="hero-shortcut-chip">
-              🤝 Voluntariado
+              11 · Voluntariado
             </a>
           </div>
         </div>
 
-        {/* FEATURED DOCUMENTARY PHOTOGRAPHY OF LORETO (Responsive) */}
+        {/* REAL PHOTOGRAPHY SHOWCASE WITH INTERACTIVE SCENE SWITCHER */}
         <div className="hero-photo-showcase">
-          <div className="photo-frame">
+          <div className="hero-scene-tabs" role="tablist" aria-label="Fotografías reales de Loreto">
+            {HERO_SCENES.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeSceneIdx}
+                className={`hero-scene-tab ${idx === activeSceneIdx ? 'active' : ''}`}
+                onClick={() => setActiveSceneIdx(idx)}
+              >
+                {s.tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="photo-frame interactive-3d-frame"
+            onMouseMove={handlePhotoTilt}
+            onMouseLeave={resetTilt}
+            style={{
+              transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            }}
+          >
             <img 
-              src={loretoHeroImg} 
-              alt="Pobreza multidimensional en Loreto: palafitos en el río y canoas de madera sin agua potable" 
+              src={scene.img} 
+              alt={scene.captionText} 
               className="hero-loreto-image"
               loading="eager"
             />
             <div className="photo-overlay-badge">
               <span className="live-dot"></span>
-              FOTOGRAFÍA DOCUMENTAL • COMUNIDAD FLUVIAL EN LORETO
+              {scene.badge}
             </div>
             <div className="photo-caption-bar">
               <div className="caption-text">
-                <strong>Bajo Belén • Iquitos:</strong> Familias rodeadas por los ríos más caudalosos del mundo, 
-                pero sin una sola gota de agua potable en sus hogares.
+                <strong>{scene.captionTitle}</strong> {scene.captionText}
               </div>
               <div className="caption-tags">
-                <span className="cap-tag urgent">84.7% Sin Agua Potable</span>
-                <span className="cap-tag">Palafitos sobre el Río</span>
+                {scene.tags.map((t, i) => (
+                  <span key={i} className={`cap-tag ${t.urgent ? 'urgent' : ''}`}>
+                    {t.label}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

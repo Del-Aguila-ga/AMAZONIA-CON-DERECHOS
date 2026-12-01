@@ -14,7 +14,7 @@ export default function ReliableSources() {
         "62.4% de pobreza multidimensional general en todo el departamento."
       ],
       legalBasis: "Encuesta Nacional de Hogares (ENAHO) - Metodología Alkire-Foster / INEI Perú.",
-      color: "#0e4d36"
+      color: "#34d399"
     },
     {
       institution: "INEI - ENDES (Encuesta Demográfica y de Salud Familiar)",
@@ -25,7 +25,7 @@ export default function ReliableSources() {
         "24.1% de desnutrición crónica en menores de 5 años en cuencas rurales de Loreto y frontera."
       ],
       legalBasis: "Boletín Anual ENDES - Instituto Nacional de Estadística e Informática.",
-      color: "#b91c1c"
+      color: "#f87171"
     },
     {
       institution: "SUNASS y Programa Nacional de Saneamiento Rural (PNSR)",
@@ -36,7 +36,7 @@ export default function ReliableSources() {
         "Solo el 5.2% de comunidades nativas loretanas cuenta con red de alcantarillado adecuada."
       ],
       legalBasis: "Superintendencia Nacional de Servicios de Saneamiento (SUNASS) / Ministerio de Vivienda.",
-      color: "#0b4654"
+      color: "#38bdf8"
     },
     {
       institution: "Defensoría del Pueblo del Perú",
@@ -47,7 +47,7 @@ export default function ReliableSources() {
         "Falta de separación preventiva oportuna y prescripción de procesos a docentes agresores."
       ],
       legalBasis: "Adjuntía para la Niñez y la Adolescencia y Módulo Defensorial de Santa María de Nieva.",
-      color: "#9a3412"
+      color: "#fb923c"
     },
     {
       institution: "MINSA - Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (CDC Perú)",
@@ -58,7 +58,7 @@ export default function ReliableSources() {
         "48% de los nuevos diagnósticos corresponden a mujeres y adolescentes en edad reproductiva."
       ],
       legalBasis: "Dirección de Prevención y Control de VIH/SIDA - Ministerio de Salud del Perú.",
-      color: "#5b21b6"
+      color: "#a78bfa"
     },
     {
       institution: "MCLCP Loreto (Mesa de Concertación para la Lucha contra la Pobreza)",
@@ -69,7 +69,7 @@ export default function ReliableSources() {
         "43.2% de deserción escolar secundaria en adolescentes indígenas vinculada a maternidad temprana."
       ],
       legalBasis: "MCLCP Loreto en coordinación con Direcciones Regionales de Educación y Salud (DIRESA).",
-      color: "#92400e"
+      color: "#fbbf24"
     }
   ];
 
