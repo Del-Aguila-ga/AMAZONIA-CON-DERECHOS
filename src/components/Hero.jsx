@@ -10,12 +10,12 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-badge">
           <span className="pulse-dot"></span>
-          OBSERVATORIO • REGIÓN LORETO, PERÚ
+          🌿 OBSERVATORIO DE LA NIÑEZ • REGIÓN LORETO, PERÚ
         </div>
 
         {/* Resumed & Impactful Title */}
         <h1 className="hero-title">
-          En Loreto, la pobreza se mide en <span className="highlight-text">derechos vulnerados</span>, no solo en soles.
+          En la Región Loreto, la pobreza se mide en <span className="highlight-text">derechos vulnerados</span>, no solo en soles.
         </h1>
 
         {/* Resumed & Punchy Description */}

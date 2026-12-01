@@ -136,11 +136,11 @@ export default function InequalityMap() {
                 const isSelected = selectedProvince.id === prov.id;
                 const metricValue = prov[selectedMetric];
                 
-                // Color scale based on percentage
-                let barColor = '#2a9d8f';
-                if (metricValue >= 80) barColor = '#d9383a';
-                else if (metricValue >= 65) barColor = '#e76f51';
-                else if (metricValue >= 50) barColor = '#e9c46a';
+                // Color scale based on percentage (high-contrast Loreto colors)
+                let barColor = '#136143';
+                if (metricValue >= 80) barColor = '#b91c1c';
+                else if (metricValue >= 65) barColor = '#9a3412';
+                else if (metricValue >= 50) barColor = '#a16207';
 
                 return (
                   <div

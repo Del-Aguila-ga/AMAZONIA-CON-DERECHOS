@@ -1,45 +1,53 @@
-/* Reset y Sistema de Diseño para "Amazonía con Derechos" - Paleta Clara, Fresca y Ultra-Legible */
+/* Reset y Sistema de Diseño para "Amazonía Loretana con Derechos"
+   Identidad visual auténtica de la Región Loreto: Selva Amazónica, Río Amazonas, Tierra Colorada, Sol y Chambira */
 :root {
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Paleta Clara y Luminosa Inspirada en la Amazonía */
-  --green-deep: #064e3b;      /* Verde esmeralda profundo para encabezados (máxima legibilidad) */
-  --green-dark: #047857;      /* Verde esmeralda institucional */
-  --green-forest: #059669;    /* Verde esmeralda vivo para botones primarios */
-  --green-emerald: #10b981;   /* Verde brillante para acentos */
-  --green-light: #ecfdf5;     /* Fondo menta claro luminoso */
-  --green-subtle: #f0fdf4;    /* Fondo menta suave */
+  /* PALETA AUTÉNTICA DE LORETO (Selva Baja, Río Amazonas, Achiote/Tierra Colorada y Sol Amazónico) */
+  --green-deep: #073828;      /* Verde selva amazónica profunda (máximo contraste en títulos) */
+  --green-dark: #0e4d36;      /* Verde hoja de bijao y lupuna */
+  --green-forest: #136143;    /* Verde bosque amazónico */
+  --green-emerald: #177852;   /* Verde palma de aguaje */
+  --green-light: #e5f0e9;     /* Hoja amazónica suave */
+  --green-subtle: #eff6f1;    /* Tono vegetal tenue */
 
-  --terracotta: #c2410c;
-  --terracotta-hover: #9a3412;
-  --terracotta-light: #fff7ed;
+  /* Azul-Turquesa Profundo del Río Amazonas y Marañón */
+  --river-deep: #0b4654;      /* Caudal profundo del Amazonas */
+  --river-teal: #0e6070;      /* Turquesa fluvial amazónico */
+  --river-light: #e5f1f4;     /* Agua clara de cocha */
 
-  --gold: #b45309;
-  --gold-light: #fef3c7;
+  /* Tierra Colorada de Iquitos, Achiote y Tejido Kené */
+  --terracotta: #9a3412;      /* Tierra colorada amazónica / Achiote (oscuro y muy legible) */
+  --terracotta-hover: #7c2d12;
+  --terracotta-light: #fef1e4;
 
-  --urgent-red: #dc2626;
-  --urgent-red-hover: #b91c1c;
+  --gold: #a16207;            /* Oro cálido de chambira y sol amazónico (alto contraste sobre claro) */
+  --gold-bright: #f59e0b;     /* Sol amazónico (para acentos y fondos oscuros) */
+  --gold-light: #fef7e0;
+
+  --urgent-red: #b91c1c;      /* Rojo fruto de aguaje / Alerta urgente */
+  --urgent-red-hover: #991b1b;
   --urgent-light: #fef2f2;
 
-  /* Tipografías Ultra-Legibles y de Alto Contraste */
-  --text-main: #0f172a;       /* Slate 900: negro nítido, fácil de leer en cualquier pantalla */
-  --text-muted: #334155;      /* Slate 700: texto secundario oscuro y nítido */
-  --text-light: #475569;      /* Slate 600: subtítulos perfectamente legibles */
+  /* TIPOGRAFÍAS DE MÁXIMA NITIDEZ - CERO TEXTOS CLAROS SOBRE FONDOS CLAROS */
+  --text-main: #0f1714;       /* Carbón amazónico (legibilidad absoluta) */
+  --text-muted: #1e2a24;      /* Grafito oscuro de alto contraste para párrafos */
+  --text-light: #2d3d35;      /* Tono de apoyo oscuro, totalmente nítido en cualquier pantalla */
   --text-white: #ffffff;
 
-  /* Fondos 100% Claros, Limpios y Luminosos */
-  --bg-main: #f8fafc;         /* Blanco roto fresco */
-  --bg-card: #ffffff;         /* Blanco puro */
-  --bg-alt: #f1f5f9;          /* Gris claro suave para contrastar */
+  /* FONDOS CÁLIDOS DE LA SELVA Y RIBERA LORETANA (Adiós gris o menta genérico) */
+  --bg-main: #faf5ea;         /* Fibra natural de chambira y arena ribereña */
+  --bg-card: #fffefb;         /* Marfil cálido de alta nitidez */
+  --bg-alt: #f2ead8;          /* Alternancia cálida tipo pergamino amazónico */
 
-  --border-light: #e2e8f0;    /* Bordes sutiles y limpios */
-  --border-medium: #cbd5e1;   /* Bordes definidos */
+  --border-light: #dcd0ba;    /* Borde natural definido */
+  --border-medium: #bfa988;   /* Borde tierra cálida para botones y tarjetas */
 
-  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.08);
-  --shadow-hover: 0 10px 24px rgba(5, 150, 105, 0.12);
+  --shadow-sm: 0 2px 8px rgba(7, 56, 40, 0.06);
+  --shadow-md: 0 6px 20px rgba(7, 56, 40, 0.09);
+  --shadow-lg: 0 14px 36px rgba(7, 56, 40, 0.13);
+  --shadow-hover: 0 10px 26px rgba(15, 77, 54, 0.18);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -140,25 +148,28 @@ button, input, select, textarea {
 .section-kicker {
   display: inline-block;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green-forest);
+  color: var(--green-deep);
   background: var(--green-light);
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: var(--radius-full);
-  margin-bottom: 14px;
-  border: 1px solid rgba(20, 78, 61, 0.15);
+  margin-bottom: 16px;
+  border: 1.5px solid #136345;
+  box-shadow: 0 2px 6px rgba(9, 56, 38, 0.06);
 }
 
 .kicker-urgent {
-  color: var(--urgent-red);
-  background: var(--urgent-light);
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #ef4444;
 }
 
 .kicker-green {
-  color: var(--green-forest);
-  background: #d8f1e6;
+  color: #093826;
+  background: #eaf4ee;
+  border-color: #136345;
 }
 
 .section-title {
@@ -166,6 +177,7 @@ button, input, select, textarea {
   letter-spacing: -0.02em;
   margin-bottom: 16px;
   color: var(--green-deep);
+  font-weight: 850;
 }
 
 @media (max-width: 768px) {
@@ -175,9 +187,10 @@ button, input, select, textarea {
 }
 
 .section-subtitle {
-  font-size: 1.125rem;
+  font-size: 1.15rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.7;
+  font-weight: 500;
 }
 
 /* Botones universales */

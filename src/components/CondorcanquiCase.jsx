@@ -22,10 +22,10 @@ export default function CondorcanquiCase() {
 
         <div className="section-header text-center">
           <span className="section-kicker kicker-urgent">EJEMPLO EMBLEMÁTICO EN TODOS LOS SENTIDOS</span>
-          <h2 className="section-title text-white">
+          <h2 className="section-title case-section-title">
             Condorcanqui: El Reflejo de la Pobreza Multidimensional en la Niñez Indígena
           </h2>
-          <p className="section-subtitle text-light">
+          <p className="section-subtitle case-section-subtitle">
             ¿Por qué la pobreza no es solo dinero? Porque en la provincia de Condorcanqui (limítrofe y conectada con la provincia de <strong>Datem del Marañón en Loreto</strong>), 
             la pobreza se manifiesta en su forma más brutal: <strong>escuelas sin protección</strong> donde docentes abusaron de más de 500 niñas escolares Awajún y Wampís, 
             <strong>postas sin kits de profilaxis ni antirretrovirales</strong> que provocaron contagios masivos de VIH, y la <strong>falta total de justicia en lengua originaria</strong>.
@@ -123,7 +123,7 @@ export default function CondorcanquiCase() {
             <a href="#derechos" className="btn btn-primary">
               Conoce tus Derechos <IconChevronRight size={18} />
             </a>
-            <a href="#ayuda" className="btn btn-outline-light">
+            <a href="#ayuda" className="btn btn-urgent-solid">
               Canales de Auxilio y Salud
             </a>
           </div>
