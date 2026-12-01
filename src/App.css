@@ -1691,6 +1691,9 @@
   .map-dashboard-grid {
     grid-template-columns: 1fr;
   }
+  .province-inspector-panel {
+    position: static;
+  }
 }
 
 .provinces-cards-list {
@@ -3657,528 +3660,6 @@
   color: #6ee7b7;
 }
 
-/* Nav Game Link */
-.nav-game-link {
-  color: #b45309 !important;
-  background: #fef3c7;
-  font-weight: 700 !important;
-  border-radius: var(--radius-sm);
-  animation: glow-pulse 2s infinite alternate;
-}
-
-@keyframes glow-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
-  100% { box-shadow: 0 0 10px 2px rgba(245, 158, 11, 0.45); }
-}
-
-/* --- MINIJUEGO INTERACTIVO: EL RÍO DE LOS DERECHOS --- */
-.game-interactive-section {
-  background: radial-gradient(circle at 50% 25%, #0e4a5e 0%, #093545 58%, #06232e 100%);
-  color: #ffffff;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 4px solid var(--river-teal);
-}
-
-/* River Flow Accent Divider (Clean modern Amazonian river bar) */
-.indigenous-geometric-bar {
-  height: 4px;
-  background: linear-gradient(90deg, transparent 0%, #38bdf8 30%, #2dd4bf 50%, #38bdf8 70%, transparent 100%);
-  border-radius: 4px;
-  margin-bottom: 36px;
-}
-
-.game-kicker-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
-  padding: 6px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
-}
-
-.game-badge-pulse {
-  width: 8px;
-  height: 8px;
-  background: #38bdf8;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #38bdf8;
-}
-
-.game-stage-wrapper {
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-/* Game Stats Bar */
-.game-stats-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
-.stat-pill {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.stat-pill .lbl {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #fde68a;
-}
-
-.stat-pill .val {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ffffff;
-}
-
-.stat-pill.score .val {
-  color: #34d399;
-}
-
-.stat-pill.timer .val {
-  color: #fef08a;
-}
-
-.hearts-display {
-  display: flex;
-  gap: 4px;
-  font-size: 1.25rem;
-}
-
-.heart.lost {
-  opacity: 0.25;
-  filter: grayscale(1);
-}
-
-/* The River Arena */
-.game-river-arena {
-  position: relative;
-  height: 480px;
-  background: linear-gradient(180deg, #0b4f6c 0%, #0e6070 42%, #0a4656 75%, #062b38 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  cursor: crosshair;
-  user-select: none;
-}
-
-.game-river-arena.arena-active {
-  cursor: none; /* Mouse is replaced by the custom girl sprite */
-}
-
-/* River current backdrop animation */
-.arena-jungle-backdrop {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 85% 75%, rgba(200, 90, 50, 0.15) 0%, transparent 40%);
-  pointer-events: none;
-}
-
-.arena-river-stream {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 80px,
-    rgba(255, 255, 255, 0.04) 80px,
-    rgba(255, 255, 255, 0.04) 160px
-  );
-  animation: stream-flow 12s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes stream-flow {
-  0% { background-position: 0 0; }
-  100% { background-position: 400px 0; }
-}
-
-/* Player Sprite (The Indigenous Girl inside the game) */
-.game-player-character {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 0.04s ease-out;
-}
-
-.player-aura {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.35) 0%, transparent 70%);
-  animation: aura-breathe 1.5s infinite alternate;
-}
-
-@keyframes aura-breathe {
-  0% { transform: scale(0.9); opacity: 0.6; }
-  100% { transform: scale(1.2); opacity: 1; }
-}
-
-.player-girl-icon {
-  font-size: 2.4rem;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-}
-
-.player-name-tag {
-  font-size: 0.68rem;
-  font-weight: 800;
-  background: rgba(6, 40, 30, 0.85);
-  border: 1px solid #34d399;
-  color: #a7f3d0;
-  padding: 1px 8px;
-  border-radius: var(--radius-full);
-  margin-top: 2px;
-  white-space: nowrap;
-}
-
-/* Floating River Game Items */
-.river-game-item {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-  animation: item-float 2s infinite alternate ease-in-out;
-  z-index: 10;
-}
-
-@keyframes item-float {
-  0% { transform: translate(-50%, -50%) translateY(0); }
-  100% { transform: translate(-50%, -50%) translateY(-10px); }
-}
-
-.river-game-item.good .item-symbol {
-  font-size: 2.1rem;
-  filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.8));
-}
-
-.river-game-item.bad .item-symbol {
-  font-size: 2.1rem;
-  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.8));
-}
-
-.item-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: rgba(0, 0, 0, 0.75);
-  color: #ffffff;
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  margin-top: 2px;
-  white-space: nowrap;
-}
-
-/* Pickup Feedback Toast */
-.game-pickup-toast {
-  position: absolute;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid #34d399;
-  color: #fef08a;
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  font-size: 0.88rem;
-  font-weight: 700;
-  pointer-events: none;
-  animation: toast-pop 0.3s ease-out;
-  z-index: 30;
-}
-
-@keyframes toast-pop {
-  0% { transform: translate(-50%, -10px); opacity: 0; }
-  100% { transform: translate(-50%, 0); opacity: 1; }
-}
-
-/* Game Overlay Card (Intro, GameOver, Victory) */
-.game-overlay-card {
-  position: absolute;
-  inset: 20px;
-  background: rgba(9, 43, 56, 0.94);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px;
-  z-index: 50;
-  cursor: default;
-}
-
-.intro-girl-avatar {
-  font-size: 3.5rem;
-  margin-bottom: 12px;
-  animation: bounce-girl 2s infinite ease-in-out;
-}
-
-@keyframes bounce-girl {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.game-overlay-card h3 {
-  font-size: 2rem;
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-
-.game-overlay-card p {
-  font-size: 1rem;
-  color: #cbd5e1;
-  max-width: 600px;
-  margin-bottom: 24px;
-}
-
-.game-legend-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  max-width: 640px;
-  margin-bottom: 28px;
-  text-align: left;
-}
-
-@media (max-width: 640px) {
-  .game-legend-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  color: #e2e8f0;
-}
-
-.legend-item span {
-  font-size: 1.5rem;
-}
-
-.legend-item.good {
-  border-left: 3px solid #10b981;
-}
-
-.legend-item.bad {
-  border-left: 3px solid #ef4444;
-}
-
-.game-start-btn {
-  box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
-}
-
-/* GameOver & Victory */
-.game-overlay-card.game-over {
-  border-color: #ef4444;
-}
-
-.game-overlay-card.victory {
-  border-color: #f59e0b;
-}
-
-.result-icon {
-  font-size: 4rem;
-  margin-bottom: 12px;
-}
-
-.victory-badge {
-  display: inline-block;
-  background: #f59e0b;
-  color: #110506;
-  font-weight: 800;
-  font-size: 0.8rem;
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  margin-bottom: 12px;
-}
-
-.final-score-box {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 14px 28px;
-  border-radius: var(--radius-md);
-  margin-bottom: 20px;
-}
-
-.final-score-box span {
-  display: block;
-  font-size: 0.85rem;
-  color: #cbd5e1;
-}
-
-.final-score-box strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  color: #ffffff;
-}
-
-.final-score-box.gold strong {
-  color: #fef08a;
-}
-
-.victory-rank {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid #f59e0b;
-  color: #fef08a;
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  margin-bottom: 24px;
-  font-size: 0.95rem;
-}
-
-.result-actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-/* ===================================================
-   ESTILOS DE LLUVIA DE BRILLANTINA (GLITTER RAIN)
-   =================================================== */
-
-.glitter-rain-container {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999990;
-  overflow: hidden;
-}
-
-.glitter-flake {
-  position: absolute;
-  top: -40px;
-  pointer-events: none;
-  animation-name: glitter-fall, glitter-sway;
-  animation-timing-function: linear, ease-in-out;
-  animation-iteration-count: infinite, infinite;
-  animation-direction: normal, alternate;
-  user-select: none;
-  will-change: transform, opacity;
-}
-
-@keyframes glitter-fall {
-  0% {
-    top: -40px;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    top: 105vh;
-    opacity: 0;
-  }
-}
-
-@keyframes glitter-sway {
-  0% {
-    transform: translateX(-18px) rotate(0deg) scale(0.85);
-  }
-  50% {
-    transform: translateX(18px) rotate(180deg) scale(1.2);
-    filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.9)) brightness(1.4);
-  }
-  100% {
-    transform: translateX(-18px) rotate(360deg) scale(0.85);
-  }
-}
-
-/* Floating Glitter Control Widget (Bottom Right) */
-.glitter-control-widget {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 100000;
-}
-
-.glitter-toggle-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  border: 2px solid #facc15;
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
-  cursor: pointer;
-  transition: all var(--transition-normal);
-  font-size: 0.82rem;
-  color: #854d0e;
-}
-
-.glitter-toggle-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
-}
-
-.glitter-toggle-btn.active {
-  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
-  color: #fef08a;
-  border-color: #fde047;
-}
-
-.glitter-toggle-btn.active strong {
-  color: #fef9c3;
-  text-shadow: 0 0 8px rgba(250, 204, 21, 0.6);
-}
-
-.glitter-icon {
-  font-size: 1.15rem;
-  animation: glitter-twinkle 1.5s infinite alternate;
-}
-
-@keyframes glitter-twinkle {
-  0% { transform: scale(0.9) rotate(0deg); opacity: 0.8; }
-  100% { transform: scale(1.25) rotate(20deg); opacity: 1; filter: drop-shadow(0 0 6px #facc15); }
-}
-
 /* ===================================================
    FOTOGRAFÍA DOCUMENTAL DE LORETO EN EL HERO (Identidad Loretana)
    =================================================== */
@@ -4292,9 +3773,11 @@
    CURSORES, BOTÓN FLECHA ARRIBA Y FUENTES CONFIABLES
    =================================================== */
 
-/* Ocultar permanentemente la flecha por defecto del sistema operativo */
-html, body, *, *::before, *::after {
-  cursor: none !important;
+/* Ocultar la flecha por defecto solo cuando hay mouse (desktop) */
+@media (pointer: fine) {
+  html, body, *, *::before, *::after {
+    cursor: none !important;
+  }
 }
 
 /* Botón flotante con Flecha hacia arriba (Volver arriba) */
@@ -4332,14 +3815,6 @@ html, body, *, *::before, *::after {
   border-color: #ffffff;
   transform: translateY(-4px) scale(1.08);
   box-shadow: 0 10px 24px rgba(29, 112, 86, 0.5);
-}
-
-/* En el juego interactivo, el cursor no debe tapar al personaje */
-#juego, 
-.game-stage-wrapper, 
-.game-river-arena,
-.game-river-arena * {
-  cursor: none !important;
 }
 
 /* Badges de Fuentes Oficiales Confiables - sobre fondo oscuro (mapa/inspector) */
@@ -4606,7 +4081,7 @@ html, body, *, *::before, *::after {
 
 /* ===================================================
    OPTIMIZACIÓN RESPONSIVA Y REDIMENSIÓN PARA CELULARES
-   (Diseñado para evitar fatiga mental, sobrecarga cognitiva y maximizar visibilidad tipográfica)
+   (Diseñado específicamente para pantallas de celular 360px-768px: sin desbordes, botones táctiles claros y lectura descansada)
    =================================================== */
 
 /* En dispositivos táctiles (smartphones), permitir interacción táctil nativa */
@@ -4620,85 +4095,114 @@ html, body, *, *::before, *::after {
 }
 
 @media (max-width: 768px) {
-  /* Contenedores y secciones con descanso visual */
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* Contenedores y secciones adaptados a pantalla móvil */
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
   .section-padding {
-    padding: 54px 0;
+    padding: 44px 0;
   }
 
   .section-header {
-    margin-bottom: 34px;
+    margin-bottom: 28px;
+  }
+
+  .section-kicker {
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    margin-bottom: 10px;
   }
 
   .section-title {
-    font-size: 1.85rem;
-    line-height: 1.25;
-    margin-bottom: 12px;
-    color: var(--green-deep);
+    font-size: 1.65rem;
+    line-height: 1.24;
+    margin-bottom: 10px;
+    color: var(--river-deep);
   }
 
   .section-subtitle {
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 0.96rem;
+    line-height: 1.6;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 450;
   }
 
-  /* Header y navegación móvil clara y legible */
+  /* Header móvil compacto (no ocupa media pantalla al hacer scroll) */
   .emergency-ribbon {
-    font-size: 0.85rem;
-    padding: 8px 0;
+    font-size: 0.76rem;
+    padding: 6px 0;
   }
 
   .ribbon-content {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: stretch;
+    gap: 6px;
   }
 
   .ribbon-alert {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 700;
+    justify-content: center;
+    text-align: center;
   }
 
   .ribbon-links {
     width: 100%;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
-    justify-content: space-between;
   }
 
   .ribbon-btn {
-    flex: 1;
     text-align: center;
     justify-content: center;
-    padding: 7px 12px;
-    font-size: 0.84rem;
+    padding: 6px 8px;
+    font-size: 0.78rem;
     font-weight: 700;
-    min-height: 38px;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+
+  .main-nav {
+    padding: 10px 0;
+  }
+
+  .nav-content {
+    gap: 10px;
   }
 
   .brand-logo {
-    gap: 12px;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
   }
 
   .logo-badge {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    min-width: 0;
   }
 
   .logo-title {
-    font-size: 1.05rem;
+    font-size: 0.94rem;
     font-weight: 800;
     line-height: 1.15;
+    word-break: break-word;
   }
 
   .logo-subtitle {
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
     font-weight: 600;
   }
@@ -4707,11 +4211,11 @@ html, body, *, *::before, *::after {
   .nav-menu.is-open {
     display: flex;
     flex-direction: column;
-    padding: 20px 18px;
-    gap: 12px;
+    padding: 16px;
+    gap: 10px;
     background: #ffffff;
-    border-bottom: 3px solid var(--green-emerald);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-bottom: 3px solid var(--river-primary);
+    box-shadow: 0 10px 30px rgba(9, 53, 69, 0.14);
   }
 
   .nav-btn-link, .nav-cta {
@@ -4719,50 +4223,51 @@ html, body, *, *::before, *::after {
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 13px 18px;
-    font-size: 1.02rem;
+    padding: 12px 16px;
+    font-size: 0.96rem;
     font-weight: 750;
     border-radius: 10px;
-    min-height: 48px;
+    min-height: 46px;
     text-align: center;
   }
 
-  /* Hero Section en celular: diseño fluvial limpio y organizado */
+  /* Hero Section redimensionado para celular */
   .hero-section {
-    padding: 36px 0 48px;
+    padding: 28px 0 40px;
     background: linear-gradient(180deg, #eef4f6 0%, #f5f7f6 55%, #ffffff 100%);
   }
 
   .hero-badge {
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     font-weight: 800;
-    padding: 6px 14px;
-    margin-bottom: 16px;
+    padding: 6px 12px;
+    margin-bottom: 14px;
     background: #ffffff;
     border: 1px solid #b8d3dc;
     color: var(--river-deep);
+    max-width: 100%;
   }
 
   .hero-title {
-    font-size: 1.9rem;
+    font-size: 1.72rem;
     line-height: 1.24;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-weight: 850;
     color: var(--river-deep);
   }
 
   .hero-description {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    margin-bottom: 24px;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    margin-bottom: 22px;
     color: var(--text-muted);
     font-weight: 450;
   }
 
   .hero-actions-organized {
     width: 100%;
-    gap: 14px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 26px;
   }
 
   .hero-primary-btns {
@@ -4774,329 +4279,340 @@ html, body, *, *::before, *::after {
   .btn-primary-clean,
   .btn-urgent-clean {
     width: 100%;
-    min-height: 48px;
-    font-size: 1rem;
+    min-height: 46px;
+    font-size: 0.95rem;
     font-weight: 750;
-    padding: 12px 18px;
+    padding: 11px 16px;
   }
 
   .hero-shortcuts-row {
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
+    width: 100%;
   }
 
   .shortcuts-label {
-    width: 100%;
+    grid-column: 1 / -1;
     text-align: center;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     margin-bottom: 2px;
   }
 
   .hero-shortcut-chip {
-    padding: 7px 12px;
-    font-size: 0.82rem;
+    justify-content: center;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    min-height: 40px;
+    border-radius: 10px;
   }
 
-  /* Fotografía del Hero en celular con textos nítidos */
+  /* Fotografía del Hero en celular: leyenda debajo de la foto para no taparla */
   .hero-photo-showcase {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
+  }
+
+  .photo-frame {
+    border-radius: 14px;
   }
 
   .hero-loreto-image {
-    height: 240px;
-    border-radius: 16px;
+    height: 210px;
   }
 
   .photo-overlay-badge {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     font-weight: 800;
-    padding: 6px 12px;
-    top: 12px;
-    left: 12px;
+    padding: 5px 10px;
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
   }
 
   .photo-caption-bar {
+    position: static;
+    background: #093545;
     padding: 14px 16px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 
   .caption-text {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     line-height: 1.5;
     color: #ffffff;
   }
 
   .cap-tag {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 750;
-    padding: 5px 10px;
+    padding: 4px 10px;
   }
 
-  /* Métricas del Hero en celular: tarjetas limpias y legibles */
+  /* Métricas del Hero en celular */
   .hero-metrics-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .metric-card {
-    padding: 22px 18px;
-    border-radius: 16px;
-    background: #fffefb;
-    border: 2px solid #dcd0ba;
-    box-shadow: 0 4px 14px rgba(7, 56, 40, 0.06);
+    padding: 18px 16px;
+    border-radius: 14px;
   }
 
   .metric-val {
-    font-size: 2.3rem;
+    font-size: 2.05rem;
     font-weight: 850;
-    color: var(--green-deep);
+    color: var(--river-deep);
   }
 
   .metric-title {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
     color: var(--text-main);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .metric-note {
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 0.9rem;
+    line-height: 1.5;
     color: var(--text-muted);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .metric-source-badge {
-    font-size: 0.84rem;
-    font-weight: 750;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: #e5f0e9;
-    color: #073828;
-    border: 1.5px solid #136143;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    width: 100%;
   }
 
-  /* Pobreza Multidimensional: interactiva y sin estrés visual */
+  /* Pobreza Multidimensional en celular (con clases exactas) */
+  .tab-pills-wrapper-organized,
   .tab-pills-wrapper {
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
+  .tab-pill-clean,
   .tab-pill {
     width: 100%;
+    justify-content: center;
     text-align: center;
-    padding: 13px 18px;
-    font-size: 0.98rem;
+    padding: 12px 16px;
+    font-size: 0.94rem;
     font-weight: 750;
-    min-height: 48px;
+    min-height: 46px;
     border-radius: 12px;
   }
 
   .multidimensional-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .dimension-btn {
-    padding: 14px 16px;
-    gap: 14px;
-    min-height: 52px;
+    padding: 13px 14px;
+    gap: 12px;
+    min-height: 50px;
     border-radius: 12px;
   }
 
+  .dimension-btn:hover,
+  .dimension-btn.selected {
+    transform: none;
+  }
+
   .dim-btn-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
   }
 
   .dim-btn-text strong {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 800;
   }
 
-  .dim-btn-text span {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+  .dim-stat-preview {
+    font-size: 0.8rem;
   }
 
   .dimension-detail-card {
-    padding: 24px 18px;
-    border-radius: 18px;
-    border: 1.5px solid #d1ded7;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .detail-title {
-    font-size: 1.45rem;
-    font-weight: 850;
-    margin-bottom: 14px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 12px;
   }
 
   .detail-stat-box {
-    padding: 16px 18px;
+    padding: 14px 16px;
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     border-radius: 12px;
   }
 
   .stat-number {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 850;
   }
 
   .stat-label {
-    font-size: 1rem;
-    font-weight: 750;
-    color: var(--green-deep);
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--text-main);
   }
 
   .detail-item {
-    font-size: 0.98rem;
-    line-height: 1.6;
+    font-size: 0.92rem;
+    line-height: 1.55;
     color: var(--text-main);
   }
 
   .comparator-cards {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .comp-card {
-    padding: 22px 18px;
-    border-radius: 16px;
+    padding: 20px 16px;
+    border-radius: 14px;
   }
 
-  .comp-title {
-    font-size: 1.25rem;
-    font-weight: 800;
+  .comp-stat-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
-  .comp-list li {
-    font-size: 0.96rem;
-    line-height: 1.58;
-    color: var(--text-main);
-  }
-
-  /* Fuentes Confiables: bloques contrastados y descansados */
+  /* Fuentes Confiables en celular */
   .sources-official-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .source-card-header {
-    padding: 20px 18px 14px;
+    padding: 18px 16px 12px;
   }
 
   .source-institution-title {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 800;
   }
 
-  .source-role-badge {
-    font-size: 0.84rem;
-    font-weight: 750;
-    padding: 5px 10px;
-  }
-
   .source-card-body {
-    padding: 0 18px 14px;
+    padding: 0 16px 14px;
   }
 
   .source-data-list li {
-    font-size: 0.96rem;
-    line-height: 1.58;
+    font-size: 0.9rem;
+    line-height: 1.52;
     color: var(--text-main);
   }
 
   .source-card-footer {
-    padding: 12px 18px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--text-muted);
+    padding: 12px 16px;
+    font-size: 0.8rem;
   }
 
   .sources-guarantee-banner {
     flex-direction: column;
     text-align: left;
-    padding: 22px 18px;
-    gap: 14px;
-    border-radius: 16px;
+    padding: 18px 16px;
+    gap: 12px;
+    border-radius: 14px;
   }
 
   .guarantee-text h4 {
-    font-size: 1.15rem;
+    font-size: 1.06rem;
     font-weight: 800;
   }
 
   .guarantee-text p {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--text-main);
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
-  /* Condorcanqui: impacto respetuoso y tipografía clara */
+  /* Condorcanqui en celular */
   .case-spotlight-ribbon {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 800;
-    padding: 8px 16px;
-    margin-bottom: 22px;
+    padding: 8px 14px;
+    margin-bottom: 20px;
   }
 
   .condorcanqui-metrics-row {
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 24px;
   }
 
   .case-metric-box {
-    padding: 16px 12px;
-    border-radius: 14px;
+    padding: 14px 10px;
+    border-radius: 12px;
   }
 
   .case-metric-number {
-    font-size: 1.95rem;
+    font-size: 1.75rem;
     font-weight: 850;
   }
 
   .case-metric-label {
-    font-size: 0.88rem;
-    font-weight: 750;
-    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 700;
     line-height: 1.35;
+  }
+
+  .case-metric-source {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+    display: block;
   }
 
   .case-content-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
+  }
+
+  .case-box-title {
+    font-size: 1.2rem;
+  }
+
+  .timeline-step {
+    padding: 14px;
+    gap: 12px;
   }
 
   .demands-box {
-    padding: 22px 18px;
-    border-radius: 18px;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .demands-header h3 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
     font-weight: 800;
   }
 
   .demand-item {
-    font-size: 0.96rem;
-    line-height: 1.6;
-    color: var(--text-main);
+    font-size: 0.92rem;
+    line-height: 1.55;
   }
 
   .case-action-callout {
-    padding: 20px 18px;
+    padding: 18px 16px;
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
-    border-radius: 16px;
+    gap: 14px;
+    border-radius: 14px;
+    margin-top: 28px;
   }
 
   .callout-actions {
@@ -5107,127 +4623,73 @@ html, body, *, *::before, *::after {
 
   .callout-actions .btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 0.98rem;
+    min-height: 46px;
+    font-size: 0.94rem;
     font-weight: 750;
   }
 
-  /* Minijuego en celular: controles y textos cómodos */
-  .game-stage-wrapper {
-    padding: 14px;
-    border-radius: 16px;
-  }
-
-  .game-stats-header {
-    gap: 8px;
-    justify-content: space-between;
-  }
-
-  .stat-pill {
-    padding: 8px 12px;
-    border-radius: 10px;
-  }
-
-  .stat-pill .lbl {
-    font-size: 0.82rem;
-    font-weight: 800;
-    color: #fde68a;
-  }
-
-  .stat-pill .val {
-    font-size: 1.3rem;
-    font-weight: 850;
-  }
-
-  .game-river-arena {
-    height: 380px;
-    border-radius: 16px;
-  }
-
-  .game-overlay-card {
-    padding: 22px 16px;
-    border-radius: 16px;
-  }
-
-  .game-overlay-card h3 {
-    font-size: 1.4rem;
-    font-weight: 800;
-  }
-
-  .game-overlay-card p {
-    font-size: 0.94rem;
-    line-height: 1.55;
-  }
-
-  .game-legend-grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .legend-item {
-    padding: 8px 12px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    border-radius: 8px;
-  }
-
-  /* Derechos: buscador y tarjetas legibles */
+  /* Derechos en celular */
   .search-input-wrapper {
     max-width: 100%;
   }
 
   .search-field {
-    padding: 12px 38px 12px 42px;
-    font-size: 0.98rem;
-    min-height: 48px;
+    padding: 11px 38px 11px 42px;
+    font-size: 0.94rem;
+    min-height: 46px;
     border-radius: 12px;
   }
 
   .chip-btn {
-    font-size: 0.88rem;
-    font-weight: 750;
-    padding: 8px 16px;
-    min-height: 42px;
-    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    min-height: 38px;
   }
 
   .right-card-header {
-    padding: 18px;
+    padding: 16px;
+    gap: 12px;
   }
 
   .right-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 800;
   }
 
   .right-card-body {
-    padding: 0 18px 20px;
+    padding: 0 16px 18px;
   }
 
   .right-intro-text {
-    font-size: 1rem;
+    font-size: 0.94rem;
     line-height: 1.6;
-    padding: 14px 0;
-    color: var(--text-main);
+    padding: 12px 0;
   }
 
   .right-rules-box {
-    padding: 16px;
+    padding: 14px;
     border-radius: 12px;
   }
 
-  .rule-row {
-    font-size: 0.96rem;
-    line-height: 1.55;
-    color: var(--text-main);
+  .rules-list li {
+    font-size: 0.9rem;
   }
 
-  /* Mapa de Desigualdades: navegación fluida y organizada */
-  .map-toolbar-organized,
-  .map-toolbar {
+  .rights-alert-box {
     padding: 18px 16px;
     gap: 14px;
+  }
+
+  .rights-alert-box .btn {
+    width: 100%;
+  }
+
+  /* Mapa de Desigualdades en celular */
+  .map-toolbar-organized,
+  .map-toolbar {
+    padding: 16px 14px;
+    gap: 12px;
   }
 
   .metric-toggle-group-clean,
@@ -5240,10 +4702,10 @@ html, body, *, *::before, *::after {
   .metric-toggle-btn {
     width: 100%;
     text-align: center;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 750;
-    padding: 12px 14px;
-    min-height: 48px;
+    padding: 11px 14px;
+    min-height: 44px;
     border-radius: 10px;
   }
 
@@ -5258,88 +4720,109 @@ html, body, *, *::before, *::after {
   .region-select {
     width: 100%;
     max-width: 100%;
+    min-height: 44px;
+  }
+
+  .map-active-source-banner {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .mobile-province-quickpicker {
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+
+  .mobile-province-select {
+    font-size: 0.96rem;
+    padding: 10px 12px;
     min-height: 46px;
   }
 
   .map-dashboard-grid {
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
   }
 
   .province-inspector-panel {
-    order: 1; /* Aparece arriba primero en celular */
+    order: 1;
+    position: static;
     width: 100%;
   }
 
   .provinces-cards-list {
-    order: 2; /* Aparece abajo como ranking complementario */
+    order: 2;
     width: 100%;
-    padding: 18px;
-    border-radius: 16px;
+    padding: 16px;
+    border-radius: 14px;
   }
 
   .provinces-scroll-area {
-    max-height: 340px;
+    max-height: 360px;
   }
 
-  .prov-select-btn {
-    padding: 12px 14px;
-    min-height: 48px;
-    border-radius: 10px;
-  }
-
-  .prov-btn-name {
-    font-size: 0.98rem;
-    font-weight: 800;
+  .item-tags-row {
+    flex-direction: column;
+    gap: 4px;
   }
 
   .inspector-card {
-    padding: 22px 18px;
-    border-radius: 18px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .inspector-header {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
   }
 
   .inspector-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 850;
   }
 
   .inspector-kpis {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .kpi-box {
-    padding: 14px 10px;
-    border-radius: 12px;
+    padding: 12px 8px;
+    border-radius: 10px;
   }
 
   .kpi-val {
-    font-size: 1.65rem;
+    font-size: 1.45rem;
     font-weight: 850;
+    word-break: break-word;
   }
 
   .kpi-lbl {
-    font-size: 0.86rem;
-    font-weight: 750;
-    color: var(--text-muted);
+    font-size: 0.76rem;
   }
 
   .inspector-details-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
-  .prov-detail-item {
-    font-size: 0.96rem;
-    line-height: 1.55;
-    color: var(--text-main);
+  .inspector-footer-help {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .inspector-footer-help .btn {
+    width: 100%;
   }
 
   .map-methodology-footer {
-    padding: 18px 16px;
-    border-radius: 14px;
+    padding: 16px 14px;
+    border-radius: 12px;
   }
 
   .methodology-sources-pills {
@@ -5347,155 +4830,184 @@ html, body, *, *::before, *::after {
     gap: 8px;
   }
 
-  .source-pill-tag {
-    font-size: 0.85rem;
-    font-weight: 750;
-    padding: 6px 12px;
-  }
-
-  /* Historias: lectura agradable y testimonios visibles */
+  /* Historias en celular */
   .stories-container-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
   }
 
   .story-tab-card {
-    padding: 16px;
-    border-radius: 14px;
-    min-height: 48px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .story-tab-card:hover,
+  .story-tab-card.active {
+    transform: none;
   }
 
   .story-featured-card {
-    padding: 24px 18px;
-    border-radius: 18px;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .featured-title {
-    font-size: 1.5rem;
+    font-size: 1.38rem;
     font-weight: 850;
   }
 
   .featured-quote {
-    padding: 16px 18px;
-    border-radius: 12px;
-    margin: 18px 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 16px 0;
   }
 
   .featured-quote p {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--green-deep);
-    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.6;
   }
 
   .featured-body-text p {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: var(--text-main);
+    font-size: 0.95rem;
+    line-height: 1.65;
   }
 
-  /* Ayuda y Hotlines: números grandes y claros */
+  .story-action-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .story-action-footer .btn {
+    width: 100%;
+  }
+
+  /* Ayuda y Hotlines en celular */
   .emergency-hotlines-banner {
     grid-template-columns: 1fr;
     gap: 14px;
+    margin-bottom: 32px;
   }
 
   .hotline-card {
-    padding: 20px 18px;
-    border-radius: 16px;
+    padding: 20px 16px;
+    border-radius: 14px;
   }
 
   .hotline-details h3 {
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     font-weight: 850;
   }
 
-  .hotline-desc {
-    font-size: 0.96rem;
-    line-height: 1.5;
+  .hotline-details p {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  .hotline-call-btn {
+    width: 100%;
+    padding: 11px 16px;
   }
 
   .help-cards-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
-  .help-center-card {
-    padding: 20px 18px;
-    border-radius: 16px;
+  .help-channel-card {
+    border-radius: 14px;
   }
 
-  /* Propuestas: tarjetas limpias y formulario espacioso */
+  .channel-card-top {
+    padding: 18px 16px 12px;
+  }
+
+  .channel-card-middle {
+    padding: 0 16px;
+  }
+
+  .channel-card-bottom {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .help-confidentiality-notice {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 10px;
+  }
+
+  /* Propuestas en celular (con clases exactas) */
   .proposals-cards-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .proposal-card {
-    padding: 22px 18px;
-    border-radius: 16px;
+    padding: 20px 16px;
+    border-radius: 14px;
   }
 
-  .prop-title {
-    font-size: 1.25rem;
+  .prop-card-title {
+    font-size: 1.15rem;
     font-weight: 800;
   }
 
-  .prop-desc {
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: var(--text-main);
+  .prop-summary {
+    font-size: 0.92rem;
+    line-height: 1.58;
   }
 
   .add-proposal-container {
-    padding: 22px 18px;
-    border-radius: 18px;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .add-proposal-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
 
   .form-row-two {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
   .form-submit-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
+    gap: 12px;
   }
 
   .form-submit-row .btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 1rem;
-    font-weight: 750;
+    min-height: 46px;
+    font-size: 0.96rem;
   }
 
-  /* Registro y Carnet Digital */
+  /* Registro y Carnet Digital en celular (con clases exactas) */
   .registry-nav-tabs {
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 26px;
   }
 
   .reg-tab-btn {
     width: 100%;
     justify-content: center;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 750;
     padding: 12px 16px;
-    min-height: 48px;
+    min-height: 46px;
     border-radius: 12px;
   }
 
   .registry-filters-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 22px;
   }
 
   .search-box {
@@ -5513,70 +5025,72 @@ html, body, *, *::before, *::after {
 
   .select-wrap select {
     width: 100%;
-    min-height: 48px;
-    font-size: 0.95rem;
-    border-radius: 10px;
+    min-height: 44px;
+    font-size: 0.9rem;
   }
 
   .orgs-cards-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .org-card {
-    padding: 22px 18px;
-    border-radius: 16px;
+    padding: 18px 16px;
+    border-radius: 14px;
   }
 
   .org-title {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 800;
   }
 
-  .org-desc {
-    font-size: 0.96rem;
-    line-height: 1.6;
-    color: var(--text-main);
+  .org-desc-text {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .org-contact-bar {
+    flex-direction: column;
   }
 
   .form-card-wrapper {
-    padding: 22px 18px;
-    border-radius: 18px;
+    padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .form-header-box h3 {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     font-weight: 850;
   }
 
   .form-grid-two {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .form-group label {
-    font-size: 0.96rem;
+    font-size: 0.92rem;
     font-weight: 750;
-    color: var(--green-deep);
+    color: var(--river-deep);
     margin-bottom: 6px;
   }
 
   .form-group input,
   .form-group select,
   .form-group textarea {
-    min-height: 48px;
-    font-size: 1rem;
-    padding: 12px 14px;
+    min-height: 46px;
+    font-size: 0.96rem;
+    padding: 11px 13px;
     border-radius: 10px;
   }
 
   .credential-container {
     grid-template-columns: 1fr;
-    gap: 26px;
+    gap: 22px;
   }
 
   .credential-instructions h3 {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
     font-weight: 850;
   }
 
@@ -5588,16 +5102,15 @@ html, body, *, *::before, *::after {
 
   .credential-actions-btns .btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 1rem;
-    font-weight: 750;
+    min-height: 46px;
+    font-size: 0.95rem;
   }
 
   .id-card-body {
     flex-direction: column;
     align-items: center;
-    padding: 20px 16px;
-    gap: 16px;
+    padding: 18px 14px;
+    gap: 14px;
     text-align: center;
   }
 
@@ -5605,21 +5118,22 @@ html, body, *, *::before, *::after {
     flex-direction: column;
     gap: 12px;
     text-align: center;
+    padding: 14px 16px;
   }
 
-  /* Footer en celular: completamente resumido y legible */
+  /* Footer en celular: compacto y con espacio libre para el botón SUBIR */
   .site-footer {
-    padding: 38px 0 24px;
+    padding: 32px 0 74px;
   }
 
   .footer-content-summarized {
-    gap: 20px;
+    gap: 18px;
   }
 
   .footer-summary-top {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 16px;
   }
 
   .footer-brand-simple {
@@ -5627,17 +5141,17 @@ html, body, *, *::before, *::after {
   }
 
   .footer-logo-badge {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
 
   .footer-title-bold {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 850;
   }
 
   .footer-subtitle-concise {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     line-height: 1.45;
   }
 
@@ -5645,16 +5159,16 @@ html, body, *, *::before, *::after {
     display: grid;
     grid-template-columns: 1fr 1fr;
     width: 100%;
-    gap: 10px;
+    gap: 8px;
   }
 
   .footer-quick-link {
     width: 100%;
     text-align: center;
-    padding: 10px 12px;
-    font-size: 0.88rem;
+    padding: 9px 10px;
+    font-size: 0.84rem;
     font-weight: 750;
-    min-height: 44px;
+    min-height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5663,8 +5177,8 @@ html, body, *, *::before, *::after {
   .footer-emergency-strip {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding: 16px;
+    gap: 10px;
+    padding: 14px;
   }
 
   .emergency-strip-pills {
@@ -5676,28 +5190,28 @@ html, body, *, *::before, *::after {
   .footer-pill-btn {
     width: 100%;
     justify-content: center;
-    padding: 10px 16px;
-    font-size: 0.92rem;
+    padding: 10px 14px;
+    font-size: 0.88rem;
     font-weight: 750;
-    min-height: 44px;
+    min-height: 42px;
   }
 
   .footer-summary-bottom {
     flex-direction: column;
     text-align: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .footer-copy-text {
-    font-size: 0.86rem;
-    line-height: 1.55;
+    font-size: 0.82rem;
+    line-height: 1.5;
   }
 
   .footer-simple-tags {
     justify-content: center;
   }
 
-  /* Botones flotantes móviles ergonómicos que NO bloquean la pantalla */
+  /* Botón flotante SUBIR ergonómico en esquina inferior derecha */
   .scroll-top-widget-always {
     bottom: 16px;
     right: 16px;
@@ -5705,10 +5219,10 @@ html, body, *, *::before, *::after {
   }
 
   .scroll-top-arrow-btn {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-width: 2px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 14px rgba(9, 53, 69, 0.3);
   }
 
   .arrow-up-icon {
@@ -5717,32 +5231,23 @@ html, body, *, *::before, *::after {
   }
 
   .arrow-btn-text {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 800;
   }
+}
 
-  .glitter-control-widget {
-    bottom: 16px;
-    left: 16px;
-    right: auto;
+/* Ajuste extra para teléfonos compactos (<= 430px) */
+@media (max-width: 430px) {
+  .condorcanqui-metrics-row {
+    grid-template-columns: 1fr;
   }
-
-  .glitter-toggle-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  .inspector-kpis {
+    grid-template-columns: 1fr;
   }
-
-  .glitter-text {
-    display: none; /* En celular ocultamos el texto largo para dejar la pantalla completamente libre */
+  .hero-shortcuts-row {
+    grid-template-columns: 1fr;
   }
-
-  .glitter-icon {
-    font-size: 1.35rem;
+  .footer-nav-simple {
+    grid-template-columns: 1fr;
   }
 }

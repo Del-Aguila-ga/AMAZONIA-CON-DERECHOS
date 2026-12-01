@@ -4,7 +4,6 @@ import Hero from './components/Hero';
 import MultidimensionalPoverty from './components/MultidimensionalPoverty';
 import ReliableSources from './components/ReliableSources';
 import CondorcanquiCase from './components/CondorcanquiCase';
-import AmazonGame from './components/AmazonGame';
 import KnowYourRights from './components/KnowYourRights';
 import InequalityMap from './components/InequalityMap';
 import StoriesSection from './components/StoriesSection';
@@ -37,9 +36,6 @@ function App() {
 
         {/* 3. Key Emblematic Example: Condorcanqui (Awajun & Wampis girls, HIV, education) */}
         <CondorcanquiCase />
-
-        {/* 3. Interactive Minigame: River Defense Mission (Controlled by Mouse / Indigenous Girl) */}
-        <AmazonGame />
 
         {/* 4. Conoce tus Derechos (Human rights & legal protocols) */}
         <KnowYourRights />

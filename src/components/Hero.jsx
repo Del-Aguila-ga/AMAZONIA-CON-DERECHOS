@@ -45,8 +45,8 @@ export default function Hero() {
             <a href="#condorcanqui" className="hero-shortcut-chip">
               ⚖️ Caso Condorcanqui
             </a>
-            <a href="#juego" className="hero-shortcut-chip">
-              🎮 Minijuego Fluvial
+            <a href="#derechos" className="hero-shortcut-chip">
+              🛡️ Tus Derechos
             </a>
             <a href="#voluntariado" className="hero-shortcut-chip">
               🤝 Voluntariado

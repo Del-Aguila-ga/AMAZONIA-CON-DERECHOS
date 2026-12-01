@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 export default function IndigenousGirlCursor() {
   const [pos, setPos] = useState({ x: -100, y: -100 });
   const [isClicking, setIsClicking] = useState(false);
-  const [isOverGame, setIsOverGame] = useState(false);
   const [particles, setParticles] = useState([]);
   const particleIdRef = useRef(0);
 
@@ -13,17 +12,6 @@ export default function IndigenousGirlCursor() {
     const handleMouseMove = (e) => {
       const { clientX, clientY } = e;
       setPos({ x: clientX, y: clientY });
-
-      // Detect if mouse is over interactive game
-      const target = e.target;
-      const overGame = !!(target && (
-        target.closest('#juego') || 
-        target.closest('.game-river-arena') || 
-        target.closest('.game-stage-wrapper')
-      ));
-      setIsOverGame(overGame);
-
-      if (overGame) return;
 
       // Spawn subtle glowing trail particles
       if (!throttleTimer) {
@@ -119,9 +107,8 @@ export default function IndigenousGirlCursor() {
         </button>
       </div>
 
-      {/* Indigenous Girl Cursor Sprite (Completely hidden when hovering over the interactive game) */}
-      {!isOverGame && (
-        <div className="indigenous-cursor-container" aria-hidden="true">
+      {/* Indigenous Girl Cursor Sprite */}
+      <div className="indigenous-cursor-container" aria-hidden="true">
           {/* Sparkle and Leaf Particles */}
           {particles.map((p) => (
             <span
@@ -237,7 +224,6 @@ export default function IndigenousGirlCursor() {
             </div>
           </div>
         </div>
-      )}
     </>
   );
 }
