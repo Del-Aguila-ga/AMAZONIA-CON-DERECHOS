@@ -2,33 +2,22 @@
    ESTILOS DE LA PLATAFORMA "AMAZONÍA CON DERECHOS"
    =================================================== */
 
-/* 1. HEADER & EMERGENCY TOP RIBBON - IDENTIDAD LORETANA */
+/* 1. HEADER & EMERGENCY TOP RIBBON - ESTILO EDITORIAL LORETO (RÍO AMAZONAS) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #fffefb;
-  box-shadow: 0 3px 14px rgba(7, 56, 40, 0.1);
-  border-bottom: 3px solid transparent;
-  border-image: repeating-linear-gradient(
-    90deg,
-    #073828 0px,
-    #073828 18px,
-    #0b4654 18px,
-    #0b4654 36px,
-    #b45309 36px,
-    #b45309 54px,
-    #b91c1c 54px,
-    #b91c1c 72px
-  ) 1;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(9, 53, 69, 0.08);
+  border-bottom: 2px solid var(--river-primary);
 }
 
 .emergency-ribbon {
-  background: linear-gradient(90deg, #073828 0%, #0b4654 100%);
+  background: #093545;
   color: #ffffff;
-  padding: 9px 0;
-  font-size: 0.86rem;
-  border-bottom: 2px solid #d97706;
+  padding: 7px 0;
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .ribbon-content {
@@ -43,8 +32,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #fef08a;
-  font-weight: 800;
+  color: #e6f2f5;
+  font-weight: 600;
 }
 
 .ribbon-links {
@@ -118,24 +107,24 @@
 }
 
 .logo-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--green-forest) 0%, var(--green-emerald) 100%);
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--river-primary) 0%, var(--green-dark) 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(20, 78, 61, 0.2);
+  box-shadow: 0 3px 10px rgba(11, 79, 108, 0.2);
 }
 
 .logo-title {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--green-deep);
+  color: var(--river-deep);
   line-height: 1.1;
 }
 
@@ -188,15 +177,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--green-emerald);
+  background: var(--river-primary);
   color: #ffffff !important;
-  padding: 10px 20px;
+  padding: 9px 18px;
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 12px rgba(29, 112, 86, 0.2);
+  box-shadow: 0 3px 10px rgba(11, 79, 108, 0.2);
 }
 
 .nav-menu .nav-cta:hover {
-  background: var(--green-forest) !important;
+  background: var(--river-deep) !important;
   transform: translateY(-1px);
 }
 
@@ -254,22 +243,22 @@
   }
 }
 
-/* 2. HERO SECTION - IDENTIDAD AUTÉNTICA DE LA REGIÓN LORETO */
+/* 2. HERO SECTION - DISEÑO EDITORIAL LIMPIO Y ORGANIZADO DE LORETO */
 .hero-section {
   position: relative;
-  background: linear-gradient(180deg, #faf5ea 0%, #f1efe4 48%, #e8f0eb 100%);
+  background: linear-gradient(180deg, #eef4f6 0%, #f5f7f6 55%, #ffffff 100%);
   color: var(--text-main);
-  padding: 64px 0 92px;
+  padding: 56px 0 80px;
   overflow: hidden;
-  border-bottom: 4px solid #0b4654;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .hero-bg-overlay {
   position: absolute;
   inset: 0;
-  opacity: 0.18;
-  background-image: radial-gradient(#9a3412 0.9px, transparent 0.9px);
-  background-size: 26px 26px;
+  opacity: 0.08;
+  background-image: radial-gradient(#0b4f6c 1px, transparent 1px);
+  background-size: 28px 28px;
   pointer-events: none;
 }
 
@@ -285,70 +274,72 @@
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 2px solid #136345;
-  color: #093826;
-  padding: 8px 18px;
+  border: 1px solid #b8d3dc;
+  color: var(--river-deep);
+  padding: 7px 16px;
   border-radius: var(--radius-full);
-  font-size: 0.88rem;
-  font-weight: 850;
-  letter-spacing: 0.05em;
-  margin-bottom: 22px;
-  box-shadow: 0 2px 8px rgba(9, 56, 38, 0.08);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .pulse-dot {
-  width: 9px;
-  height: 9px;
-  background: #136345;
+  width: 8px;
+  height: 8px;
+  background: var(--river-teal);
   border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(19, 99, 69, 0.7);
+  box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.6);
   animation: pulse-ring 1.8s infinite;
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 99, 69, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(19, 99, 69, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(19, 99, 69, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
 }
 
 .hero-title {
-  font-size: 3.25rem;
-  color: #093826;
-  margin-bottom: 20px;
+  font-size: 3.1rem;
+  color: var(--river-deep);
+  margin-bottom: 18px;
   letter-spacing: -0.025em;
   line-height: 1.18;
   font-weight: 850;
 }
 
 .hero-title .highlight-text {
-  color: #b45309;
-  text-decoration: underline decoration-wavy #136345;
+  color: var(--river-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--river-teal);
+  text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
 
 @media (max-width: 768px) {
   .hero-title {
-    font-size: 2.1rem;
-    line-height: 1.25;
+    font-size: 2rem;
+    line-height: 1.24;
   }
 }
 
 .hero-description {
-  font-size: 1.2rem;
-  color: #0a0f0d;
+  font-size: 1.14rem;
+  color: var(--text-muted);
   line-height: 1.7;
-  max-width: 820px;
-  margin: 0 auto 34px;
-  font-weight: 550;
+  max-width: 800px;
+  margin: 0 auto 32px;
+  font-weight: 450;
 }
 
-/* BOTONES DEL HERO SUPER ORGANIZADOS */
+/* BOTONES DEL HERO ORGANIZADOS Y SOBRIOS */
 .hero-actions-organized {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 46px;
+  gap: 16px;
+  margin-bottom: 42px;
   max-width: 740px;
   margin-left: auto;
   margin-right: auto;
@@ -365,36 +356,36 @@
 }
 
 .btn-primary-clean {
-  background: #136345;
+  background: var(--river-primary);
   color: #ffffff;
-  font-weight: 850;
-  font-size: 1.05rem;
-  padding: 14px 28px;
+  font-weight: 750;
+  font-size: 1rem;
+  padding: 13px 26px;
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 14px rgba(19, 99, 69, 0.35);
+  box-shadow: 0 4px 12px rgba(11, 79, 108, 0.25);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: all var(--transition-fast);
-  border: 2px solid #093826;
+  border: 1px solid var(--river-deep);
 }
 
 .btn-primary-clean:hover {
-  background: #0e4d35;
+  background: var(--river-deep);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(9, 56, 38, 0.4);
+  box-shadow: 0 6px 18px rgba(9, 53, 69, 0.3);
 }
 
 .btn-urgent-clean {
   background: #ffffff;
   color: #991b1b;
-  border: 2px solid #dc2626;
-  font-weight: 850;
-  font-size: 1.05rem;
-  padding: 14px 28px;
+  border: 1.5px solid #dc2626;
+  font-weight: 750;
+  font-size: 1rem;
+  padding: 13px 26px;
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.15);
+  box-shadow: var(--shadow-sm);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -403,25 +394,25 @@
 }
 
 .btn-urgent-clean:hover {
-  background: #dc2626;
+  background: #b91c1c;
+  border-color: #b91c1c;
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
 }
 
 .hero-shortcuts-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   width: 100%;
 }
 
 .shortcuts-label {
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: #093826;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .hero-shortcut-chip {
@@ -429,22 +420,21 @@
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  border: 2px solid #b1c7bc;
-  color: #0a0f0d;
-  padding: 8px 16px;
+  border: 1px solid var(--border-medium);
+  color: var(--river-deep);
+  padding: 7px 14px;
   border-radius: var(--radius-full);
-  font-size: 0.9rem;
-  font-weight: 750;
+  font-size: 0.86rem;
+  font-weight: 650;
   text-decoration: none;
   transition: all var(--transition-fast);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .hero-shortcut-chip:hover {
-  border-color: #136345;
-  background: #eaf4ee;
-  color: #093826;
-  transform: translateY(-2px);
+  border-color: var(--river-primary);
+  background: var(--river-light);
+  color: var(--river-deep);
+  transform: translateY(-1px);
 }
 
 /* Hero Metrics Grid - Tarjetas Claras y Nítidas */
@@ -469,23 +459,27 @@
 
 .metric-card {
   background: #ffffff;
-  border: 2px solid #d4e2da;
-  box-shadow: 0 4px 16px rgba(9, 56, 38, 0.08);
-  padding: 24px;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--river-primary);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
   border-radius: var(--radius-md);
   transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
 }
 
 .metric-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(9, 56, 38, 0.14);
-  border-color: #136345;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--river-primary);
 }
 
 .metric-card.highlight-card {
-  background: #fff8f8;
-  border-color: #fca5a5;
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.08);
+  background: #ffffff;
+  border-color: #f3c6c6;
+  border-top: 3px solid #b91c1c;
+  box-shadow: var(--shadow-sm);
 }
 
 .metric-header {
@@ -496,37 +490,38 @@
 }
 
 .metric-val {
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   font-weight: 850;
-  color: #093826;
+  color: var(--river-deep);
   line-height: 1.1;
   margin-bottom: 6px;
 }
 
 .metric-title {
-  font-size: 1.08rem;
-  font-weight: 850;
-  color: #0a0f0d;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
   margin-bottom: 8px;
 }
 
 .metric-note {
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   line-height: 1.55;
-  color: #1e2923;
-  font-weight: 550;
+  color: var(--text-muted);
+  font-weight: 450;
   margin-bottom: 14px;
+  flex-grow: 1;
 }
 
 .metric-source-badge {
   display: inline-block;
-  font-size: 0.84rem;
-  font-weight: 800;
-  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
   border-radius: 6px;
-  background: #eaf4ee;
-  color: #093826;
-  border: 1.5px solid #136345;
+  background: var(--river-light);
+  color: var(--river-deep);
+  border: 1px solid #cbe2e8;
 }
 
 .metric-icon {
@@ -903,13 +898,13 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* 4. CONDORCANQUI SECTION - TIERRA COLORADA Y MÁXIMA LEGIBILIDAD */
+/* 4. CONDORCANQUI SECTION - DOSSIER SOBRIO DE DERECHOS HUMANOS */
 .condorcanqui-section {
-  background: linear-gradient(180deg, #fdf3ef 0%, #faebe4 55%, #faf5ea 100%);
+  background: #f5f3ef;
   color: var(--text-main);
   position: relative;
-  border-top: 4px solid #9a3412;
-  border-bottom: 4px solid #9a3412;
+  border-top: 2px solid #cbd5e1;
+  border-bottom: 2px solid #cbd5e1;
 }
 
 .case-spotlight-ribbon {
@@ -917,22 +912,22 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #fee2e2;
-  border: 2px solid #dc2626;
-  color: #7f1d1d;
-  padding: 10px 20px;
+  background: #ffffff;
+  border: 1px solid #e2c5c5;
+  color: #881337;
+  padding: 9px 20px;
   border-radius: var(--radius-full);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   max-width: 780px;
-  margin: 0 auto 32px;
+  margin: 0 auto 28px;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(185, 28, 28, 0.1);
+  box-shadow: var(--shadow-sm);
 }
 
-.case-section-title { color: #7f1d1d !important; }
-.case-section-subtitle { color: #1e2a24 !important; }
+.case-section-title { color: #1e293b !important; }
+.case-section-subtitle { color: #334155 !important; }
 
 /* Clases globales reales para secciones de fondo oscuro (como el minijuego fluvial) */
 .text-white { color: #ffffff !important; }
@@ -958,40 +953,41 @@
 }
 
 .case-metric-box {
-  background: #fffefb;
-  border: 2px solid #f5c2b8;
+  background: #ffffff;
+  border: 1px solid #dce4e2;
+  border-top: 3px solid #991b1b;
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 22px;
   text-align: center;
-  box-shadow: 0 4px 14px rgba(154, 52, 18, 0.08);
+  box-shadow: var(--shadow-sm);
 }
 
 .case-metric-number {
   display: block;
   font-family: var(--font-heading);
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   font-weight: 850;
-  color: #b91c1c;
+  color: #991b1b;
   line-height: 1.1;
   margin-bottom: 8px;
 }
 
 .case-metric-label {
   display: block;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #0f1714;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--text-main);
   line-height: 1.45;
 }
 
 .case-metric-source {
   display: inline-block;
   margin-top: 10px;
-  font-size: 0.78rem;
-  font-weight: 750;
-  color: #7f1d1d;
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   padding: 4px 10px;
   border-radius: 6px;
 }
@@ -1013,60 +1009,61 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.45rem;
-  color: #7f1d1d;
-  font-weight: 850;
-  margin-bottom: 24px;
+  font-size: 1.38rem;
+  color: var(--river-deep);
+  font-weight: 800;
+  margin-bottom: 20px;
 }
 
-.text-accent-amber { color: #b45309; }
+.text-accent-amber { color: var(--terracotta); }
 
 .timeline-items {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .timeline-step {
   display: flex;
-  gap: 18px;
-  background: #fffefb;
-  border: 2px solid #e6d3c8;
+  gap: 16px;
+  background: #ffffff;
+  border: 1px solid #dce4e2;
   border-radius: var(--radius-md);
-  padding: 20px;
+  padding: 18px;
   cursor: pointer;
   transition: all var(--transition-fast);
-  box-shadow: 0 2px 8px rgba(127, 29, 29, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .timeline-step:hover {
   background: #ffffff;
-  border-color: #9a3412;
-  transform: translateY(-2px);
+  border-color: var(--river-primary);
+  transform: translateY(-1px);
 }
 
 .timeline-step.active-step {
-  background: #fff5f2;
-  border-color: #b91c1c;
-  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.14);
+  background: #ffffff;
+  border-color: #991b1b;
+  border-left: 4px solid #991b1b;
+  box-shadow: var(--shadow-md);
 }
 
 .step-bullet {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #efe3dc;
-  border: 1.5px solid #9a3412;
+  background: #eef3f2;
+  border: 1px solid var(--border-medium);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
   flex-shrink: 0;
-  color: #7c2d12;
+  color: var(--river-deep);
 }
 
 .timeline-step.active-step .step-bullet {
-  background: #b91c1c;
+  background: #991b1b;
   border-color: #991b1b;
   color: #ffffff;
 }
@@ -1077,95 +1074,93 @@
 
 .step-year {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #7f1d1d;
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
-  padding: 2px 10px;
+  color: #093545;
+  background: #e6f2f5;
+  border: 1px solid #cbe2e8;
+  padding: 2px 9px;
   border-radius: var(--radius-sm);
   margin-bottom: 6px;
 }
 
 .step-title {
-  font-size: 1.08rem;
-  color: #0f1714;
+  font-size: 1.05rem;
+  color: var(--text-main);
   font-weight: 800;
 }
 
 .step-desc {
-  font-size: 0.92rem;
-  color: #1e2a24;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.58;
 }
 
 /* Demands Box */
 .demands-box {
-  background: #fffefb;
-  border: 2px solid #e6d3c8;
+  background: #ffffff;
+  border: 1px solid #dce4e2;
   border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: 0 6px 20px rgba(127, 29, 29, 0.08);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
 }
 
 .demands-header {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .demands-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: #991b1b;
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
   padding: 4px 12px;
   border-radius: var(--radius-full);
   margin-bottom: 12px;
 }
 
 .demands-header h3 {
-  font-size: 1.5rem;
-  color: #7f1d1d;
-  font-weight: 850;
+  font-size: 1.42rem;
+  color: var(--river-deep);
+  font-weight: 800;
   margin-bottom: 8px;
 }
 
 .demands-header p {
-  font-size: 0.95rem;
-  color: #1e2a24;
-  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--text-muted);
 }
 
 .demands-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 28px;
+  gap: 13px;
+  margin-bottom: 24px;
 }
 
 .demand-item {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: flex-start;
-  font-size: 0.94rem;
-  color: #0f1714;
+  font-size: 0.92rem;
+  color: var(--text-main);
   line-height: 1.55;
-  font-weight: 500;
 }
 
 .demand-number {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 6px;
-  background: #b91c1c;
+  background: var(--river-primary);
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1173,52 +1168,52 @@
 }
 
 .quote-spotlight {
-  background: #073828;
-  border-left: 5px solid #f59e0b;
+  background: #093545;
+  border-left: 4px solid #38bdf8;
   padding: 20px 22px;
   border-radius: var(--radius-sm);
 }
 
 .quote-text {
   font-style: italic;
-  font-size: 0.96rem;
-  color: #fef3c7;
+  font-size: 0.95rem;
+  color: #f8fafc;
   line-height: 1.65;
   margin-bottom: 8px;
 }
 
 .quote-author {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #bae6fd;
 }
 
 .case-action-callout {
-  margin-top: 50px;
-  background: #fffefb;
-  border: 2px solid #9a3412;
+  margin-top: 42px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--river-primary);
   border-radius: var(--radius-md);
-  padding: 24px 32px;
+  padding: 24px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  box-shadow: 0 6px 20px rgba(154, 52, 18, 0.1);
+  box-shadow: var(--shadow-sm);
 }
 
 .callout-text strong {
   display: block;
-  font-size: 1.12rem;
-  color: #7f1d1d;
-  font-weight: 850;
+  font-size: 1.08rem;
+  color: var(--river-deep);
+  font-weight: 800;
   margin-bottom: 4px;
 }
 
 .callout-text span {
-  font-size: 0.94rem;
-  color: #1e2a24;
-  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
 .callout-actions {
@@ -2754,8 +2749,8 @@
 
 /* 10. YOUTH REGISTRY SECTION (THE KEY TOOL) */
 .youth-registry-section {
-  background: linear-gradient(180deg, #f2ead8 0%, #e7dfcd 100%);
-  border-top: 2px solid var(--border-medium);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-light);
 }
 
 .registry-nav-tabs {
@@ -3222,7 +3217,7 @@
 }
 
 .id-card-header {
-  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-forest) 100%);
+  background: linear-gradient(135deg, var(--river-deep) 0%, var(--river-primary) 100%);
   color: #ffffff;
   padding: 20px 24px;
 }
@@ -3344,24 +3339,13 @@
   color: var(--green-emerald);
 }
 
-/* 11. FOOTER (RESUMIDO, IDENTIDAD LORETANA Y MÁXIMA VISIBILIDAD) */
+/* 11. FOOTER (RESUMIDO, SOBRIO Y ORGANIZADO) */
 .site-footer {
-  background: #fffefb;
+  background: #ffffff;
   color: var(--text-main);
-  padding: 46px 0 28px;
-  border-top: 5px solid transparent;
-  border-image: repeating-linear-gradient(
-    90deg,
-    #073828 0px,
-    #073828 18px,
-    #0b4654 18px,
-    #0b4654 36px,
-    #b45309 36px,
-    #b45309 54px,
-    #b91c1c 54px,
-    #b91c1c 72px
-  ) 1;
-  box-shadow: 0 -4px 20px rgba(7, 56, 40, 0.06);
+  padding: 44px 0 28px;
+  border-top: 3px solid var(--river-primary);
+  box-shadow: 0 -2px 14px rgba(9, 53, 69, 0.05);
   margin-top: auto;
 }
 
@@ -3536,13 +3520,13 @@
 }
 
 .footer-tag-clean {
-  background: #e5f0e9;
-  color: #073828;
-  font-size: 0.82rem;
-  font-weight: 800;
+  background: var(--river-light);
+  color: var(--river-deep);
+  font-size: 0.8rem;
+  font-weight: 750;
   padding: 5px 12px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid #136143;
+  border: 1px solid #bae0ea;
 }
 
 .bottom-tag {
@@ -3689,42 +3673,31 @@
 
 /* --- MINIJUEGO INTERACTIVO: EL RÍO DE LOS DERECHOS --- */
 .game-interactive-section {
-  background: radial-gradient(circle at 50% 30%, #063d30 0%, #022019 60%, #01120e 100%);
+  background: radial-gradient(circle at 50% 25%, #0e4a5e 0%, #093545 58%, #06232e 100%);
   color: #ffffff;
   position: relative;
   overflow: hidden;
-  border-bottom: 6px solid var(--terracotta);
+  border-bottom: 4px solid var(--river-teal);
 }
 
-/* Indigenous Geometric Bar (Motivo Awajún / Kené) */
+/* River Flow Accent Divider (Clean modern Amazonian river bar) */
 .indigenous-geometric-bar {
-  height: 12px;
-  background: repeating-linear-gradient(
-    45deg,
-    #c85a32,
-    #c85a32 12px,
-    #e5a93c 12px,
-    #e5a93c 24px,
-    #144e3d 24px,
-    #144e3d 36px,
-    #ffffff 36px,
-    #ffffff 42px
-  );
-  border-radius: 6px;
-  margin-bottom: 40px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  height: 4px;
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 30%, #2dd4bf 50%, #38bdf8 70%, transparent 100%);
+  border-radius: 4px;
+  margin-bottom: 36px;
 }
 
 .game-kicker-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(245, 158, 11, 0.2);
-  border: 1px solid #f59e0b;
-  color: #fef08a;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
   padding: 6px 18px;
   border-radius: var(--radius-full);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   margin-bottom: 16px;
@@ -3733,9 +3706,9 @@
 .game-badge-pulse {
   width: 8px;
   height: 8px;
-  background: #f59e0b;
+  background: #38bdf8;
   border-radius: 50%;
-  box-shadow: 0 0 8px #f59e0b;
+  box-shadow: 0 0 8px #38bdf8;
 }
 
 .game-stage-wrapper {
@@ -3805,8 +3778,8 @@
 .game-river-arena {
   position: relative;
   height: 480px;
-  background: linear-gradient(180deg, #09372b 0%, #0d5442 40%, #0b4536 70%, #06281e 100%);
-  border: 2px solid rgba(52, 211, 153, 0.3);
+  background: linear-gradient(180deg, #0b4f6c 0%, #0e6070 42%, #0a4656 75%, #062b38 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: crosshair;
@@ -3954,9 +3927,9 @@
 .game-overlay-card {
   position: absolute;
   inset: 20px;
-  background: rgba(6, 32, 25, 0.94);
+  background: rgba(9, 43, 56, 0.94);
   backdrop-filter: blur(8px);
-  border: 2px solid rgba(52, 211, 153, 0.4);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
@@ -4219,9 +4192,9 @@
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 3px solid #136345;
-  box-shadow: 0 20px 48px rgba(9, 56, 38, 0.16);
-  background: #0a0f0d;
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-lg);
+  background: #093545;
 }
 
 .hero-loreto-image {
@@ -4243,16 +4216,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(9, 56, 38, 0.94);
+  background: rgba(9, 53, 69, 0.88);
   backdrop-filter: blur(8px);
-  border: 2px solid #d97706;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
-  padding: 7px 16px;
+  padding: 6px 14px;
   border-radius: var(--radius-full);
-  font-size: 0.82rem;
-  font-weight: 850;
+  font-size: 0.78rem;
+  font-weight: 750;
   letter-spacing: 0.05em;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .photo-caption-bar {
@@ -4406,9 +4379,9 @@ html, body, *, *::before, *::after {
    SECCIÓN DE FUENTES CONFIABLES Y OFICIALES
    =================================================== */
 .reliable-sources-section {
-  background: #f2ead8;
-  border-top: 2px solid var(--border-medium);
-  border-bottom: 2px solid var(--border-medium);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .sources-official-grid {
@@ -4568,22 +4541,22 @@ html, body, *, *::before, *::after {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  width: 62px;
-  height: 62px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #073828 0%, #0b4654 100%);
-  border: 3px solid #f59e0b;
+  background: var(--river-deep);
+  border: 2px solid #38bdf8;
   color: #ffffff;
-  box-shadow: 0 8px 25px rgba(7, 56, 40, 0.45), 0 0 15px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(9, 53, 69, 0.35);
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   outline: none;
 }
 
 .scroll-top-arrow-btn:hover {
-  background: linear-gradient(135deg, #0e4d36 0%, #0e6070 100%);
-  border-color: #fde047;
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 12px 30px rgba(7, 56, 40, 0.6), 0 0 20px rgba(253, 224, 71, 0.5);
+  background: var(--river-primary);
+  border-color: #ffffff;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 26px rgba(9, 53, 69, 0.45);
 }
 
 .arrow-up-icon {
@@ -4596,10 +4569,10 @@ html, body, *, *::before, *::after {
 }
 
 .arrow-btn-text {
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #fef08a;
+  color: #bae6fd;
 }
 
 /* ===================================================
@@ -4754,36 +4727,36 @@ html, body, *, *::before, *::after {
     text-align: center;
   }
 
-  /* Hero Section en celular: paleta loretana auténtica, espaciosa y contrastada */
+  /* Hero Section en celular: diseño fluvial limpio y organizado */
   .hero-section {
-    padding: 38px 0 48px;
-    background: linear-gradient(180deg, #faf5ea 0%, #f1efe4 55%, #e8f0eb 100%);
+    padding: 36px 0 48px;
+    background: linear-gradient(180deg, #eef4f6 0%, #f5f7f6 55%, #ffffff 100%);
   }
 
   .hero-badge {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     padding: 6px 14px;
     margin-bottom: 16px;
-    background: #fffefb;
-    border: 2px solid #136143;
-    color: #073828;
+    background: #ffffff;
+    border: 1px solid #b8d3dc;
+    color: var(--river-deep);
   }
 
   .hero-title {
-    font-size: 1.95rem;
-    line-height: 1.26;
-    margin-bottom: 16px;
+    font-size: 1.9rem;
+    line-height: 1.24;
+    margin-bottom: 14px;
     font-weight: 850;
-    color: #073828;
+    color: var(--river-deep);
   }
 
   .hero-description {
-    font-size: 1.05rem;
-    line-height: 1.68;
+    font-size: 1.02rem;
+    line-height: 1.65;
     margin-bottom: 24px;
-    color: #0f1714;
-    font-weight: 500;
+    color: var(--text-muted);
+    font-weight: 450;
   }
 
   .hero-actions-organized {

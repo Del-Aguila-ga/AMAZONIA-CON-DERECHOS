@@ -13,16 +13,12 @@ import ProposalsSection from './components/ProposalsSection';
 import YouthRegistry from './components/YouthRegistry';
 import Footer from './components/Footer';
 import IndigenousGirlCursor from './components/IndigenousGirlCursor';
-import GlitterRain from './components/GlitterRain';
 import './App.css';
 
 function App() {
   return (
     <div className="app-layout">
-      {/* Falling Glitter / Brillantina Effect */}
-      <GlitterRain />
-
-      {/* Interactive Indigenous Girl Cursor with trail & toggle */}
+      {/* Interactive Indigenous Girl Cursor with subtle trail & scroll-to-top arrow */}
       <IndigenousGirlCursor />
 
       {/* Top Header with navigation & emergency links */}

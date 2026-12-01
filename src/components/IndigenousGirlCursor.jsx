@@ -35,25 +35,25 @@ export default function IndigenousGirlCursor() {
           id: particleIdRef.current++,
           x: clientX,
           y: clientY,
-          emoji: Math.random() > 0.5 ? '🍃' : '✨',
-          size: Math.random() * 8 + 12,
+          emoji: Math.random() > 0.5 ? '🍃' : '💧',
+          size: Math.random() * 6 + 11,
         };
 
-        setParticles((prev) => [...prev.slice(-10), newParticle]);
+        setParticles((prev) => [...prev.slice(-7), newParticle]);
       }
     };
 
     const handleMouseDown = (e) => {
       setIsClicking(true);
 
-      // On button or screen click, spawn cheerful burst particles
-      const burstItems = ['✨', '⭐', '🌸', '💫'];
-      const clickBurst = burstItems.map((symbol, idx) => ({
+      // Subtle Amazonian leaf & river ripple on click
+      const burstItems = ['🍃', '💧'];
+      const clickBurst = burstItems.map((symbol) => ({
         id: particleIdRef.current++,
-        x: e.clientX + (Math.random() * 24 - 12),
-        y: e.clientY + (Math.random() * 24 - 12),
+        x: e.clientX + (Math.random() * 18 - 9),
+        y: e.clientY + (Math.random() * 18 - 9),
         emoji: symbol,
-        size: 16,
+        size: 14,
       }));
 
       setParticles((prev) => [...prev.slice(-8), ...clickBurst]);
