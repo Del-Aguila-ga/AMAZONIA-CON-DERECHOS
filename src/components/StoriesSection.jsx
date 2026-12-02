@@ -63,8 +63,11 @@ const PROVINCE_OPTIONS = [
 
 const THEME_OPTIONS = [
   'Acceso a Salud y VIH / TARV',
+  'Salud Mental Comunitaria y Duelo',
+  'Educación Sexual Integral (ESI)',
+  'Pobreza Multidimensional y Medios de Vida',
   'Violencia Escolar o de Género',
-  'Agua Segura y Saneamiento',
+  'Agua Segura, Anemia y Saneamiento',
   'Educación Intercultural y Deserción',
   'Abandono Estatal y Transporte Fluvial',
   'Defensa Territorial y Derechos Humanos',

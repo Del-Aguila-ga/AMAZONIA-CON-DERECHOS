@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { useCms } from '../context/CmsContext';
+import {
+  useCms,
+  SENSITIZATION_LINE_GROUPS,
+  ALL_SENSITIZATION_LINES,
+} from '../context/CmsContext';
 import CardCarousel from './CardCarousel';
 import imgJuventud from '../assets/real-awajun-wampis.jpg';
 import { 
@@ -38,7 +42,9 @@ export default function YouthRegistry() {
     email: '',
     phone: '',
     province: 'Maynas (Iquitos)',
-    focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
+    focusArea: ALL_SENSITIZATION_LINES[0],
+    customFocusArea: '',
+    extraLines: [],
     membersCount: 15,
     accessCode: 'loreto2026',
     description: '',
@@ -52,12 +58,38 @@ export default function YouthRegistry() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const toggleExtraLine = (line) => {
+    setFormData((prev) => {
+      const exists = prev.extraLines.includes(line);
+      return {
+        ...prev,
+        extraLines: exists
+          ? prev.extraLines.filter((item) => item !== line)
+          : prev.extraLines.length < 4
+          ? [...prev.extraLines, line]
+          : prev.extraLines,
+      };
+    });
+  };
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.leader.trim()) return;
 
+    const resolvedFocusArea =
+      formData.focusArea === '__otra__'
+        ? formData.customFocusArea.trim() || 'Sensibilización Comunitaria Multidimensional'
+        : formData.focusArea;
+
     const { org } = registerOrganizationWithCoordinator(
-      formData,
+      {
+        ...formData,
+        focusArea: resolvedFocusArea,
+        description:
+          formData.extraLines.length > 0
+            ? `${formData.description.trim()} | Líneas complementarias: ${formData.extraLines.join(', ')}.`
+            : formData.description,
+      },
       formData.accessCode || 'loreto2026'
     );
 
@@ -73,7 +105,9 @@ export default function YouthRegistry() {
       email: '',
       phone: '',
       province: 'Maynas (Iquitos)',
-      focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
+      focusArea: ALL_SENSITIZATION_LINES[0],
+      customFocusArea: '',
+      extraLines: [],
       membersCount: 15,
       accessCode: 'loreto2026',
       description: '',
@@ -97,7 +131,11 @@ export default function YouthRegistry() {
 
     const matchesFocus = 
       selectedFocusFilter === 'all' || 
-      org.focusArea.toLowerCase().includes(selectedFocusFilter.toLowerCase());
+      org.focusArea.toLowerCase().includes(selectedFocusFilter.toLowerCase()) ||
+      org.description.toLowerCase().includes(selectedFocusFilter.toLowerCase()) ||
+      (org.badges || []).some((b) =>
+        b.toLowerCase().includes(selectedFocusFilter.toLowerCase())
+      );
 
     return matchesSearch && matchesProvince && matchesFocus;
   });
@@ -225,10 +263,16 @@ export default function YouthRegistry() {
                     onChange={(e) => setSelectedFocusFilter(e.target.value)}
                   >
                     <option value="all">Todas las Líneas de Acción</option>
-                    <option value="Sensibilización">Sensibilización en Derechos Humanos</option>
-                    <option value="Salud">Salud y Prevención de VIH</option>
+                    <option value="Salud Mental">Salud Mental y Soporte Psicológico</option>
+                    <option value="Educación Sexual">Educación Sexual Integral (ESI)</option>
+                    <option value="VIH">Salud y Prevención de VIH / ITS</option>
+                    <option value="Pobreza Multidimensional">Pobreza Multidimensional y Medios de Vida</option>
+                    <option value="Anemia">Anemia y Seguridad Alimentaria</option>
+                    <option value="Derechos Humanos">Derechos Humanos y Ley 30364</option>
                     <option value="Escolar">Protección Escolar y Albergues</option>
-                    <option value="Agua">Agua Limpia y Ambiente</option>
+                    <option value="Agua">Agua Segura y Saneamiento</option>
+                    <option value="Ambiental">Justicia Ambiental y Territorio</option>
+                    <option value="Lenguas">Lenguas Originarias e Interculturalidad</option>
                     <option value="Legal">Asesoría Legal e Incidencia</option>
                   </select>
                 </div>
@@ -417,7 +461,7 @@ export default function YouthRegistry() {
                     </select>
                   </div>
 
-                  {/* Línea de Acción */}
+                  {/* Línea Principal de Sensibilización */}
                   <div className="form-group">
                     <label>Línea Principal de Sensibilización *</label>
                     <select 
@@ -427,25 +471,64 @@ export default function YouthRegistry() {
                       className="form-control"
                       required
                     >
-                      <option value="Sensibilización en Derechos Humanos y Ley 30364">
-                        Sensibilización en Derechos Humanos y Ley 30364
-                      </option>
-                      <option value="Educación Sexual Integral (ESI) y Prevención de VIH">
-                        Educación Sexual Integral (ESI) y Prevención de VIH
-                      </option>
-                      <option value="Vigilancia y Protección en Residencias Escolares">
-                        Vigilancia y Protección en Residencias Escolares
-                      </option>
-                      <option value="Talleres en Lenguas Originarias (Kukama/Kichwa/Awajún)">
-                        Talleres en Lenguas Originarias (Kukama/Kichwa/Awajún)
-                      </option>
-                      <option value="Agua Segura y Salud Comunitaria">
-                        Agua Segura y Salud Comunitaria
-                      </option>
-                      <option value="Asesoría Legal Gratuita e Incidencia">
-                        Asesoría Legal Gratuita e Incidencia
-                      </option>
+                      {SENSITIZATION_LINE_GROUPS.map((grp) => (
+                        <optgroup key={grp.group} label={grp.group}>
+                          {grp.items.map((item) => (
+                            <option key={item} value={item}>
+                              {item}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ))}
+                      <option value="__otra__">Otra línea de sensibilización (especificar)...</option>
                     </select>
+                  </div>
+
+                  {formData.focusArea === '__otra__' && (
+                    <div className="form-group full-width">
+                      <label>Especifica tu línea de sensibilización *</label>
+                      <input
+                        type="text"
+                        name="customFocusArea"
+                        placeholder="Ej. Prevención del trabajo infantil o apoyo a adultos mayores en zonas ribereñas"
+                        value={formData.customFocusArea}
+                        onChange={handleInputChange}
+                        className="form-control"
+                        required
+                      />
+                    </div>
+                  )}
+
+                  {/* Líneas Secundarias (Opcional) */}
+                  <div className="form-group full-width">
+                    <label>Otras problemáticas que también atienden (opcional, hasta 4):</label>
+                    <div className="extra-lines-pills">
+                      {[
+                        'Salud Mental',
+                        'Educación Sexual Integral (ESI)',
+                        'Pobreza Multidimensional',
+                        'Prevención VIH / TARV',
+                        'Anemia y Nutrición',
+                        'Violencia de Género (Ley 30364)',
+                        'Agua Segura',
+                        'Lenguas Originarias',
+                        'Justicia Ambiental',
+                        'Asesoría Legal',
+                      ].map((tag) => {
+                        const isSelected = formData.extraLines.includes(tag);
+                        return (
+                          <button
+                            key={tag}
+                            type="button"
+                            className={`extra-line-chip ${isSelected ? 'active' : ''}`}
+                            onClick={() => toggleExtraLine(tag)}
+                          >
+                            {isSelected ? '✓ ' : '+ '}
+                            {tag}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Número de miembros */}

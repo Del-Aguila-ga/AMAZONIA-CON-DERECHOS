@@ -34,12 +34,56 @@ const safeSave = (key, value) => {
   }
 };
 
+export const SENSITIZATION_LINE_GROUPS = [
+  {
+    group: 'Salud Física, Mental y Sexual',
+    items: [
+      'Salud Mental Comunitaria, Duelo y Acompañamiento Psicológico',
+      'Educación Sexual Integral (ESI) y Prevención del Embarazo Adolescente',
+      'Salud Intercultural, Prevención de VIH/ITS y Acceso a TARV',
+      'Lucha contra la Anemia, Desnutrición Crónica y Seguridad Alimentaria',
+    ],
+  },
+  {
+    group: 'Protección, Justicia y Derechos Humanos',
+    items: [
+      'Sensibilización en Derechos Humanos y Ley 30364 (Violencia y Trata)',
+      'Vigilancia y Protección en Residencias Escolares y Albergues Rurales',
+      'Asesoría Legal Gratuita, Identidad (DNI) y Acceso a la Justicia',
+      'Talleres en Lenguas Originarias (Awajún, Wampís, Kukama, Kichwa)',
+    ],
+  },
+  {
+    group: 'Pobreza Multidimensional, Educación y Juventud',
+    items: [
+      'Pobreza Multidimensional, Empleabilidad Juvenil y Medios de Vida',
+      'Continuidad Escolar, Brecha Digital Rural y Becas Amazónicas',
+      'Participación Ciudadana Juvenil y Liderazgo Comunitario',
+    ],
+  },
+  {
+    group: 'Servicios Básicos, Agua y Territorio',
+    items: [
+      'Agua Segura, Saneamiento Fluvial y Prevención de Parasitosis',
+      'Vivienda Digna, Gestión de Riesgos ante Inundaciones y Crecientes',
+      'Justicia Ambiental, Derrames, Deforestación y Defensa del Territorio',
+      'Conectividad Fluvial, Electrificación Rural y Acceso a Postas Médicas',
+    ],
+  },
+];
+
+export const ALL_SENSITIZATION_LINES = SENSITIZATION_LINE_GROUPS.flatMap((g) => g.items);
+
 export const PROBLEM_TOPICS = [
   'Violencia Escolar y Protección Infantil',
+  'Salud Mental Comunitaria y Soporte Psicológico',
+  'Educación Sexual Integral (ESI) y Prevención',
   'Salud Intercultural y Prevención VIH/TARV',
+  'Pobreza Multidimensional y Seguridad Alimentaria',
   'Agua Segura y Saneamiento Fluvial',
   'Asesoría Legal y Línea 100',
   'Educación Bilingüe y Residencias Seguras',
+  'Justicia Ambiental y Defensa Territorial',
 ];
 
 const INITIAL_COORDINATORS = [

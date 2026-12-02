@@ -2667,3 +2667,32 @@
   border-color: var(--bv-turquoise);
   color: var(--bv-turquoise);
 }
+
+.extra-lines-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.extra-line-chip {
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(128, 128, 128, 0.32);
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.extra-line-chip:hover {
+  border-color: var(--bv-turquoise);
+}
+
+.extra-line-chip.active {
+  background: var(--bv-turquoise);
+  border-color: var(--bv-turquoise);
+  color: #050505;
+}

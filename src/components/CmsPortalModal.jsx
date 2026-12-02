@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import {
   useCms,
   PROBLEM_TOPICS,
+  SENSITIZATION_LINE_GROUPS,
+  ALL_SENSITIZATION_LINES,
 } from '../context/CmsContext';
 import imgBelen from '../assets/real-belen-palafitos.jpg';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
@@ -89,7 +91,7 @@ export default function CmsPortalModal() {
     email: '',
     phone: '',
     province: 'Maynas (Iquitos / Belén)',
-    focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
+    focusArea: ALL_SENSITIZATION_LINES[0],
     accessCode: '',
     description: '',
   });
@@ -449,6 +451,27 @@ export default function CmsPortalModal() {
                                   setApplyForm((p) => ({ ...p, province: e.target.value }))
                                 }
                               />
+                            </div>
+                            <div className="form-group">
+                              <label>Línea Principal de Sensibilización *</label>
+                              <select
+                                className="form-control"
+                                value={applyForm.focusArea}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, focusArea: e.target.value }))
+                                }
+                                required
+                              >
+                                {SENSITIZATION_LINE_GROUPS.map((grp) => (
+                                  <optgroup key={grp.group} label={grp.group}>
+                                    {grp.items.map((item) => (
+                                      <option key={item} value={item}>
+                                        {item}
+                                      </option>
+                                    ))}
+                                  </optgroup>
+                                ))}
+                              </select>
                             </div>
                             <div className="form-group">
                               <label>Crea tu clave personal *</label>
