@@ -11,8 +11,6 @@ import {
   IconMapPin,
   IconUsers,
   IconCheckCircle2,
-  IconSparkles,
-  IconShield,
   IconX,
 } from './Icons';
 
@@ -29,10 +27,9 @@ export default function SolidarityActivities() {
   const {
     activities,
     activitySignups,
+    attendanceFormConfig,
     joinActivityAsCitizen,
     leaveActivitySignup,
-    openCmsPortal,
-    cmsSession,
   } = useCms();
 
   const [topicFilter, setTopicFilter] = useState('all');
@@ -50,6 +47,7 @@ export default function SolidarityActivities() {
     fullName: '',
     contact: '',
     district: '',
+    availability: 'Horario completo',
     note: '',
   });
   const [joinError, setJoinError] = useState('');
@@ -67,7 +65,13 @@ export default function SolidarityActivities() {
 
   const handleOpenJoin = (activity) => {
     setJoinError('');
-    setJoinForm({ fullName: '', contact: '', district: '', note: '' });
+    setJoinForm({
+      fullName: '',
+      contact: '',
+      district: '',
+      availability: 'Horario completo',
+      note: '',
+    });
     setJoiningActivity(activity);
   };
 
@@ -88,9 +92,11 @@ export default function SolidarityActivities() {
       console.error(err);
     }
 
-    setToastMsg(`¡Listo, ${res.signup.fullName}! Te sumaste a "${joiningActivity.title}".`);
+    setToastMsg(
+      `¡Gracias, ${res.signup.fullName}! Tu solicitud y mensaje fueron enviados al coordinador de "${joiningActivity.title}".`
+    );
     setJoiningActivity(null);
-    setTimeout(() => setToastMsg(''), 5500);
+    setTimeout(() => setToastMsg(''), 6000);
   };
 
   const handleCancelMyJoin = (activityId) => {
@@ -115,47 +121,9 @@ export default function SolidarityActivities() {
           </span>
           <h2 className="section-title">Actividades Solidarias de Organizaciones Juveniles</h2>
           <p className="section-subtitle">
-            Los colectivos inscritos y aprobados publican aquí sus jornadas sobre salud, agua segura,
-            protección infantil y defensa legal en Loreto. <strong>Cualquier ciudadano puede sumarse sin pertenecer a un voluntariado</strong>.
+            Jornadas aprobadas de las organizaciones juveniles de Loreto.{' '}
+            <strong>Si no perteneces a un voluntariado, completa el formulario de asistencia</strong> para enviar tu mensaje al coordinador y participar.
           </p>
-        </div>
-
-        {/* Role CMS Action Banner */}
-        <div className="cms-role-gateway-bar">
-          <div className="cms-role-gateway-info">
-            <span className="stories-share-pill">
-              <IconShield size={14} /> Espacio para Voceros y Coordinadores
-            </span>
-            <h3>
-              {cmsSession.role === 'admin'
-                ? 'Sesión Activa: Administradora de la Web'
-                : cmsSession.role === 'coordinator'
-                ? 'Sesión Activa: Vocero / Coordinador de Organización'
-                : '¿Eres vocero o coordinador de un colectivo juvenil?'}
-            </h3>
-            <p>
-              {cmsSession.role === 'admin'
-                ? 'Revisa y aprueba las actividades enviadas por voceros, acepta coordinadores y gestiona toda la web.'
-                : cmsSession.role === 'coordinator'
-                ? 'Envía nuevas actividades solidarias de tu organización (pasan a aprobación de la Administradora) y revisa a los inscritos.'
-                : 'Ingresa como vocero o coordinador de tu colectivo para enviar actividades solidarias; una vez aprobadas por la Administradora aparecerán aquí para toda la ciudadanía.'}
-            </p>
-          </div>
-
-          <div className="cms-role-gateway-actions">
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => openCmsPortal(cmsSession.role === 'admin' ? 'admin' : 'coordinator')}
-            >
-              <IconSparkles size={16} />
-              {cmsSession.role === 'admin'
-                ? 'Abrir Panel Administradora'
-                : cmsSession.role === 'coordinator'
-                ? 'Ir a mi Panel de Vocero'
-                : 'Portal de Voceros / Coordinadores'}
-            </button>
-          </div>
         </div>
 
         {toastMsg && (
@@ -190,7 +158,7 @@ export default function SolidarityActivities() {
           <div className="no-orgs-found">
             <IconUsers size={38} />
             <h3>No hay actividades activas en esta línea</h3>
-            <p>Prueba otra problemática o abre el Panel de Coordinador para publicar una nueva jornada.</p>
+            <p>Prueba seleccionar otra problemática en los filtros superiores.</p>
           </div>
         ) : (
           <CardCarousel
@@ -251,10 +219,12 @@ export default function SolidarityActivities() {
                     </div>
 
                     <div className="activity-card-footer">
-                      {alreadyJoined ? (
+                      {!attendanceFormConfig.enabled ? (
+                        <span className="cms-empty-note">Formulario de asistencia cerrado temporalmente</span>
+                      ) : alreadyJoined ? (
                         <div className="activity-joined-state">
                           <span className="joined-badge">
-                            <IconCheckCircle2 size={15} /> Ya estás sumado/a
+                            <IconCheckCircle2 size={15} /> Mensaje enviado al coordinador
                           </span>
                           <button
                             type="button"
@@ -270,7 +240,7 @@ export default function SolidarityActivities() {
                           className="btn btn-primary btn-sm activity-join-btn"
                           onClick={() => handleOpenJoin(act)}
                         >
-                          Súmate sin ser voluntario →
+                          Asistir a esta actividad →
                         </button>
                       )}
                     </div>
@@ -282,8 +252,8 @@ export default function SolidarityActivities() {
         )}
       </div>
 
-      {/* FLOATING CITIZEN JOIN MODAL */}
-      {joiningActivity && (
+      {/* FLOATING CITIZEN ATTENDANCE FORM MODAL (Controlled by Admin Intranet) */}
+      {joiningActivity && attendanceFormConfig.enabled && (
         <div
           className="story-fullscreen-backdrop"
           onClick={() => setJoiningActivity(null)}
@@ -297,8 +267,8 @@ export default function SolidarityActivities() {
           >
             <div className="story-window-topbar">
               <div className="story-window-meta">
-                <span className="hud-coord-pill">PARTICIPACIÓN CIUDADANA LIBRE</span>
-                <span className="citizen-story-badge">No requiere pertenecer a un colectivo</span>
+                <span className="hud-coord-pill">{attendanceFormConfig.formTitle}</span>
+                <span className="citizen-story-badge">Llega directo al coordinador</span>
               </div>
               <button
                 type="button"
@@ -315,11 +285,13 @@ export default function SolidarityActivities() {
               <div className="story-window-scroll-body">
                 <div className="story-window-content">
                   <h2 id="join-activity-title" className="featured-title">
-                    Sumarme a: {joiningActivity.title}
+                    {joiningActivity.title}
                   </h2>
                   <p className="story-composer-intro">
-                    Organiza <strong>{joiningActivity.orgName}</strong> • {joiningActivity.date} ({joiningActivity.time}) en{' '}
-                    <strong>{joiningActivity.location}</strong>. Déjanos tus datos para que el coordinador te envíe el punto exacto y coordinación.
+                    <strong>{joiningActivity.orgName}</strong> (Coordinador: {joiningActivity.coordinatorName}) • {joiningActivity.date} · {joiningActivity.time} en{' '}
+                    <strong>{joiningActivity.location}</strong>.
+                    <br />
+                    {attendanceFormConfig.formIntro}
                   </p>
 
                   {joinError && (
@@ -359,8 +331,10 @@ export default function SolidarityActivities() {
                       />
                     </div>
 
-                    <div className="form-group full-width">
-                      <label htmlFor="join-district">Distrito / Comunidad (Loreto)</label>
+                    <div className={`form-group ${attendanceFormConfig.showAvailability ? '' : 'full-width'}`}>
+                      <label htmlFor="join-district">
+                        Distrito / Comunidad (Loreto) {attendanceFormConfig.requireDistrict ? '*' : '(opcional)'}
+                      </label>
                       <input
                         id="join-district"
                         type="text"
@@ -370,20 +344,41 @@ export default function SolidarityActivities() {
                         onChange={(e) =>
                           setJoinForm((prev) => ({ ...prev, district: e.target.value }))
                         }
+                        required={Boolean(attendanceFormConfig.requireDistrict)}
                       />
                     </div>
 
+                    {attendanceFormConfig.showAvailability && (
+                      <div className="form-group">
+                        <label htmlFor="join-availability">Disponibilidad / Turno</label>
+                        <select
+                          id="join-availability"
+                          className="form-control"
+                          value={joinForm.availability}
+                          onChange={(e) =>
+                            setJoinForm((prev) => ({ ...prev, availability: e.target.value }))
+                          }
+                        >
+                          <option value="Horario completo">Horario completo</option>
+                          <option value="Turno mañana">Turno mañana</option>
+                          <option value="Turno tarde">Turno tarde</option>
+                          <option value="Apoyo previo / difusión">Apoyo previo o difusión</option>
+                        </select>
+                      </div>
+                    )}
+
                     <div className="form-group full-width">
-                      <label htmlFor="join-note">¿Cómo te gustaría apoyar? (opcional)</label>
+                      <label htmlFor="join-note">{attendanceFormConfig.messageLabel}</label>
                       <textarea
                         id="join-note"
                         rows={3}
                         className="form-control"
-                        placeholder="Ej. Soy estudiante / vecino y puedo apoyar con logística, difusión o traducción..."
+                        placeholder="Escribe un mensaje breve para el coordinador (por ejemplo, si puedes apoyar en logística, traducción, materiales o asistencia)..."
                         value={joinForm.note}
                         onChange={(e) =>
                           setJoinForm((prev) => ({ ...prev, note: e.target.value }))
                         }
+                        required
                       />
                     </div>
                   </div>
@@ -399,7 +394,7 @@ export default function SolidarityActivities() {
                   Cancelar
                 </button>
                 <button type="submit" className="btn btn-primary btn-sm">
-                  Confirmar mi Participación Ciudadana
+                  {attendanceFormConfig.submitLabel}
                 </button>
               </div>
             </form>

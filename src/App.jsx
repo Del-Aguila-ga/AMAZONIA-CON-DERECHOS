@@ -16,18 +16,28 @@ import SolidarityActivities from './components/SolidarityActivities';
 import YouthRegistry from './components/YouthRegistry';
 import Footer from './components/Footer';
 import IndigenousGirlCursor from './components/IndigenousGirlCursor';
-import CmsPortalModal from './components/CmsPortalModal';
+import CmsLoginModal from './components/CmsLoginModal';
+import IntranetWorkspace from './components/IntranetWorkspace';
 import './App.css';
 import './beauvoir.css';
 
 function AppShell() {
   const [themeMode, setThemeMode] = useState('dark'); // 'dark' | 'light'
-  const { siteConfig } = useCms();
+  const { siteConfig, viewMode, cmsSession } = useCms();
   const vis = siteConfig.visibleSections || {};
 
   const toggleTheme = () => {
     setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
+
+  if (viewMode === 'intranet' && cmsSession.role !== 'guest') {
+    return (
+      <div className={`app-layout beauvoir-theme beauvoir-${themeMode}`} data-beauvoir-mode={themeMode}>
+        <TelemetryHUD themeMode={themeMode} onToggleTheme={toggleTheme} />
+        <IntranetWorkspace />
+      </div>
+    );
+  }
 
   return (
     <div className={`app-layout beauvoir-theme beauvoir-${themeMode}`} data-beauvoir-mode={themeMode}>
@@ -37,7 +47,7 @@ function AppShell() {
       {/* Interactive Indigenous Girl Cursor & Scroll-to-Top Arrow */}
       <IndigenousGirlCursor />
 
-      {/* Top Header with navigation & emergency links */}
+      {/* Top Header with public navigation & emergency links */}
       <Header />
 
       {/* Optional Global Admin Announcement Banner */}
@@ -49,7 +59,7 @@ function AppShell() {
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Public Content */}
       <main>
         {/* 01. Hero Banner with Real Loreto Photography */}
         <Hero />
@@ -81,18 +91,18 @@ function AppShell() {
         {/* 10. Propuestas para una Amazonía con Derechos */}
         {vis.propuestas !== false && <ProposalsSection />}
 
-        {/* 11. Actividades Solidarias Abiertas (CMS Coordinadores -> Ciudadanos) */}
+        {/* 11. Actividades Solidarias Abiertas (Asistencia ciudadana con mensaje al coordinador) */}
         {vis.actividades !== false && <SolidarityActivities />}
 
-        {/* 12. Registro de Organizaciones Juveniles y Voluntariados de Loreto */}
+        {/* 12. Formulario Público de Inscripción de Organizaciones y Coordinadores */}
         {vis.voluntariado !== false && <YouthRegistry />}
       </main>
 
-      {/* Footer */}
+      {/* Footer with CMS / Intranet Login Entry */}
       <Footer />
 
-      {/* Role-based CMS Floating Modal (Admin & Coordinators) */}
-      <CmsPortalModal />
+      {/* CMS Login Modal (Gateway to Intranet) */}
+      <CmsLoginModal />
     </div>
   );
 }

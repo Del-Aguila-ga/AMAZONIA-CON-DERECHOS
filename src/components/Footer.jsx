@@ -3,7 +3,7 @@ import { useCms } from '../context/CmsContext';
 import { IconScale, IconPhone, IconShield, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Footer() {
-  const { openCmsPortal } = useCms();
+  const { openCmsLogin, cmsSession } = useCms();
   return (
     <footer className="site-footer">
       <div className="container footer-content-summarized">
@@ -49,6 +49,25 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* CMS Intranet Login Strip (Separated from public coordinator registration) */}
+        <div className="footer-cms-box">
+          <div className="footer-cms-copy">
+            <strong>🔐 CMS e Intranet de Gestión</strong>
+            <span>
+              Acceso exclusivo para la Administradora y Coordinadores con cuenta aprobada.
+            </span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm footer-cms-login-btn"
+            onClick={openCmsLogin}
+          >
+            {cmsSession.role !== 'guest'
+              ? 'Ir a la Intranet Activa →'
+              : 'Iniciar Sesión CMS / Intranet'}
+          </button>
+        </div>
+
         {/* Clean bottom line with copyright & source reference */}
         <div className="footer-summary-bottom">
           <p className="footer-copy-text">
@@ -58,14 +77,6 @@ export default function Footer() {
             <span className="footer-tag-clean">Región Loreto</span>
             <span className="footer-tag-clean">Pueblos Originarios</span>
             <span className="footer-tag-clean">Derechos de la Niñez</span>
-            <button
-              type="button"
-              className="footer-admin-access-btn"
-              onClick={() => openCmsPortal('admin')}
-              title="Acceso exclusivo para la Administradora y Creadora del sitio"
-            >
-              🔒 Admin Web
-            </button>
           </div>
         </div>
       </div>

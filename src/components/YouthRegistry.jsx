@@ -24,7 +24,6 @@ export default function YouthRegistry() {
   const {
     organizations,
     registerOrganizationWithCoordinator,
-    openCmsPortal,
   } = useCms();
 
   const [activeTab, setActiveTab] = useState('directorio'); // 'directorio' | 'registro' | 'carnet'
@@ -173,18 +172,11 @@ export default function YouthRegistry() {
           <div className="registry-success-toast">
             <IconCheckCircle2 size={24} className="text-green" />
             <div>
-              <strong>¡Registro completado con éxito!</strong>
+              <strong>¡Inscripción de organización y coordinador enviada!</strong>
               <p>
-                Tu colectivo quedó registrado y tu cuenta de <strong>Vocero/Coordinador(a)</strong> espera aceptación de la <strong>Administradora de la web</strong> para poder enviar actividades solidarias.
+                Tu colectivo quedó registrado en revisión. Cuando la <strong>Administradora apruebe tu cuenta de coordinador</strong>, podrás iniciar sesión desde el botón <strong>CMS / Intranet</strong> en el pie de página (Footer).
               </p>
             </div>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => openCmsPortal('coordinator')}
-            >
-              Abrir Portal Voceros
-            </button>
           </div>
         )}
 
@@ -202,7 +194,7 @@ export default function YouthRegistry() {
             className={`reg-tab-btn highlight ${activeTab === 'registro' ? 'active' : ''}`}
             onClick={() => setActiveTab('registro')}
           >
-            <IconSparkles size={18} /> Inscribir Colectivo / Voluntariado
+            <IconSparkles size={18} /> Inscribir Organización y Coordinador
           </button>
           <button
             type="button"
@@ -210,13 +202,6 @@ export default function YouthRegistry() {
             onClick={() => setActiveTab('carnet')}
           >
             <IconAward size={18} /> Credencial Digital Loretana
-          </button>
-          <button
-            type="button"
-            className="reg-tab-btn"
-            onClick={() => openCmsPortal('coordinator')}
-          >
-            <IconShield size={18} /> Portal Voceros (Enviar Actividad)
           </button>
         </div>
 
@@ -379,7 +364,7 @@ export default function YouthRegistry() {
                       <option value="Organización Juvenil Loretana">Organización Juvenil / Colectivo Loretano</option>
                       <option value="Voluntariado Universitario Loreto">Voluntariado Universitario / Estudiantil</option>
                       <option value="Brigada Indígena Comunitaria">Brigada Indígena Comunitaria</option>
-                      <option value="Voluntario/a Individual Loretano">Voluntario/a Individual Activo</option>
+                      <option value="Comité Comunal / Parroquial de Defensa">Comité Comunal / Red de Defensa DDHH</option>
                     </select>
                   </div>
 

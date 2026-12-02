@@ -2696,3 +2696,249 @@
   border-color: var(--bv-turquoise);
   color: #050505;
 }
+
+/* ===================================================
+   FOOTER CMS LOGIN & FULL TABLE-BASED INTRANET
+   =================================================== */
+.footer-cms-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(73, 197, 182, 0.45);
+  background: rgba(73, 197, 182, 0.08);
+}
+
+.beauvoir-light .footer-cms-box {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.footer-cms-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.footer-cms-copy strong {
+  font-size: 0.96rem;
+}
+
+.footer-cms-copy span {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.footer-cms-login-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cms-login-window {
+  max-width: 680px;
+}
+
+.cms-register-redirect-link {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--bv-turquoise);
+  text-decoration: underline;
+}
+
+.beauvoir-light .cms-register-redirect-link {
+  color: var(--bv-turquoise-deep);
+}
+
+.intranet-shell {
+  min-height: 100vh;
+  background: #080808;
+  color: #f4f4f5;
+  padding-bottom: 60px;
+}
+
+.beauvoir-light .intranet-shell {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.intranet-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--bv-turquoise);
+  padding: 12px 0;
+}
+
+.beauvoir-light .intranet-topbar {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.intranet-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.intranet-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.intranet-brand strong {
+  font-size: 0.96rem;
+}
+
+.intranet-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intranet-main {
+  padding-top: 26px;
+}
+
+.intranet-content,
+.intranet-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intranet-card {
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: #101010;
+  padding: 20px;
+}
+
+.beauvoir-light .intranet-card {
+  background: #ffffff;
+  border-color: rgba(11, 79, 108, 0.16);
+}
+
+.intranet-section-title,
+.intranet-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intranet-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.intranet-card-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  opacity: 0.84;
+}
+
+.intranet-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+}
+
+.intranet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.intranet-table thead {
+  background: rgba(73, 197, 182, 0.14);
+}
+
+.beauvoir-light .intranet-table thead {
+  background: #e6fffa;
+}
+
+.intranet-table th {
+  padding: 11px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bv-turquoise);
+  border-bottom: 1.5px solid rgba(73, 197, 182, 0.35);
+  white-space: nowrap;
+}
+
+.beauvoir-light .intranet-table th {
+  color: var(--bv-turquoise-deep);
+}
+
+.intranet-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+  vertical-align: top;
+}
+
+.intranet-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.beauvoir-light .intranet-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.intranet-unread-row {
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.intranet-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intranet-msg-cell {
+  min-width: 220px;
+  max-width: 340px;
+}
+
+.coord-msg-bubble {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--bv-turquoise);
+  background: rgba(73, 197, 182, 0.09);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .footer-cms-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-cms-login-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .intranet-card {
+    padding: 14px;
+  }
+}

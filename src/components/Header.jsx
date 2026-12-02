@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { useCms } from '../context/CmsContext';
-import { IconPhone, IconScale, IconUsers, IconAlertCircle, IconShield } from './Icons';
+import { IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { openCmsPortal, cmsSession } = useCms();
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -99,27 +97,8 @@ export default function Header() {
             </li>
             <li>
               <a href="#voluntariado" className="nav-cta" onClick={() => setMenuOpen(false)}>
-                <IconUsers size={16} /> Registro Voluntariado
+                <IconUsers size={16} /> Inscribir Organización / Coordinador
               </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="nav-cms-btn"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openCmsPortal(cmsSession.role === 'admin' ? 'admin' : 'coordinator');
-                }}
-              >
-                <IconShield size={16} />
-                <span>
-                  {cmsSession.role === 'admin'
-                    ? 'Panel Administradora (Activo)'
-                    : cmsSession.role === 'coordinator'
-                    ? 'Mi Panel de Vocero / Org'
-                    : 'Portal Voceros / Coordinadores'}
-                </span>
-              </button>
             </li>
           </ul>
         </div>

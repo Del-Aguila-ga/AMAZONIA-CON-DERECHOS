@@ -1,0 +1,1347 @@
+import React, { useState } from 'react';
+import {
+  useCms,
+  PROBLEM_TOPICS,
+} from '../context/CmsContext';
+import imgBelen from '../assets/real-belen-palafitos.jpg';
+import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
+import imgPosta from '../assets/real/real-nauta-loreto.jpg';
+import imgLancha from '../assets/real/real-yurimaguas-lancha.jpg';
+import imgMaranon from '../assets/real-maranon-loreto.jpg';
+import imgTigre from '../assets/real-rio-tigre-loreto.jpg';
+import {
+  IconShield,
+  IconUsers,
+  IconCheckCircle2,
+  IconSparkles,
+  IconAlertCircle,
+} from './Icons';
+
+const SECTION_LABELS = [
+  { key: 'galeria', label: '02 · Galería Real de Loreto' },
+  { key: 'pobreza', label: '03 · Pobreza Multidimensional' },
+  { key: 'fuentes', label: '04 · Fuentes Oficiales' },
+  { key: 'condorcanqui', label: '05 · Caso Condorcanqui' },
+  { key: 'derechos', label: '06 · Conoce tus Derechos' },
+  { key: 'mapa', label: '07 · Mapa Provincial Loreto' },
+  { key: 'historias', label: '08 · Historias que Necesitan ser Escuchadas' },
+  { key: 'ayuda', label: '09 · Dónde Recibir Ayuda' },
+  { key: 'propuestas', label: '10 · Propuestas Ciudadanas' },
+  { key: 'actividades', label: '11 · Actividades Solidarias Abiertas' },
+  { key: 'voluntariado', label: '12 · Inscripción de Coordinadores y Orgs' },
+];
+
+const PHOTO_OPTIONS = [
+  { key: 'belen', label: 'Belén / Palafitos', src: imgBelen },
+  { key: 'escuela', label: 'Escuela Amazónica', src: imgEscuela },
+  { key: 'posta', label: 'Comunidad Nauta', src: imgPosta },
+  { key: 'lancha', label: 'Lancha Fluvial', src: imgLancha },
+  { key: 'maranon', label: 'Río Marañón', src: imgMaranon },
+  { key: 'tigre', label: 'Río Tigre', src: imgTigre },
+];
+
+function exportToCsv(filename, headers, rows) {
+  const escapeCell = (val) => {
+    const str = String(val ?? '').replace(/"/g, '""');
+    return `"${str}"`;
+  };
+  const csv = [
+    headers.map(escapeCell).join(','),
+    ...rows.map((row) => row.map(escapeCell).join(',')),
+  ].join('\n');
+
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+export default function IntranetWorkspace() {
+  const {
+    organizations,
+    coordinators,
+    activities,
+    activitySignups,
+    citizenStories,
+    proposals,
+    siteConfig,
+    attendanceFormConfig,
+    cmsSession,
+    activeCoordinator,
+    exitIntranet,
+    logoutCms,
+    updateAdminSecret,
+    updateCoordinatorStatus,
+    deleteCoordinator,
+    deleteOrganization,
+    approveOrganizationDirect,
+    createActivity,
+    updateActivityStatus,
+    toggleActivityFeatured,
+    deleteActivity,
+    toggleSignupRead,
+    leaveActivitySignup,
+    updateAttendanceFormConfig,
+    resetAttendanceFormConfig,
+    deleteCitizenStory,
+    deleteProposal,
+    updateSiteConfig,
+    toggleSectionVisibility,
+    resetSiteConfig,
+  } = useCms();
+
+  // Admin active tab
+  const [adminTab, setAdminTab] = useState('coordinadores'); // 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina'
+  // Coordinator active tab
+  const [coordTab, setCoordTab] = useState('mensajes'); // 'mensajes' | 'actividades'
+
+  // Admin password change
+  const [secretForm, setSecretForm] = useState({ current: '', next: '' });
+  const [secretMsg, setSecretMsg] = useState('');
+
+  // Coordinator create activity form
+  const [activityForm, setActivityForm] = useState({
+    title: '',
+    topic: PROBLEM_TOPICS[0],
+    date: '2026-12-20',
+    time: '09:00 AM',
+    location: '',
+    modality: 'Presencial abierta a ciudadanos',
+    slots: 30,
+    imageKey: 'belen',
+    description: '',
+  });
+  const [coordNotice, setCoordNotice] = useState('');
+  const [coordError, setCoordError] = useState('');
+
+  const statusLabel = (st) => {
+    if (st === 'aprobado' || st === 'aprobada') return 'Aprobado';
+    if (st === 'pendiente') return 'Pendiente';
+    if (st === 'pausada') return 'Pausada';
+    return 'Desaprobado';
+  };
+
+  const getActivityTitle = (actId) =>
+    activities.find((a) => a.id === actId)?.title || 'Actividad eliminada';
+
+  const handleExportVolunteersCsv = () => {
+    exportToCsv(
+      'inscripciones-voluntarios-asistencia-loreto.csv',
+      ['Voluntario / Ciudadano', 'Actividad', 'Contacto', 'Distrito', 'Disponibilidad', 'Mensaje', 'Fecha'],
+      activitySignups.map((s) => [
+        s.fullName,
+        getActivityTitle(s.activityId),
+        s.contact,
+        s.district,
+        s.availability || 'Horario completo',
+        s.note,
+        s.createdAt,
+      ])
+    );
+  };
+
+  const handleExportOrgsCsv = () => {
+    exportToCsv(
+      'organizaciones-coordinadores-loreto.csv',
+      ['Organización', 'Tipo', 'Coordinador', 'Correo', 'Teléfono', 'Provincia', 'Miembros', 'Estado'],
+      organizations.map((o) => [
+        o.name,
+        o.type,
+        o.leader,
+        o.email,
+        o.phone,
+        o.province,
+        o.membersCount,
+        o.verified ? 'Aprobada' : 'Pendiente / Desaprobada',
+      ])
+    );
+  };
+
+  const handleCreateActivity = (e) => {
+    e.preventDefault();
+    setCoordError('');
+    if (activityForm.title.trim().length < 5 || activityForm.description.trim().length < 15) {
+      setCoordError('Ingresa un título y una descripción clara de la actividad.');
+      return;
+    }
+    if (!activityForm.location.trim()) {
+      setCoordError('Especifica el lugar o cuenca donde se realizará.');
+      return;
+    }
+    const res = createActivity(activityForm);
+    if (!res.ok) {
+      setCoordError(res.error);
+      return;
+    }
+    setCoordNotice(
+      `Actividad "${res.activity.title}" enviada en estado Pendiente para aprobación de la Administradora.`
+    );
+    setActivityForm({
+      title: '',
+      topic: PROBLEM_TOPICS[0],
+      date: '2026-12-20',
+      time: '09:00 AM',
+      location: '',
+      modality: 'Presencial abierta a ciudadanos',
+      slots: 30,
+      imageKey: 'belen',
+      description: '',
+    });
+    setTimeout(() => setCoordNotice(''), 6000);
+  };
+
+  const handleChangeAdminSecret = (e) => {
+    e.preventDefault();
+    const res = updateAdminSecret(secretForm.current, secretForm.next);
+    if (!res.ok) {
+      setSecretMsg(res.error);
+      return;
+    }
+    setSecretForm({ current: '', next: '' });
+    setSecretMsg('✓ Clave privada de Administradora actualizada.');
+    setTimeout(() => setSecretMsg(''), 4500);
+  };
+
+  // Coordinator filtered data
+  const myActivities = activeCoordinator
+    ? activities.filter(
+        (a) =>
+          a.coordinatorId === activeCoordinator.id ||
+          a.orgId === activeCoordinator.orgId
+      )
+    : [];
+  const myActivityIds = new Set(myActivities.map((a) => a.id));
+  const myMessages = activitySignups.filter((s) => myActivityIds.has(s.activityId));
+  const unreadMessagesCount = myMessages.filter((m) => !m.readByCoordinator).length;
+
+  const pendingCoordsCount = coordinators.filter((c) => c.status === 'pendiente').length;
+  const pendingActsCount = activities.filter((a) => a.status === 'pendiente').length;
+
+  return (
+    <div className="intranet-shell">
+      {/* Intranet Top Header Bar */}
+      <header className="intranet-topbar">
+        <div className="container intranet-topbar-inner">
+          <div className="intranet-brand">
+            <span className="hud-coord-pill">
+              <IconShield size={14} /> INTRANET CMS · AMAZONÍA LORETANA
+            </span>
+            <strong>
+              {cmsSession.role === 'admin'
+                ? 'Panel de Administradora Única'
+                : `Intranet Coordinador · ${activeCoordinator?.orgName || ''}`}
+            </strong>
+          </div>
+
+          <div className="intranet-topbar-actions">
+            <button type="button" className="btn btn-outline btn-sm" onClick={exitIntranet}>
+              ← Volver a la Página Web
+            </button>
+            <button type="button" className="btn btn-primary btn-sm" onClick={logoutCms}>
+              Cerrar Sesión
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container intranet-main">
+        {/* =======================================================
+            ADMIN INTRANET (ALL DATA IN TABLES)
+           ======================================================= */}
+        {cmsSession.role === 'admin' && (
+          <div className="intranet-content">
+            {/* Summary Metrics Table */}
+            <div className="intranet-card">
+              <h2 className="intranet-section-title">Resumen General de la Intranet</h2>
+              <div className="intranet-table-wrap">
+                <table className="intranet-table">
+                  <thead>
+                    <tr>
+                      <th>Coordinadores Totales</th>
+                      <th>Cuentas Pendientes</th>
+                      <th>Actividades por Aprobar</th>
+                      <th>Voluntarios / Asistentes</th>
+                      <th>Organizaciones</th>
+                      <th>Historias Ciudadanas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>{coordinators.length}</strong></td>
+                      <td>
+                        <span className={`cms-status-pill ${pendingCoordsCount > 0 ? 'pendiente' : 'aprobado'}`}>
+                          {pendingCoordsCount}
+                        </span>
+                      </td>
+                      <td>
+                        <span className={`cms-status-pill ${pendingActsCount > 0 ? 'pendiente' : 'aprobado'}`}>
+                          {pendingActsCount}
+                        </span>
+                      </td>
+                      <td><strong>{activitySignups.length}</strong></td>
+                      <td><strong>{organizations.length}</strong></td>
+                      <td><strong>{citizenStories.length}</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Admin Navigation Tabs */}
+            <div className="cms-admin-tabs">
+              <button
+                type="button"
+                className={`cms-admin-tab ${adminTab === 'coordinadores' ? 'active' : ''}`}
+                onClick={() => setAdminTab('coordinadores')}
+              >
+                Coordinadores ({coordinators.length})
+              </button>
+              <button
+                type="button"
+                className={`cms-admin-tab ${adminTab === 'voluntarios' ? 'active' : ''}`}
+                onClick={() => setAdminTab('voluntarios')}
+              >
+                Inscripciones Voluntarios / Orgs ({activitySignups.length})
+              </button>
+              <button
+                type="button"
+                className={`cms-admin-tab ${adminTab === 'actividades' ? 'active' : ''}`}
+                onClick={() => setAdminTab('actividades')}
+              >
+                Actividades y Formulario Asistencia ({activities.length})
+              </button>
+              <button
+                type="button"
+                className={`cms-admin-tab ${adminTab === 'pagina' ? 'active' : ''}`}
+                onClick={() => setAdminTab('pagina')}
+              >
+                Gestión Web y Contenidos
+              </button>
+            </div>
+
+            {/* TAB 1: COORDINADORES TABLE */}
+            {adminTab === 'coordinadores' && (
+              <div className="intranet-card">
+                <div className="intranet-card-head">
+                  <div>
+                    <h3>Control de Cuentas de Coordinadores</h3>
+                    <p>Aprueba o desaprueba las cuentas de coordinadores que se inscribieron en el formulario público.</p>
+                  </div>
+                </div>
+
+                <div className="intranet-table-wrap">
+                  <table className="intranet-table">
+                    <thead>
+                      <tr>
+                        <th>Coordinador(a)</th>
+                        <th>Organización Juvenil</th>
+                        <th>Provincia</th>
+                        <th>Línea de Sensibilización</th>
+                        <th>Contacto</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {coordinators.length === 0 ? (
+                        <tr>
+                          <td colSpan={8}>No hay coordinadores registrados.</td>
+                        </tr>
+                      ) : (
+                        coordinators.map((c) => (
+                          <tr key={c.id}>
+                            <td><strong>{c.name}</strong></td>
+                            <td>{c.orgName}</td>
+                            <td>{c.province}</td>
+                            <td>{c.focusArea || 'General DDHH'}</td>
+                            <td>
+                              <div>{c.email}</div>
+                              <small>{c.phone}</small>
+                            </td>
+                            <td>{c.createdAt}</td>
+                            <td>
+                              <span className={`cms-status-pill ${c.status}`}>
+                                {statusLabel(c.status)}
+                              </span>
+                            </td>
+                            <td>
+                              <div className="intranet-table-actions">
+                                {c.status !== 'aprobado' && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-primary btn-sm"
+                                    onClick={() => updateCoordinatorStatus(c.id, 'aprobado')}
+                                  >
+                                    ✓ Aprobar
+                                  </button>
+                                )}
+                                {c.status !== 'rechazado' && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => updateCoordinatorStatus(c.id, 'rechazado')}
+                                  >
+                                    Desaprobar
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => deleteCoordinator(c.id)}
+                                >
+                                  Eliminar
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: VOLUNTARIOS / ORGS INSCRIPTIONS TABLES + EXPORT ("SACAR") */}
+            {adminTab === 'voluntarios' && (
+              <div className="intranet-stack">
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Tabla de Inscripciones de Voluntarios / Asistentes a Actividades</h3>
+                      <p>Extrae (exporta en CSV) o retira inscripciones de voluntarios registrados en actividades.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={handleExportVolunteersCsv}
+                    >
+                      ⬇ Sacar Listado CSV ({activitySignups.length})
+                    </button>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Voluntario / Ciudadano</th>
+                          <th>Actividad Destino</th>
+                          <th>Contacto</th>
+                          <th>Distrito</th>
+                          <th>Turno</th>
+                          <th>Mensaje</th>
+                          <th>Fecha</th>
+                          <th>Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {activitySignups.length === 0 ? (
+                          <tr>
+                            <td colSpan={8}>No hay inscripciones de voluntarios todavía.</td>
+                          </tr>
+                        ) : (
+                          activitySignups.map((s) => (
+                            <tr key={s.id}>
+                              <td><strong>{s.fullName}</strong></td>
+                              <td>{getActivityTitle(s.activityId)}</td>
+                              <td>{s.contact}</td>
+                              <td>{s.district}</td>
+                              <td>{s.availability || 'Horario completo'}</td>
+                              <td className="intranet-msg-cell">{s.note}</td>
+                              <td>{s.createdAt}</td>
+                              <td>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => leaveActivitySignup(s.id)}
+                                >
+                                  Sacar / Retirar
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Tabla de Organizaciones Juveniles y Voluntariados Inscritos</h3>
+                      <p>Control directo del directorio público.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={handleExportOrgsCsv}
+                    >
+                      ⬇ Sacar CSV Organizaciones ({organizations.length})
+                    </button>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Organización</th>
+                          <th>Tipo</th>
+                          <th>Coordinador</th>
+                          <th>Provincia</th>
+                          <th>Miembros</th>
+                          <th>Estado</th>
+                          <th>Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {organizations.map((org) => (
+                          <tr key={org.id}>
+                            <td><strong>{org.name}</strong></td>
+                            <td>{org.type}</td>
+                            <td>{org.leader}</td>
+                            <td>{org.province}</td>
+                            <td>{org.membersCount}</td>
+                            <td>
+                              <span className={`cms-status-pill ${org.verified ? 'aprobado' : 'pendiente'}`}>
+                                {org.verified ? 'Verificado' : 'Pendiente'}
+                              </span>
+                            </td>
+                            <td>
+                              <div className="intranet-table-actions">
+                                {!org.verified && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-primary btn-sm"
+                                    onClick={() => approveOrganizationDirect(org.id)}
+                                  >
+                                    Aprobar
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => deleteOrganization(org.id)}
+                                >
+                                  Sacar del Directorio
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: ACTIVIDADES & FORMULARIO "ASISTIR A LA ACTIVIDAD" */}
+            {adminTab === 'actividades' && (
+              <div className="intranet-stack">
+                {/* Admin manages "Asistir a la actividad" form */}
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Gestión del Formulario Público "Asistir a la Actividad"</h3>
+                      <p>Configura en vivo los campos y textos del formulario que llenan los ciudadanos para asistir.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={resetAttendanceFormConfig}
+                    >
+                      Restaurar Formulario
+                    </button>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Parámetro del Formulario</th>
+                          <th>Valor / Control en Vivo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Estado del Formulario Público</strong></td>
+                          <td>
+                            <label className="cms-section-toggle-item">
+                              <input
+                                type="checkbox"
+                                checked={Boolean(attendanceFormConfig.enabled)}
+                                onChange={(e) =>
+                                  updateAttendanceFormConfig({ enabled: e.target.checked })
+                                }
+                              />
+                              <span>
+                                {attendanceFormConfig.enabled
+                                  ? 'Habilitado (ciudadanos pueden enviar asistencia y mensaje)'
+                                  : 'Cerrado temporalmente'}
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Título de la Ventana</strong></td>
+                          <td>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={attendanceFormConfig.formTitle}
+                              onChange={(e) =>
+                                updateAttendanceFormConfig({ formTitle: e.target.value })
+                              }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Mensaje Introductorio</strong></td>
+                          <td>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={attendanceFormConfig.formIntro}
+                              onChange={(e) =>
+                                updateAttendanceFormConfig({ formIntro: e.target.value })
+                              }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Etiqueta del Campo de Mensaje al Coordinador</strong></td>
+                          <td>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={attendanceFormConfig.messageLabel}
+                              onChange={(e) =>
+                                updateAttendanceFormConfig({ messageLabel: e.target.value })
+                              }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Texto del Botón de Envío</strong></td>
+                          <td>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={attendanceFormConfig.submitLabel}
+                              onChange={(e) =>
+                                updateAttendanceFormConfig({ submitLabel: e.target.value })
+                              }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Opciones de Campos</strong></td>
+                          <td>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                              <label className="cms-section-toggle-item">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(attendanceFormConfig.requireDistrict)}
+                                  onChange={(e) =>
+                                    updateAttendanceFormConfig({ requireDistrict: e.target.checked })
+                                  }
+                                />
+                                <span>Exigir Distrito / Comunidad</span>
+                              </label>
+                              <label className="cms-section-toggle-item">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(attendanceFormConfig.showAvailability)}
+                                  onChange={(e) =>
+                                    updateAttendanceFormConfig({ showAvailability: e.target.checked })
+                                  }
+                                />
+                                <span>Mostrar Selector de Turno / Disponibilidad</span>
+                              </label>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Activities Moderation Table */}
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Tabla de Actividades Solidarias de Coordinadores</h3>
+                      <p>Aprueba o desaprueba las actividades propuestas por cada organización juvenil.</p>
+                    </div>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Actividad</th>
+                          <th>Organización / Coordinador</th>
+                          <th>Problemática</th>
+                          <th>Fecha y Lugar</th>
+                          <th>Asistentes</th>
+                          <th>Estado</th>
+                          <th>Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {activities.map((act) => {
+                          const count = activitySignups.filter((s) => s.activityId === act.id).length;
+                          return (
+                            <tr key={act.id}>
+                              <td>
+                                <strong>{act.title}</strong>
+                                {act.featured && <div><small>★ Destacada</small></div>}
+                              </td>
+                              <td>
+                                <div>{act.orgName}</div>
+                                <small>{act.coordinatorName}</small>
+                              </td>
+                              <td>{act.topic}</td>
+                              <td>
+                                <div>{act.date} · {act.time}</div>
+                                <small>{act.location}</small>
+                              </td>
+                              <td>{count} / {act.slots}</td>
+                              <td>
+                                <span className={`cms-status-pill ${act.status}`}>
+                                  {statusLabel(act.status)}
+                                </span>
+                              </td>
+                              <td>
+                                <div className="intranet-table-actions">
+                                  {act.status !== 'aprobada' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-primary btn-sm"
+                                      onClick={() => updateActivityStatus(act.id, 'aprobada')}
+                                    >
+                                      ✓ Aprobar
+                                    </button>
+                                  )}
+                                  {act.status === 'aprobada' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() => updateActivityStatus(act.id, 'pausada')}
+                                    >
+                                      Desaprobar / Pausar
+                                    </button>
+                                  )}
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => toggleActivityFeatured(act.id)}
+                                  >
+                                    {act.featured ? 'Quitar ★' : '★'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm story-delete-citizen-btn"
+                                    onClick={() => deleteActivity(act.id)}
+                                  >
+                                    Eliminar
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 4: SITE CONTENT & VISIBILITY TABLES */}
+            {adminTab === 'pagina' && (
+              <div className="intranet-stack">
+                {/* Stories Table */}
+                <div className="intranet-card">
+                  <h3>Tabla de Historias Ciudadanas ({citizenStories.length})</h3>
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Título</th>
+                          <th>Autor</th>
+                          <th>Comunidad</th>
+                          <th>Temática</th>
+                          <th>Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {citizenStories.length === 0 ? (
+                          <tr>
+                            <td colSpan={5}>Aún no hay relatos ciudadanos publicados.</td>
+                          </tr>
+                        ) : (
+                          citizenStories.map((st) => (
+                            <tr key={st.id}>
+                              <td><strong>{st.title}</strong></td>
+                              <td>{st.author}</td>
+                              <td>{st.community}</td>
+                              <td>{st.theme}</td>
+                              <td>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => deleteCitizenStory(st.id)}
+                                >
+                                  Eliminar
+                                </button>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Proposals Table */}
+                <div className="intranet-card">
+                  <h3>Tabla de Propuestas en Plataforma ({proposals.length})</h3>
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Propuesta</th>
+                          <th>Pilar</th>
+                          <th>Respaldos</th>
+                          <th>Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {proposals.map((prop) => (
+                          <tr key={prop.id}>
+                            <td><strong>{prop.title}</strong></td>
+                            <td>{prop.pillar}</td>
+                            <td>{prop.votes}</td>
+                            <td>
+                              <button
+                                type="button"
+                                className="btn btn-sm story-delete-citizen-btn"
+                                onClick={() => deleteProposal(prop.id)}
+                              >
+                                Eliminar
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Site Sections & Config Table */}
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <h3>Tabla de Control de Secciones y Textos de la Web</h3>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={resetSiteConfig}
+                    >
+                      Restaurar Valores
+                    </button>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Sección / Configuración</th>
+                          <th>Estado / Valor</th>
+                          <th>Control</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Aviso Superior de Portada</strong></td>
+                          <td>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={siteConfig.announcementText}
+                              onChange={(e) =>
+                                updateSiteConfig({ announcementText: e.target.value })
+                              }
+                            />
+                          </td>
+                          <td>
+                            <label className="cms-section-toggle-item">
+                              <input
+                                type="checkbox"
+                                checked={siteConfig.announcementEnabled}
+                                onChange={(e) =>
+                                  updateSiteConfig({ announcementEnabled: e.target.checked })
+                                }
+                              />
+                              <span>{siteConfig.announcementEnabled ? 'Activo' : 'Oculto'}</span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><strong>Etiqueta del Hero Principal</strong></td>
+                          <td colSpan={2}>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={siteConfig.heroBadge}
+                              onChange={(e) => updateSiteConfig({ heroBadge: e.target.value })}
+                            />
+                          </td>
+                        </tr>
+                        {SECTION_LABELS.map((sec) => {
+                          const isVisible = siteConfig.visibleSections[sec.key] !== false;
+                          return (
+                            <tr key={sec.key}>
+                              <td>{sec.label}</td>
+                              <td>
+                                <span className={`cms-status-pill ${isVisible ? 'aprobado' : 'pausada'}`}>
+                                  {isVisible ? 'Visible en la web' : 'Oculta'}
+                                </span>
+                              </td>
+                              <td>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm"
+                                  onClick={() => toggleSectionVisibility(sec.key)}
+                                >
+                                  {isVisible ? 'Ocultar' : 'Mostrar'}
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Change Admin Key */}
+                <div className="intranet-card">
+                  <h3>Cambiar Clave Privada de Administradora</h3>
+                  {secretMsg && <p className="cms-card-hint">{secretMsg}</p>}
+                  <form onSubmit={handleChangeAdminSecret} className="form-grid-two">
+                    <div className="form-group">
+                      <label>Clave actual</label>
+                      <input
+                        type="password"
+                        className="form-control"
+                        value={secretForm.current}
+                        onChange={(e) =>
+                          setSecretForm((p) => ({ ...p, current: e.target.value }))
+                        }
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Nueva clave privada</label>
+                      <input
+                        type="password"
+                        className="form-control"
+                        placeholder="Mínimo 6 caracteres"
+                        value={secretForm.next}
+                        onChange={(e) =>
+                          setSecretForm((p) => ({ ...p, next: e.target.value }))
+                        }
+                        required
+                      />
+                    </div>
+                    <div className="form-group full-width">
+                      <button type="submit" className="btn btn-primary btn-sm">
+                        Actualizar Clave
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* =======================================================
+            COORDINATOR INTRANET (VOLUNTEERS SHOWN AS MESSAGES IN TABLE)
+           ======================================================= */}
+        {cmsSession.role === 'coordinator' && activeCoordinator && (
+          <div className="intranet-content">
+            {/* Account Status Table */}
+            <div className="intranet-card">
+              <div className="intranet-table-wrap">
+                <table className="intranet-table">
+                  <thead>
+                    <tr>
+                      <th>Coordinador(a)</th>
+                      <th>Organización</th>
+                      <th>Provincia</th>
+                      <th>Estado de Cuenta</th>
+                      <th>Mensajes Nuevos</th>
+                      <th>Mis Actividades</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>{activeCoordinator.name}</strong></td>
+                      <td>{activeCoordinator.orgName}</td>
+                      <td>{activeCoordinator.province}</td>
+                      <td>
+                        <span className={`cms-status-pill ${activeCoordinator.status}`}>
+                          {statusLabel(activeCoordinator.status)}
+                        </span>
+                      </td>
+                      <td><strong>{unreadMessagesCount}</strong> sin leer</td>
+                      <td><strong>{myActivities.length}</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {activeCoordinator.status !== 'aprobado' ? (
+              <div className="cms-pending-lock-box">
+                <IconAlertCircle size={26} />
+                <div>
+                  <h3>
+                    {activeCoordinator.status === 'pendiente'
+                      ? 'Tu cuenta de coordinador está pendiente de aprobación por la Administradora'
+                      : 'Tu cuenta de coordinador fue desaprobada por la Administradora'}
+                  </h3>
+                  <p>
+                    Solo las cuentas aprobadas por la Administradora en la Intranet pueden enviar actividades solidarias y recibir mensajes de ciudadanos asistentes.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="cms-admin-tabs">
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${coordTab === 'mensajes' ? 'active' : ''}`}
+                    onClick={() => setCoordTab('mensajes')}
+                  >
+                    ✉️ Mensajes de Voluntarios ({myMessages.length}{unreadMessagesCount > 0 ? ` · ${unreadMessagesCount} nuevos` : ''})
+                  </button>
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${coordTab === 'actividades' ? 'active' : ''}`}
+                    onClick={() => setCoordTab('actividades')}
+                  >
+                    Mis Actividades Solidarias ({myActivities.length})
+                  </button>
+                </div>
+
+                {/* COORDINATOR TAB 1: VOLUNTEER ATTENDANCE AS MESSAGES TABLE */}
+                {coordTab === 'mensajes' && (
+                  <div className="intranet-card">
+                    <div className="intranet-card-head">
+                      <div>
+                        <h3>Bandeja de Mensajes — Voluntarios / Ciudadanos que Asisten a tus Actividades</h3>
+                        <p>
+                          Cada ciudadano que llena el formulario <em>"Asistir a la actividad"</em> aparece aquí como mensaje para que coordines con él.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="intranet-table-wrap">
+                      <table className="intranet-table">
+                        <thead>
+                          <tr>
+                            <th>Estado</th>
+                            <th>Voluntario / Remitente</th>
+                            <th>Actividad</th>
+                            <th>Mensaje</th>
+                            <th>Distrito y Turno</th>
+                            <th>Contacto</th>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {myMessages.length === 0 ? (
+                            <tr>
+                              <td colSpan={8}>
+                                Aún no tienes mensajes de ciudadanos inscritos en tus actividades.
+                              </td>
+                            </tr>
+                          ) : (
+                            myMessages.map((msg) => (
+                              <tr
+                                key={msg.id}
+                                className={msg.readByCoordinator ? '' : 'intranet-unread-row'}
+                              >
+                                <td>
+                                  <span className={`cms-status-pill ${msg.readByCoordinator ? 'aprobado' : 'pendiente'}`}>
+                                    {msg.readByCoordinator ? 'Leído' : 'Nuevo'}
+                                  </span>
+                                </td>
+                                <td><strong>{msg.fullName}</strong></td>
+                                <td>{getActivityTitle(msg.activityId)}</td>
+                                <td className="intranet-msg-cell">
+                                  <div className="coord-msg-bubble">"{msg.note}"</div>
+                                </td>
+                                <td>
+                                  <div>{msg.district}</div>
+                                  <small>{msg.availability || 'Horario completo'}</small>
+                                </td>
+                                <td><strong>{msg.contact}</strong></td>
+                                <td>{msg.createdAt}</td>
+                                <td>
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => toggleSignupRead(msg.id)}
+                                  >
+                                    {msg.readByCoordinator ? 'Marcar nuevo' : '✓ Marcar leído'}
+                                  </button>
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* COORDINATOR TAB 2: PUBLISH & TRACK ACTIVITIES TABLE */}
+                {coordTab === 'actividades' && (
+                  <div className="intranet-stack">
+                    <div className="intranet-card">
+                      <h3>
+                        <IconSparkles size={18} /> Enviar Nueva Actividad Solidaria (Con Aprobación de Admin)
+                      </h3>
+                      <p className="cms-card-hint">
+                        Al enviarla entra en estado <strong>Pendiente</strong> hasta que la Administradora la apruebe en la Intranet.
+                      </p>
+
+                      {coordNotice && (
+                        <div className="stories-publish-toast" role="status">
+                          <IconCheckCircle2 size={18} />
+                          <span>{coordNotice}</span>
+                        </div>
+                      )}
+                      {coordError && (
+                        <div className="story-form-error" role="alert">
+                          {coordError}
+                        </div>
+                      )}
+
+                      <form onSubmit={handleCreateActivity}>
+                        <div className="form-grid-two">
+                          <div className="form-group full-width">
+                            <label>Título de la Actividad Solidaria *</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. Campaña de Agua Segura en Nanay"
+                              value={activityForm.title}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, title: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+                          <div className="form-group">
+                            <label>Problemática vinculada *</label>
+                            <select
+                              className="form-control"
+                              value={activityForm.topic}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, topic: e.target.value }))
+                              }
+                            >
+                              {PROBLEM_TOPICS.map((t) => (
+                                <option key={t} value={t}>{t}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div className="form-group">
+                            <label>Lugar / Cuenca exacta *</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. Plaza Bolognesi, Iquitos"
+                              value={activityForm.location}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, location: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+                          <div className="form-group">
+                            <label>Fecha</label>
+                            <input
+                              type="date"
+                              className="form-control"
+                              value={activityForm.date}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, date: e.target.value }))
+                              }
+                            />
+                          </div>
+                          <div className="form-group">
+                            <label>Hora</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={activityForm.time}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, time: e.target.value }))
+                              }
+                            />
+                          </div>
+                          <div className="form-group">
+                            <label>Modalidad</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={activityForm.modality}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, modality: e.target.value }))
+                              }
+                            />
+                          </div>
+                          <div className="form-group">
+                            <label>Cupos ciudadanos</label>
+                            <input
+                              type="number"
+                              min={5}
+                              max={500}
+                              className="form-control"
+                              value={activityForm.slots}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, slots: e.target.value }))
+                              }
+                            />
+                          </div>
+                          <div className="form-group full-width">
+                            <label>Descripción de la actividad *</label>
+                            <textarea
+                              rows={3}
+                              className="form-control"
+                              value={activityForm.description}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, description: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+                        </div>
+
+                        <div className="form-group full-width" style={{ marginTop: '10px' }}>
+                          <label>Fotografía real de contexto</label>
+                          <div className="story-photo-picker">
+                            {PHOTO_OPTIONS.map((p) => (
+                              <button
+                                key={p.key}
+                                type="button"
+                                className={`story-photo-choice ${activityForm.imageKey === p.key ? 'active' : ''}`}
+                                onClick={() =>
+                                  setActivityForm((prev) => ({ ...prev, imageKey: p.key }))
+                                }
+                              >
+                                <img src={p.src} alt={p.label} />
+                                <span>{p.label}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div style={{ marginTop: '14px' }}>
+                          <button type="submit" className="btn btn-primary btn-sm">
+                            Enviar Actividad para Aprobación
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+
+                    <div className="intranet-card">
+                      <h3>Tabla de Actividades de tu Organización ({myActivities.length})</h3>
+                      <div className="intranet-table-wrap">
+                        <table className="intranet-table">
+                          <thead>
+                            <tr>
+                              <th>Actividad</th>
+                              <th>Problemática</th>
+                              <th>Fecha y Lugar</th>
+                              <th>Mensajes / Cupo</th>
+                              <th>Estado</th>
+                              <th>Acciones</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {myActivities.length === 0 ? (
+                              <tr>
+                                <td colSpan={6}>Aún no has enviado actividades solidarias.</td>
+                              </tr>
+                            ) : (
+                              myActivities.map((act) => {
+                                const count = activitySignups.filter(
+                                  (s) => s.activityId === act.id
+                                ).length;
+                                return (
+                                  <tr key={act.id}>
+                                    <td><strong>{act.title}</strong></td>
+                                    <td>{act.topic}</td>
+                                    <td>
+                                      <div>{act.date} · {act.time}</div>
+                                      <small>{act.location}</small>
+                                    </td>
+                                    <td>{count} / {act.slots}</td>
+                                    <td>
+                                      <span className={`cms-status-pill ${act.status}`}>
+                                        {statusLabel(act.status)}
+                                      </span>
+                                    </td>
+                                    <td>
+                                      <div className="intranet-table-actions">
+                                        {act.status === 'aprobada' && (
+                                          <button
+                                            type="button"
+                                            className="btn btn-outline btn-sm"
+                                            onClick={() => updateActivityStatus(act.id, 'pausada')}
+                                          >
+                                            Pausar
+                                          </button>
+                                        )}
+                                        <button
+                                          type="button"
+                                          className="btn btn-sm story-delete-citizen-btn"
+                                          onClick={() => deleteActivity(act.id)}
+                                        >
+                                          Retirar
+                                        </button>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

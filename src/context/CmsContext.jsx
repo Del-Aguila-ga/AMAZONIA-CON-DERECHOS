@@ -11,6 +11,7 @@ const KEYS = {
   stories: 'amazonia_loretana_citizen_stories',
   proposals: 'amazonia_cms_proposals',
   siteConfig: 'amazonia_cms_site_config',
+  attendanceForm: 'amazonia_cms_attendance_form',
   session: 'amazonia_cms_session',
   adminSecret: 'amazonia_cms_admin_secret',
 };
@@ -247,7 +248,9 @@ const INITIAL_SIGNUPS = [
     fullName: 'Lucía Paredes Ríos',
     contact: '965 201 445',
     district: 'Punchana, Maynas',
-    note: 'No pertenezco a ningún colectivo pero quiero apoyar repartiendo filtros.',
+    availability: 'Mañana completa',
+    note: 'Hola coordinador, no pertenezco a ningún colectivo pero quiero apoyar repartiendo filtros en Belén.',
+    readByCoordinator: false,
     createdAt: '2026-12-01',
   },
   {
@@ -256,7 +259,9 @@ const INITIAL_SIGNUPS = [
     fullName: 'Jhonatan Tamani',
     contact: 'jtamani@gmail.com',
     district: 'Belén, Iquitos',
-    note: 'Disponible desde las 8 AM con bote pequeño.',
+    availability: 'Todo el horario',
+    note: 'Tengo disponibilidad desde las 8 AM y conozco los embarcaderos de Zona Baja.',
+    readByCoordinator: true,
     createdAt: '2026-12-01',
   },
   {
@@ -265,10 +270,23 @@ const INITIAL_SIGNUPS = [
     fullName: 'Elena Shajian',
     contact: '942 889 102',
     district: 'San Lorenzo',
-    note: 'Puedo apoyar traduciendo material al awajún.',
+    availability: 'Todo el horario',
+    note: 'Hola, puedo apoyar traduciendo los folletos de la Línea 100 al awajún durante la feria.',
+    readByCoordinator: false,
     createdAt: '2026-12-01',
   },
 ];
+
+export const DEFAULT_ATTENDANCE_FORM_CONFIG = {
+  enabled: true,
+  formTitle: 'Asistir a la Actividad Solidaria',
+  formIntro:
+    'No necesitas pertenecer a ningún voluntariado. Envía tus datos y un mensaje directo al coordinador encargado de esta jornada.',
+  requireDistrict: true,
+  showAvailability: true,
+  messageLabel: 'Mensaje para el coordinador de la actividad (cómo te gustaría apoyar) *',
+  submitLabel: 'Enviar Asistencia y Mensaje al Coordinador',
+};
 
 export const DEFAULT_SITE_CONFIG = {
   announcementEnabled: false,
@@ -329,6 +347,11 @@ export function CmsProvider({ children }) {
     };
   });
 
+  const [attendanceFormConfig, setAttendanceFormConfig] = useState(() => ({
+    ...DEFAULT_ATTENDANCE_FORM_CONFIG,
+    ...safeLoad(KEYS.attendanceForm, DEFAULT_ATTENDANCE_FORM_CONFIG),
+  }));
+
   const [cmsSession, setCmsSession] = useState(() =>
     safeLoad(KEYS.session, { role: 'guest', coordinatorId: null })
   );
@@ -337,8 +360,9 @@ export function CmsProvider({ children }) {
     safeLoad(KEYS.adminSecret, ADMIN_ACCESS_CODE)
   );
 
-  const [cmsModalOpen, setCmsModalOpen] = useState(false);
-  const [cmsModalTab, setCmsModalTab] = useState('coordinator'); // 'coordinator' | 'admin'
+  // 'public' | 'intranet'
+  const [viewMode, setViewMode] = useState('public');
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
 
   // Sync persistence
   useEffect(() => safeSave(KEYS.orgs, organizations), [organizations]);
@@ -348,6 +372,7 @@ export function CmsProvider({ children }) {
   useEffect(() => safeSave(KEYS.stories, citizenStories), [citizenStories]);
   useEffect(() => safeSave(KEYS.proposals, proposals), [proposals]);
   useEffect(() => safeSave(KEYS.siteConfig, siteConfig), [siteConfig]);
+  useEffect(() => safeSave(KEYS.attendanceForm, attendanceFormConfig), [attendanceFormConfig]);
   useEffect(() => safeSave(KEYS.session, cmsSession), [cmsSession]);
   useEffect(() => safeSave(KEYS.adminSecret, adminSecret), [adminSecret]);
 
@@ -356,12 +381,27 @@ export function CmsProvider({ children }) {
     [coordinators, cmsSession.coordinatorId]
   );
 
-  const openCmsPortal = (initialTab = 'coordinator') => {
-    setCmsModalTab(initialTab);
-    setCmsModalOpen(true);
+  const openCmsLogin = () => {
+    if (cmsSession.role !== 'guest') {
+      setViewMode('intranet');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setLoginModalOpen(true);
   };
 
-  const closeCmsPortal = () => setCmsModalOpen(false);
+  const closeCmsLogin = () => setLoginModalOpen(false);
+
+  const enterIntranet = () => {
+    setLoginModalOpen(false);
+    setViewMode('intranet');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const exitIntranet = () => {
+    setViewMode('public');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Auth actions
   const loginAsAdmin = (code) => {
@@ -369,6 +409,7 @@ export function CmsProvider({ children }) {
       return { ok: false, error: 'Clave privada de Administradora incorrecta.' };
     }
     setCmsSession({ role: 'admin', coordinatorId: null });
+    enterIntranet();
     return { ok: true };
   };
 
@@ -392,10 +433,11 @@ export function CmsProvider({ children }) {
     if (!match) {
       return {
         ok: false,
-        error: 'No encontramos un coordinador con ese correo y clave de acceso.',
+        error: 'Correo o clave de coordinador incorrectos.',
       };
     }
     setCmsSession({ role: 'coordinator', coordinatorId: match.id });
+    enterIntranet();
     return { ok: true, coordinator: match };
   };
 
@@ -403,10 +445,12 @@ export function CmsProvider({ children }) {
     const exists = coordinators.find((c) => c.id === coordinatorId);
     if (!exists) return;
     setCmsSession({ role: 'coordinator', coordinatorId });
+    enterIntranet();
   };
 
   const logoutCms = () => {
     setCmsSession({ role: 'guest', coordinatorId: null });
+    setViewMode('public');
   };
 
   // Register Youth Org + automatically create coordinator account (pending admin review)
@@ -439,6 +483,7 @@ export function CmsProvider({ children }) {
       orgId,
       orgName: orgPayload.name,
       province: orgPayload.province,
+      focusArea: orgPayload.focusArea,
       accessCode: accessCode.trim() || 'loreto2026',
       status: 'pendiente',
       createdAt: new Date().toISOString().slice(0, 10),
@@ -583,7 +628,7 @@ export function CmsProvider({ children }) {
     setActivitySignups((prev) => prev.filter((s) => s.activityId !== activityId));
   };
 
-  // Public Citizen (non-volunteer) joins a solidarity activity
+  // Public Citizen / Volunteer submits attendance form -> stored as message for activity Coordinator & Admin table
   const joinActivityAsCitizen = (activityId, participant) => {
     const cleanName = participant.fullName.trim();
     const cleanContact = participant.contact.trim();
@@ -599,7 +644,7 @@ export function CmsProvider({ children }) {
     if (exists) {
       return {
         ok: false,
-        error: 'Este contacto ya figura inscrito en esta actividad solidaria.',
+        error: 'Este contacto ya envió su solicitud de asistencia a esta actividad.',
       };
     }
 
@@ -609,7 +654,11 @@ export function CmsProvider({ children }) {
       fullName: cleanName,
       contact: cleanContact,
       district: participant.district?.trim() || 'Loreto',
-      note: participant.note?.trim() || 'Ciudadano/a independiente sumándose a la actividad',
+      availability: participant.availability?.trim() || 'Horario completo',
+      note:
+        participant.note?.trim() ||
+        'Hola coordinador/a, deseo sumarme como voluntario/a ciudadano a esta actividad.',
+      readByCoordinator: false,
       createdAt: new Date().toISOString().slice(0, 10),
     };
 
@@ -617,8 +666,24 @@ export function CmsProvider({ children }) {
     return { ok: true, signup: newSignup };
   };
 
+  const toggleSignupRead = (signupId) => {
+    setActivitySignups((prev) =>
+      prev.map((s) =>
+        s.id === signupId ? { ...s, readByCoordinator: !s.readByCoordinator } : s
+      )
+    );
+  };
+
   const leaveActivitySignup = (signupId) => {
     setActivitySignups((prev) => prev.filter((s) => s.id !== signupId));
+  };
+
+  const updateAttendanceFormConfig = (patch) => {
+    setAttendanceFormConfig((prev) => ({ ...prev, ...patch }));
+  };
+
+  const resetAttendanceFormConfig = () => {
+    setAttendanceFormConfig(DEFAULT_ATTENDANCE_FORM_CONFIG);
   };
 
   // Citizen Stories CRUD (used by StoriesSection + Admin)
@@ -679,12 +744,15 @@ export function CmsProvider({ children }) {
     citizenStories,
     proposals,
     siteConfig,
+    attendanceFormConfig,
     cmsSession,
     activeCoordinator,
-    cmsModalOpen,
-    cmsModalTab,
-    openCmsPortal,
-    closeCmsPortal,
+    viewMode,
+    loginModalOpen,
+    openCmsLogin,
+    closeCmsLogin,
+    enterIntranet,
+    exitIntranet,
     loginAsAdmin,
     updateAdminSecret,
     loginAsCoordinator,
@@ -701,7 +769,10 @@ export function CmsProvider({ children }) {
     toggleActivityFeatured,
     deleteActivity,
     joinActivityAsCitizen,
+    toggleSignupRead,
     leaveActivitySignup,
+    updateAttendanceFormConfig,
+    resetAttendanceFormConfig,
     addCitizenStory,
     deleteCitizenStory,
     addProposal,
