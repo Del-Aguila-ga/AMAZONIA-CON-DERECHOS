@@ -124,21 +124,21 @@ export default function SolidarityActivities() {
         <div className="cms-role-gateway-bar">
           <div className="cms-role-gateway-info">
             <span className="stories-share-pill">
-              <IconShield size={14} /> CMS Comunitario por Roles
+              <IconShield size={14} /> Espacio para Voceros y Coordinadores
             </span>
             <h3>
               {cmsSession.role === 'admin'
-                ? 'Sesión Activa: Administrador General'
+                ? 'Sesión Activa: Administradora de la Web'
                 : cmsSession.role === 'coordinator'
-                ? 'Sesión Activa: Coordinador de Organización'
-                : '¿Coordinas un voluntariado o administras la red?'}
+                ? 'Sesión Activa: Vocero / Coordinador de Organización'
+                : '¿Eres vocero o coordinador de un colectivo juvenil?'}
             </h3>
             <p>
               {cmsSession.role === 'admin'
-                ? 'Aprueba coordinadores pendientes, modera actividades y controla cada sección de la web.'
+                ? 'Revisa y aprueba las actividades enviadas por voceros, acepta coordinadores y gestiona toda la web.'
                 : cmsSession.role === 'coordinator'
-                ? 'Publica actividades solidarias de tu colectivo y gestiona a los ciudadanos inscritos.'
-                : 'Ingresa como Coordinador para publicar jornadas solidarias o como Admin para aprobar cuentas y gestionar toda la web.'}
+                ? 'Envía nuevas actividades solidarias de tu organización (pasan a aprobación de la Administradora) y revisa a los inscritos.'
+                : 'Ingresa como vocero o coordinador de tu colectivo para enviar actividades solidarias; una vez aprobadas por la Administradora aparecerán aquí para toda la ciudadanía.'}
             </p>
           </div>
 
@@ -146,12 +146,14 @@ export default function SolidarityActivities() {
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => openCmsPortal('portal')}
+              onClick={() => openCmsPortal(cmsSession.role === 'admin' ? 'admin' : 'coordinator')}
             >
               <IconSparkles size={16} />
-              {cmsSession.role === 'guest'
-                ? 'Abrir CMS (Coordinador / Admin)'
-                : 'Ir a mi Panel CMS'}
+              {cmsSession.role === 'admin'
+                ? 'Abrir Panel Administradora'
+                : cmsSession.role === 'coordinator'
+                ? 'Ir a mi Panel de Vocero'
+                : 'Portal de Voceros / Coordinadores'}
             </button>
           </div>
         </div>

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   useCms,
   PROBLEM_TOPICS,
-  ADMIN_ACCESS_CODE,
 } from '../context/CmsContext';
 import imgBelen from '../assets/real-belen-palafitos.jpg';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
@@ -14,7 +13,6 @@ import {
   IconX,
   IconShield,
   IconCheckCircle2,
-  IconUsers,
   IconSparkles,
   IconAlertCircle,
 } from './Icons';
@@ -54,8 +52,10 @@ export default function CmsPortalModal() {
     cmsSession,
     activeCoordinator,
     cmsModalOpen,
+    cmsModalTab,
     closeCmsPortal,
     loginAsAdmin,
+    updateAdminSecret,
     loginAsCoordinator,
     quickLoginCoordinator,
     logoutCms,
@@ -75,7 +75,7 @@ export default function CmsPortalModal() {
     resetSiteConfig,
   } = useCms();
 
-  const [authRoleTab, setAuthRoleTab] = useState('coordinator'); // 'coordinator' | 'admin'
+  const [authMode, setAuthMode] = useState('coordinator'); // 'coordinator' | 'admin'
   const [coordAuthMode, setCoordAuthMode] = useState('login'); // 'login' | 'apply'
   const [adminCodeInput, setAdminCodeInput] = useState('');
   const [coordEmailInput, setCoordEmailInput] = useState('');
@@ -90,7 +90,7 @@ export default function CmsPortalModal() {
     phone: '',
     province: 'Maynas (Iquitos / Belén)',
     focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
-    accessCode: 'loreto2026',
+    accessCode: '',
     description: '',
   });
 
@@ -110,8 +110,17 @@ export default function CmsPortalModal() {
   const [coordError, setCoordError] = useState('');
   const [expandedActivityId, setExpandedActivityId] = useState(null);
 
-  // Admin tabs
-  const [adminTab, setAdminTab] = useState('coordinadores'); // 'coordinadores' | 'actividades' | 'contenidos' | 'pagina'
+  // Admin tabs & security form
+  const [adminTab, setAdminTab] = useState('actividades'); // 'coordinadores' | 'actividades' | 'contenidos' | 'pagina'
+  const [secretForm, setSecretForm] = useState({ current: '', next: '' });
+  const [secretMsg, setSecretMsg] = useState('');
+
+  useEffect(() => {
+    if (cmsModalOpen) {
+      setAuthError('');
+      setAuthMode(cmsModalTab === 'admin' ? 'admin' : 'coordinator');
+    }
+  }, [cmsModalOpen, cmsModalTab]);
 
   useEffect(() => {
     if (!cmsModalOpen) return;
@@ -134,6 +143,12 @@ export default function CmsPortalModal() {
   const approvedCoords = coordinators.filter((c) => c.status === 'aprobado');
   const otherCoords = coordinators.filter(
     (c) => c.status !== 'pendiente' && c.status !== 'aprobado'
+  );
+
+  const pendingActivities = activities.filter((a) => a.status === 'pendiente');
+  const publishedActivities = activities.filter((a) => a.status === 'aprobada');
+  const otherActivities = activities.filter(
+    (a) => a.status !== 'pendiente' && a.status !== 'aprobada'
   );
 
   const myActivities = activeCoordinator
@@ -162,8 +177,13 @@ export default function CmsPortalModal() {
   const handleApplySubmit = (e) => {
     e.preventDefault();
     setAuthError('');
-    if (!applyForm.name.trim() || !applyForm.orgName.trim() || !applyForm.email.trim()) {
-      setAuthError('Completa tu nombre, nombre de la organización y correo.');
+    if (
+      !applyForm.name.trim() ||
+      !applyForm.orgName.trim() ||
+      !applyForm.email.trim() ||
+      applyForm.accessCode.trim().length < 4
+    ) {
+      setAuthError('Completa tu nombre, organización, correo y una clave personal (mínimo 4 caracteres).');
       return;
     }
     const res = applyAsCoordinator(applyForm);
@@ -188,7 +208,9 @@ export default function CmsPortalModal() {
       return;
     }
 
-    setCoordNotice(`Actividad "${res.activity.title}" publicada en la sección pública.`);
+    setCoordNotice(
+      `Actividad "${res.activity.title}" enviada a revisión. Se publicará al público en cuanto la Administradora de la web la apruebe.`
+    );
     setActivityForm({
       title: '',
       topic: PROBLEM_TOPICS[0],
@@ -200,12 +222,24 @@ export default function CmsPortalModal() {
       imageKey: 'belen',
       description: '',
     });
-    setTimeout(() => setCoordNotice(''), 5000);
+    setTimeout(() => setCoordNotice(''), 6500);
+  };
+
+  const handleChangeAdminSecret = (e) => {
+    e.preventDefault();
+    const res = updateAdminSecret(secretForm.current, secretForm.next);
+    if (!res.ok) {
+      setSecretMsg(res.error);
+      return;
+    }
+    setSecretForm({ current: '', next: '' });
+    setSecretMsg('✓ Clave privada de Administradora actualizada correctamente.');
+    setTimeout(() => setSecretMsg(''), 4500);
   };
 
   const statusLabel = (st) => {
-    if (st === 'aprobado' || st === 'aprobada') return 'Aprobado';
-    if (st === 'pendiente') return 'Pendiente Admin';
+    if (st === 'aprobado' || st === 'aprobada') return 'Aprobado / Publicada';
+    if (st === 'pendiente') return 'Pendiente Aprobación Admin';
     if (st === 'pausada') return 'Pausada';
     return 'Rechazado';
   };
@@ -225,13 +259,17 @@ export default function CmsPortalModal() {
         {/* Top Bar */}
         <div className="story-window-topbar">
           <div className="story-window-meta">
-            <span className="hud-coord-pill">CMS POR ROLES · AMAZONÍA LORETANA</span>
+            <span className="hud-coord-pill">
+              {cmsSession.role === 'admin' || authMode === 'admin'
+                ? 'ADMINISTRACIÓN GENERAL · CREADORA WEB'
+                : 'PORTAL DE VOCEROS Y COORDINADORES'}
+            </span>
             {cmsSession.role === 'admin' && (
-              <span className="citizen-story-badge">Rol: Administrador General</span>
+              <span className="citizen-story-badge">✓ Sesión Única de Administradora</span>
             )}
             {cmsSession.role === 'coordinator' && activeCoordinator && (
               <span className="citizen-story-badge">
-                Coordinador: {activeCoordinator.name} ({statusLabel(activeCoordinator.status)})
+                Vocero/a: {activeCoordinator.name} ({statusLabel(activeCoordinator.status)})
               </span>
             )}
           </div>
@@ -240,7 +278,7 @@ export default function CmsPortalModal() {
             type="button"
             className="story-window-close-btn"
             onClick={closeCmsPortal}
-            aria-label="Cerrar panel CMS"
+            aria-label="Cerrar panel"
           >
             <IconX size={18} />
             <span>Cerrar</span>
@@ -251,261 +289,266 @@ export default function CmsPortalModal() {
         <div className="story-window-scroll-body">
           <div className="story-window-content cms-portal-body">
             {/* =========================
-                VIEW 1: AUTH / ROLE GATE
+                VIEW 1: GUEST AUTH GATE
                ========================= */}
             {cmsSession.role === 'guest' && (
               <div className="cms-auth-view">
-                <h2 id="cms-portal-title" className="featured-title">
-                  Portal CMS: Coordinadores y Administración
-                </h2>
-                <p className="story-composer-intro">
-                  Elige tu rol para gestionar la plataforma. Los <strong>Coordinadores</strong> aprobados
-                  publican actividades solidarias donde cualquier ciudadano puede sumarse; el <strong>Administrador</strong> aprueba coordinadores y controla toda la web.
-                </p>
+                {authMode === 'coordinator' ? (
+                  <>
+                    <h2 id="cms-portal-title" className="featured-title">
+                      Portal para Voceros y Coordinadores de Organizaciones
+                    </h2>
+                    <p className="story-composer-intro">
+                      Si eres vocero o coordinador de un colectivo juvenil o voluntariado en Loreto,
+                      inicia sesión o postula tu organización para enviar actividades solidarias.{' '}
+                      <strong>Cada vocero y cada actividad requieren aprobación de la Administradora de la web</strong> antes de hacerse públicos.
+                    </p>
 
-                <div className="cms-role-selector-tabs">
-                  <button
-                    type="button"
-                    className={`witness-role-pill ${authRoleTab === 'coordinator' ? 'active' : ''}`}
-                    onClick={() => {
-                      setAuthError('');
-                      setAuthRoleTab('coordinator');
-                    }}
-                  >
-                    👥 Soy Coordinador de Voluntariado
-                  </button>
-                  <button
-                    type="button"
-                    className={`witness-role-pill ${authRoleTab === 'admin' ? 'active' : ''}`}
-                    onClick={() => {
-                      setAuthError('');
-                      setAuthRoleTab('admin');
-                    }}
-                  >
-                    🛡️ Soy Administrador (Control Total)
-                  </button>
-                </div>
+                    {authError && (
+                      <div className="story-form-error" role="alert">
+                        {authError}
+                      </div>
+                    )}
 
-                {authError && (
-                  <div className="story-form-error" role="alert">
-                    {authError}
-                  </div>
-                )}
+                    <div className="cms-auth-card">
+                      <div className="cms-submode-row">
+                        <button
+                          type="button"
+                          className={`cms-submode-btn ${coordAuthMode === 'login' ? 'active' : ''}`}
+                          onClick={() => {
+                            setAuthError('');
+                            setCoordAuthMode('login');
+                          }}
+                        >
+                          Ingresar como Vocero / Coordinador
+                        </button>
+                        <button
+                          type="button"
+                          className={`cms-submode-btn ${coordAuthMode === 'apply' ? 'active' : ''}`}
+                          onClick={() => {
+                            setAuthError('');
+                            setCoordAuthMode('apply');
+                          }}
+                        >
+                          + Postular Colectivo y Solicitar Cuenta
+                        </button>
+                      </div>
 
-                {authRoleTab === 'coordinator' ? (
-                  <div className="cms-auth-card">
-                    <div className="cms-submode-row">
-                      <button
-                        type="button"
-                        className={`cms-submode-btn ${coordAuthMode === 'login' ? 'active' : ''}`}
-                        onClick={() => setCoordAuthMode('login')}
-                      >
-                        Ingresar con mi Cuenta
-                      </button>
-                      <button
-                        type="button"
-                        className={`cms-submode-btn ${coordAuthMode === 'apply' ? 'active' : ''}`}
-                        onClick={() => setCoordAuthMode('apply')}
-                      >
-                        + Postular Colectivo / Coordinador
-                      </button>
-                    </div>
+                      {coordAuthMode === 'login' ? (
+                        <>
+                          <form onSubmit={handleCoordLoginSubmit} className="cms-login-form">
+                            <div className="form-grid-two">
+                              <div className="form-group">
+                                <label>Correo de tu organización / vocero *</label>
+                                <input
+                                  type="email"
+                                  className="form-control"
+                                  placeholder="correo@organizacion.pe"
+                                  value={coordEmailInput}
+                                  onChange={(e) => setCoordEmailInput(e.target.value)}
+                                  required
+                                />
+                              </div>
+                              <div className="form-group">
+                                <label>Tu clave de acceso *</label>
+                                <input
+                                  type="password"
+                                  className="form-control"
+                                  placeholder="••••••••"
+                                  value={coordPassInput}
+                                  onChange={(e) => setCoordPassInput(e.target.value)}
+                                  required
+                                />
+                              </div>
+                            </div>
+                            <button type="submit" className="btn btn-primary btn-sm">
+                              Ingresar a mi Panel de Vocero
+                            </button>
+                          </form>
 
-                    {coordAuthMode === 'login' ? (
-                      <>
-                        <form onSubmit={handleCoordLoginSubmit} className="cms-login-form">
+                          <div className="cms-demo-accounts">
+                            <span className="cms-demo-title">
+                              Prueba rápida de cuentas de ejemplo de voceros:
+                            </span>
+                            <div className="cms-demo-chips">
+                              {coordinators.slice(0, 4).map((c) => (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  className="cms-demo-chip"
+                                  onClick={() => quickLoginCoordinator(c.id)}
+                                >
+                                  <strong>{c.name}</strong>
+                                  <small>
+                                    {c.orgName} •{' '}
+                                    <em className={`status-txt ${c.status}`}>{statusLabel(c.status)}</em>
+                                  </small>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <form onSubmit={handleApplySubmit} className="cms-login-form">
                           <div className="form-grid-two">
                             <div className="form-group">
-                              <label>Correo del Coordinador *</label>
+                              <label>Nombre del Vocero / Coordinador(a) *</label>
                               <input
-                                type="email"
+                                type="text"
                                 className="form-control"
-                                placeholder="rejia.loreto@gmail.com"
-                                value={coordEmailInput}
-                                onChange={(e) => setCoordEmailInput(e.target.value)}
+                                value={applyForm.name}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, name: e.target.value }))
+                                }
                                 required
                               />
                             </div>
                             <div className="form-group">
-                              <label>Clave de acceso *</label>
+                              <label>Nombre de la Organización Juvenil / Voluntariado *</label>
+                              <input
+                                type="text"
+                                className="form-control"
+                                value={applyForm.orgName}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, orgName: e.target.value }))
+                                }
+                                required
+                              />
+                            </div>
+                            <div className="form-group">
+                              <label>Correo electrónico *</label>
+                              <input
+                                type="email"
+                                className="form-control"
+                                value={applyForm.email}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, email: e.target.value }))
+                                }
+                                required
+                              />
+                            </div>
+                            <div className="form-group">
+                              <label>Teléfono / WhatsApp *</label>
+                              <input
+                                type="tel"
+                                className="form-control"
+                                value={applyForm.phone}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, phone: e.target.value }))
+                                }
+                                required
+                              />
+                            </div>
+                            <div className="form-group">
+                              <label>Provincia / Cuenca en Loreto</label>
+                              <input
+                                type="text"
+                                className="form-control"
+                                value={applyForm.province}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, province: e.target.value }))
+                                }
+                              />
+                            </div>
+                            <div className="form-group">
+                              <label>Crea tu clave personal *</label>
                               <input
                                 type="password"
                                 className="form-control"
-                                placeholder="loreto2026"
-                                value={coordPassInput}
-                                onChange={(e) => setCoordPassInput(e.target.value)}
+                                placeholder="Mínimo 4 caracteres"
+                                value={applyForm.accessCode}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, accessCode: e.target.value }))
+                                }
                                 required
+                              />
+                            </div>
+                            <div className="form-group full-width">
+                              <label>Actividades que desean proponer a la comunidad</label>
+                              <textarea
+                                rows={2}
+                                className="form-control"
+                                placeholder="Charlas de prevención, entrega de agua segura, asesoría..."
+                                value={applyForm.description}
+                                onChange={(e) =>
+                                  setApplyForm((p) => ({ ...p, description: e.target.value }))
+                                }
                               />
                             </div>
                           </div>
                           <button type="submit" className="btn btn-primary btn-sm">
-                            Entrar como Coordinador
+                            Enviar Solicitud para Aprobación de la Admin
                           </button>
                         </form>
-
-                        <div className="cms-demo-accounts">
-                          <span className="cms-demo-title">
-                            Acceso rápido para probar roles de coordinador (clave: <code>loreto2026</code>):
-                          </span>
-                          <div className="cms-demo-chips">
-                            {coordinators.map((c) => (
-                              <button
-                                key={c.id}
-                                type="button"
-                                className="cms-demo-chip"
-                                onClick={() => quickLoginCoordinator(c.id)}
-                              >
-                                <strong>{c.name}</strong>
-                                <small>
-                                  {c.orgName} •{' '}
-                                  <em className={`status-txt ${c.status}`}>{statusLabel(c.status)}</em>
-                                </small>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <form onSubmit={handleApplySubmit} className="cms-login-form">
-                        <div className="form-grid-two">
-                          <div className="form-group">
-                            <label>Tu nombre y apellidos *</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={applyForm.name}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, name: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Nombre de tu Organización / Voluntariado *</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={applyForm.orgName}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, orgName: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Correo electrónico *</label>
-                            <input
-                              type="email"
-                              className="form-control"
-                              value={applyForm.email}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, email: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Teléfono / WhatsApp *</label>
-                            <input
-                              type="tel"
-                              className="form-control"
-                              value={applyForm.phone}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, phone: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Provincia en Loreto</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={applyForm.province}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, province: e.target.value }))
-                              }
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Crea tu clave de acceso *</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={applyForm.accessCode}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, accessCode: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group full-width">
-                            <label>¿Qué actividades solidarias desean publicar?</label>
-                            <textarea
-                              rows={2}
-                              className="form-control"
-                              placeholder="Charlas de prevención, entrega de agua segura, asesoría..."
-                              value={applyForm.description}
-                              onChange={(e) =>
-                                setApplyForm((p) => ({ ...p, description: e.target.value }))
-                              }
-                            />
-                          </div>
-                        </div>
-                        <button type="submit" className="btn btn-primary btn-sm">
-                          Enviar Solicitud al Administrador
-                        </button>
-                      </form>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  </>
                 ) : (
-                  <div className="cms-auth-card">
-                    <form onSubmit={handleAdminSubmit} className="cms-login-form">
-                      <div className="form-group">
-                        <label htmlFor="admin-key-input">Clave de Administrador General *</label>
-                        <input
-                          id="admin-key-input"
-                          type="password"
-                          className="form-control"
-                          placeholder={`Ingresa clave (demo: ${ADMIN_ACCESS_CODE})`}
-                          value={adminCodeInput}
-                          onChange={(e) => setAdminCodeInput(e.target.value)}
-                          required
-                        />
+                  <>
+                    <h2 id="cms-portal-title" className="featured-title">
+                      Acceso Privado — Administradora y Creadora de la Web
+                    </h2>
+                    <p className="story-composer-intro">
+                      Área reservada exclusivamente para la creadora y administradora de <strong>Amazonía Loretana con Derechos</strong>. Desde aquí aceptas voceros, apruebas actividades solidarias y gestionas toda la plataforma.
+                    </p>
+
+                    {authError && (
+                      <div className="story-form-error" role="alert">
+                        {authError}
                       </div>
-                      <div className="cms-admin-login-btns">
-                        <button type="submit" className="btn btn-primary btn-sm">
-                          Entrar al Panel Administrador
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-outline btn-sm"
-                          onClick={() => loginAsAdmin(ADMIN_ACCESS_CODE)}
-                        >
-                          Acceso Demo Directo ({ADMIN_ACCESS_CODE})
-                        </button>
-                      </div>
-                    </form>
-                  </div>
+                    )}
+
+                    <div className="cms-auth-card">
+                      <form onSubmit={handleAdminSubmit} className="cms-login-form">
+                        <div className="form-group">
+                          <label htmlFor="admin-key-input">Clave privada de Administradora *</label>
+                          <input
+                            id="admin-key-input"
+                            type="password"
+                            className="form-control"
+                            placeholder="Ingresa tu clave privada de creadora"
+                            value={adminCodeInput}
+                            onChange={(e) => setAdminCodeInput(e.target.value)}
+                            required
+                          />
+                        </div>
+                        <div className="cms-admin-login-btns">
+                          <button type="submit" className="btn btn-primary btn-sm">
+                            <IconShield size={15} /> Entrar como Administradora
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            onClick={() => {
+                              setAuthError('');
+                              setAuthMode('coordinator');
+                            }}
+                          >
+                            Volver al Portal de Voceros
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </>
                 )}
               </div>
             )}
 
             {/* =========================
-                VIEW 2: COORDINATOR PANEL
+                VIEW 2: VOCERO / COORDINATOR PANEL
                ========================= */}
             {cmsSession.role === 'coordinator' && activeCoordinator && (
               <div className="cms-dashboard-view">
                 <div className="cms-dashboard-header">
                   <div>
                     <span className={`cms-status-pill ${activeCoordinator.status}`}>
-                      Estado: {statusLabel(activeCoordinator.status)}
+                      Estado de tu cuenta: {statusLabel(activeCoordinator.status)}
                     </span>
                     <h2 id="cms-portal-title" className="featured-title">
                       {activeCoordinator.orgName}
                     </h2>
                     <p className="cms-sub-line">
-                      Coordinador(a): <strong>{activeCoordinator.name}</strong> •{' '}
+                      Vocero/Coordinador(a): <strong>{activeCoordinator.name}</strong> •{' '}
                       {activeCoordinator.province} • {activeCoordinator.email}
                     </p>
                   </div>
@@ -517,24 +560,12 @@ export default function CmsPortalModal() {
                     <div>
                       <h3>
                         {activeCoordinator.status === 'pendiente'
-                          ? 'Solicitud pendiente de aprobación por el Administrador'
-                          : 'Cuenta suspendida o rechazada por el Administrador'}
+                          ? 'Cuenta en revisión por la Administradora de la página'
+                          : 'Solicitud rechazada o suspendida por la Administradora'}
                       </h3>
                       <p>
-                        Tu organización ya quedó registrada en la base, pero por seguridad infantil y control
-                        comunitario necesitas que el <strong>Administrador</strong> acepte tu cuenta de coordinador
-                        para poder publicar actividades solidarias abiertas al público.
+                        Tu organización ya quedó registrada, pero únicamente la <strong>Administradora / Creadora de la web</strong> puede aceptar voceros y coordinadores para habilitar la publicación de actividades solidarias.
                       </p>
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        onClick={() => {
-                          logoutCms();
-                          setAuthRoleTab('admin');
-                        }}
-                      >
-                        Cambiar a Rol Admin para revisar/aprobar →
-                      </button>
                     </div>
                   </div>
                 ) : (
@@ -546,13 +577,13 @@ export default function CmsPortalModal() {
                       </div>
                     )}
 
-                    {/* Create Activity Form */}
+                    {/* Propose / Send Solidarity Activity for Admin Approval */}
                     <div className="cms-panel-card">
                       <h3>
-                        <IconSparkles size={18} /> Publicar Nueva Actividad Solidaria Abierta
+                        <IconSparkles size={18} /> Enviar Actividad Solidaria (Con Aprobación de la Admin)
                       </h3>
                       <p className="cms-card-hint">
-                        Relaciona la jornada con una problemática de la web. Los ciudadanos sin voluntariado podrán sumarse al instante.
+                        Al enviar tu actividad, pasará primero a revisión de la <strong>Administradora de la web</strong>. Una vez aprobada, aparecerá al público para que ciudadanos sin voluntariado se sumen.
                       </p>
 
                       {coordError && (
@@ -657,7 +688,7 @@ export default function CmsPortalModal() {
                           </div>
 
                           <div className="form-group full-width">
-                            <label>Descripción y qué harán los voluntarios ciudadanos *</label>
+                            <label>Descripción y cómo pueden sumarse los ciudadanos *</label>
                             <textarea
                               rows={3}
                               className="form-control"
@@ -692,17 +723,17 @@ export default function CmsPortalModal() {
 
                         <div style={{ marginTop: '14px' }}>
                           <button type="submit" className="btn btn-primary btn-sm">
-                            Publicar Actividad Solidaria
+                            Enviar Actividad para Aprobación
                           </button>
                         </div>
                       </form>
                     </div>
 
-                    {/* Coordinator's Published Activities & Citizen Participants */}
+                    {/* Organization Activities & Citizen Signups */}
                     <div className="cms-panel-card">
                       <h3>Actividades de tu Organización ({myActivities.length})</h3>
                       {myActivities.length === 0 ? (
-                        <p className="cms-empty-note">Aún no publicas actividades solidarias.</p>
+                        <p className="cms-empty-note">Aún no has enviado actividades solidarias.</p>
                       ) : (
                         <div className="cms-items-stack">
                           {myActivities.map((act) => {
@@ -726,33 +757,32 @@ export default function CmsPortalModal() {
                                 </div>
 
                                 <div className="cms-manage-actions">
-                                  <button
-                                    type="button"
-                                    className="btn btn-outline btn-sm"
-                                    onClick={() =>
-                                      setExpandedActivityId(isExpanded ? null : act.id)
-                                    }
-                                  >
-                                    {isExpanded ? 'Ocultar inscritos' : `Ver inscritos (${participants.length})`}
-                                  </button>
-                                  <button
-                                    type="button"
-                                    className="btn btn-outline btn-sm"
-                                    onClick={() =>
-                                      updateActivityStatus(
-                                        act.id,
-                                        act.status === 'aprobada' ? 'pausada' : 'aprobada'
-                                      )
-                                    }
-                                  >
-                                    {act.status === 'aprobada' ? 'Pausar' : 'Activar'}
-                                  </button>
+                                  {act.status === 'aprobada' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() =>
+                                        setExpandedActivityId(isExpanded ? null : act.id)
+                                      }
+                                    >
+                                      {isExpanded ? 'Ocultar inscritos' : `Ver inscritos (${participants.length})`}
+                                    </button>
+                                  )}
+                                  {act.status === 'aprobada' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() => updateActivityStatus(act.id, 'pausada')}
+                                    >
+                                      Pausar
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
                                     className="btn btn-sm story-delete-citizen-btn"
                                     onClick={() => deleteActivity(act.id)}
                                   >
-                                    Eliminar
+                                    Retirar
                                   </button>
                                 </div>
 
@@ -785,34 +815,34 @@ export default function CmsPortalModal() {
             )}
 
             {/* =========================
-                VIEW 3: ADMIN DASHBOARD
+                VIEW 3: CREATOR / ADMIN DASHBOARD
                ========================= */}
             {cmsSession.role === 'admin' && (
               <div className="cms-dashboard-view">
                 <div className="cms-dashboard-header">
                   <div>
                     <span className="cms-status-pill aprobado">
-                      <IconShield size={13} /> CONTROL TOTAL DEL ADMINISTRADOR
+                      <IconShield size={13} /> ADMINISTRADORA ÚNICA DE LA PLATAFORMA
                     </span>
                     <h2 id="cms-portal-title" className="featured-title">
-                      Panel Central CMS — Amazonía Loretana
+                      Control General — Creadora de Amazonía Loretana
                     </h2>
                   </div>
                 </div>
 
                 {/* Admin Metrics Strip */}
                 <div className="cms-metrics-strip">
-                  <div className="cms-metric-box highlight">
+                  <div className={`cms-metric-box ${pendingCoords.length > 0 ? 'highlight' : ''}`}>
                     <strong>{pendingCoords.length}</strong>
-                    <span>Coordinadores por aceptar</span>
+                    <span>Voceros por aceptar</span>
+                  </div>
+                  <div className={`cms-metric-box ${pendingActivities.length > 0 ? 'highlight' : ''}`}>
+                    <strong>{pendingActivities.length}</strong>
+                    <span>Actividades por aprobar</span>
                   </div>
                   <div className="cms-metric-box">
-                    <strong>{organizations.length}</strong>
-                    <span>Organizaciones</span>
-                  </div>
-                  <div className="cms-metric-box">
-                    <strong>{activities.length}</strong>
-                    <span>Actividades solidarias</span>
+                    <strong>{publishedActivities.length}</strong>
+                    <span>Actividades públicas</span>
                   </div>
                   <div className="cms-metric-box">
                     <strong>{activitySignups.length}</strong>
@@ -828,17 +858,17 @@ export default function CmsPortalModal() {
                 <div className="cms-admin-tabs">
                   <button
                     type="button"
-                    className={`cms-admin-tab ${adminTab === 'coordinadores' ? 'active' : ''}`}
-                    onClick={() => setAdminTab('coordinadores')}
-                  >
-                    Coordinadores y Orgs {pendingCoords.length > 0 && `(${pendingCoords.length} pend.)`}
-                  </button>
-                  <button
-                    type="button"
                     className={`cms-admin-tab ${adminTab === 'actividades' ? 'active' : ''}`}
                     onClick={() => setAdminTab('actividades')}
                   >
-                    Actividades ({activities.length})
+                    Actividades {pendingActivities.length > 0 && `(${pendingActivities.length} por aprobar)`}
+                  </button>
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${adminTab === 'coordinadores' ? 'active' : ''}`}
+                    onClick={() => setAdminTab('coordinadores')}
+                  >
+                    Voceros y Orgs {pendingCoords.length > 0 && `(${pendingCoords.length} pend.)`}
                   </button>
                   <button
                     type="button"
@@ -852,21 +882,120 @@ export default function CmsPortalModal() {
                     className={`cms-admin-tab ${adminTab === 'pagina' ? 'active' : ''}`}
                     onClick={() => setAdminTab('pagina')}
                   >
-                    Control de la Web
+                    Control de la Web y Clave
                   </button>
                 </div>
 
-                {/* ADMIN TAB 1: COORDINADORES & ORGS */}
+                {/* ADMIN TAB 1: ACTIVIDADES POR APROBAR Y PUBLICADAS */}
+                {adminTab === 'actividades' && (
+                  <div className="cms-admin-tab-body">
+                    {pendingActivities.length > 0 && (
+                      <div className="cms-panel-card urgent-queue">
+                        <h3>Actividades de Voceros Esperando tu Aprobación ({pendingActivities.length})</h3>
+                        <div className="cms-items-stack">
+                          {pendingActivities.map((act) => (
+                            <div key={act.id} className="cms-manage-row">
+                              <div className="cms-manage-main">
+                                <div className="cms-row-badges">
+                                  <span className="cms-status-pill pendiente">Requiere tu aprobación</span>
+                                  <span className="story-tab-badge">{act.topic}</span>
+                                </div>
+                                <strong>{act.title}</strong>
+                                <small>
+                                  Vocero/Org: <strong>{act.coordinatorName}</strong> ({act.orgName}) • 📅 {act.date} • 📍 {act.location}
+                                </small>
+                                <small>{act.description}</small>
+                              </div>
+                              <div className="cms-manage-actions">
+                                <button
+                                  type="button"
+                                  className="btn btn-primary btn-sm"
+                                  onClick={() => updateActivityStatus(act.id, 'aprobada')}
+                                >
+                                  ✓ Aprobar y Publicar
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => updateActivityStatus(act.id, 'rechazada')}
+                                >
+                                  Rechazar
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="cms-panel-card">
+                      <h3>Actividades Publicadas y Otras ({publishedActivities.length + otherActivities.length})</h3>
+                      <div className="cms-items-stack">
+                        {[...publishedActivities, ...otherActivities].map((act) => {
+                          const count = activitySignups.filter((s) => s.activityId === act.id).length;
+                          return (
+                            <div key={act.id} className="cms-manage-row">
+                              <div className="cms-manage-main">
+                                <div className="cms-row-badges">
+                                  <span className={`cms-status-pill ${act.status}`}>
+                                    {statusLabel(act.status)}
+                                  </span>
+                                  {act.featured && (
+                                    <span className="citizen-story-badge">★ Destacada</span>
+                                  )}
+                                </div>
+                                <strong>{act.title}</strong>
+                                <small>
+                                  {act.orgName} ({act.coordinatorName}) • {act.date} • 👥 {count}/{act.slots} ciudadanos sumados
+                                </small>
+                              </div>
+                              <div className="cms-manage-actions">
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm"
+                                  onClick={() => toggleActivityFeatured(act.id)}
+                                >
+                                  {act.featured ? 'Quitar ★' : 'Destacar ★'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm"
+                                  onClick={() =>
+                                    updateActivityStatus(
+                                      act.id,
+                                      act.status === 'aprobada' ? 'pausada' : 'aprobada'
+                                    )
+                                  }
+                                >
+                                  {act.status === 'aprobada' ? 'Ocultar / Pausar' : 'Aprobar'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm story-delete-citizen-btn"
+                                  onClick={() => deleteActivity(act.id)}
+                                >
+                                  Eliminar
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* ADMIN TAB 2: VOCEROS / COORDINADORES & ORGS */}
                 {adminTab === 'coordinadores' && (
                   <div className="cms-admin-tab-body">
                     {pendingCoords.length > 0 && (
                       <div className="cms-panel-card urgent-queue">
-                        <h3>Solicitudes de Coordinadores por Aceptar ({pendingCoords.length})</h3>
+                        <h3>Solicitudes de Voceros / Coordinadores por Aceptar ({pendingCoords.length})</h3>
                         <div className="cms-items-stack">
                           {pendingCoords.map((c) => (
                             <div key={c.id} className="cms-manage-row">
                               <div className="cms-manage-main">
-                                <span className="cms-status-pill pendiente">Pendiente de revisión</span>
+                                <span className="cms-status-pill pendiente">Pendiente de tu aceptación</span>
                                 <strong>{c.name} — {c.orgName}</strong>
                                 <small>
                                   {c.province} • {c.email} • {c.phone}
@@ -878,7 +1007,7 @@ export default function CmsPortalModal() {
                                   className="btn btn-primary btn-sm"
                                   onClick={() => updateCoordinatorStatus(c.id, 'aprobado')}
                                 >
-                                  ✓ Aceptar Coordinador
+                                  ✓ Aceptar Vocero
                                 </button>
                                 <button
                                   type="button"
@@ -895,14 +1024,14 @@ export default function CmsPortalModal() {
                     )}
 
                     <div className="cms-panel-card">
-                      <h3>Coordinadores Aprobados y Otros ({approvedCoords.length + otherCoords.length})</h3>
+                      <h3>Voceros / Coordinadores Aprobados y Otros ({approvedCoords.length + otherCoords.length})</h3>
                       <div className="cms-items-stack">
                         {[...approvedCoords, ...otherCoords].map((c) => (
                           <div key={c.id} className="cms-manage-row">
                             <div className="cms-manage-main">
                               <span className={`cms-status-pill ${c.status}`}>{statusLabel(c.status)}</span>
                               <strong>{c.name} — {c.orgName}</strong>
-                              <small>{c.province} • {c.email} • Clave: <code>{c.accessCode}</code></small>
+                              <small>{c.province} • {c.email}</small>
                             </div>
                             <div className="cms-manage-actions">
                               {c.status !== 'aprobado' ? (
@@ -972,64 +1101,6 @@ export default function CmsPortalModal() {
                   </div>
                 )}
 
-                {/* ADMIN TAB 2: ACTIVIDADES */}
-                {adminTab === 'actividades' && (
-                  <div className="cms-panel-card">
-                    <h3>Moderación de Actividades Solidarias ({activities.length})</h3>
-                    <div className="cms-items-stack">
-                      {activities.map((act) => {
-                        const count = activitySignups.filter((s) => s.activityId === act.id).length;
-                        return (
-                          <div key={act.id} className="cms-manage-row">
-                            <div className="cms-manage-main">
-                              <div className="cms-row-badges">
-                                <span className={`cms-status-pill ${act.status}`}>
-                                  {statusLabel(act.status)}
-                                </span>
-                                {act.featured && (
-                                  <span className="citizen-story-badge">★ Destacada</span>
-                                )}
-                              </div>
-                              <strong>{act.title}</strong>
-                              <small>
-                                {act.orgName} • {act.date} • 👥 {count}/{act.slots} ciudadanos sumados
-                              </small>
-                            </div>
-                            <div className="cms-manage-actions">
-                              <button
-                                type="button"
-                                className="btn btn-outline btn-sm"
-                                onClick={() => toggleActivityFeatured(act.id)}
-                              >
-                                {act.featured ? 'Quitar ★' : 'Destacar ★'}
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-outline btn-sm"
-                                onClick={() =>
-                                  updateActivityStatus(
-                                    act.id,
-                                    act.status === 'aprobada' ? 'pausada' : 'aprobada'
-                                  )
-                                }
-                              >
-                                {act.status === 'aprobada' ? 'Pausar' : 'Aprobar'}
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-sm story-delete-citizen-btn"
-                                onClick={() => deleteActivity(act.id)}
-                              >
-                                Eliminar
-                              </button>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
                 {/* ADMIN TAB 3: HISTORIAS & PROPUESTAS */}
                 {adminTab === 'contenidos' && (
                   <div className="cms-admin-tab-body">
@@ -1089,7 +1160,7 @@ export default function CmsPortalModal() {
                   </div>
                 )}
 
-                {/* ADMIN TAB 4: CONTROL GLOBAL DE LA PÁGINA */}
+                {/* ADMIN TAB 4: CONTROL DE LA WEB Y CLAVE PRIVADA */}
                 {adminTab === 'pagina' && (
                   <div className="cms-admin-tab-body">
                     <div className="cms-panel-card">
@@ -1161,6 +1232,43 @@ export default function CmsPortalModal() {
                         </button>
                       </div>
                     </div>
+
+                    <div className="cms-panel-card">
+                      <h3>Cambiar Clave Privada de Administradora</h3>
+                      {secretMsg && <p className="cms-card-hint">{secretMsg}</p>}
+                      <form onSubmit={handleChangeAdminSecret} className="form-grid-two">
+                        <div className="form-group">
+                          <label>Clave actual</label>
+                          <input
+                            type="password"
+                            className="form-control"
+                            value={secretForm.current}
+                            onChange={(e) =>
+                              setSecretForm((p) => ({ ...p, current: e.target.value }))
+                            }
+                            required
+                          />
+                        </div>
+                        <div className="form-group">
+                          <label>Nueva clave privada</label>
+                          <input
+                            type="password"
+                            className="form-control"
+                            placeholder="Mínimo 6 caracteres"
+                            value={secretForm.next}
+                            onChange={(e) =>
+                              setSecretForm((p) => ({ ...p, next: e.target.value }))
+                            }
+                            required
+                          />
+                        </div>
+                        <div className="form-group full-width">
+                          <button type="submit" className="btn btn-primary btn-sm">
+                            Actualizar Clave Privada
+                          </button>
+                        </div>
+                      </form>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1171,13 +1279,24 @@ export default function CmsPortalModal() {
         {/* Footer */}
         <div className="story-window-footer">
           <div className="story-window-switchers">
-            {cmsSession.role !== 'guest' && (
+            {cmsSession.role === 'guest' ? (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  setAuthError('');
+                  setAuthMode(authMode === 'admin' ? 'coordinator' : 'admin');
+                }}
+              >
+                {authMode === 'admin' ? '← Portal de Voceros' : '🔒 Acceso Creadora / Admin'}
+              </button>
+            ) : (
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
                 onClick={logoutCms}
               >
-                Cerrar sesión ({cmsSession.role === 'admin' ? 'Admin' : 'Coordinador'})
+                Cerrar sesión ({cmsSession.role === 'admin' ? 'Administradora' : 'Vocero/a'})
               </button>
             )}
           </div>

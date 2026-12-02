@@ -108,16 +108,16 @@ export default function Header() {
                 className="nav-cms-btn"
                 onClick={() => {
                   setMenuOpen(false);
-                  openCmsPortal('portal');
+                  openCmsPortal(cmsSession.role === 'admin' ? 'admin' : 'coordinator');
                 }}
               >
                 <IconShield size={16} />
                 <span>
                   {cmsSession.role === 'admin'
-                    ? 'CMS · Admin Activo'
+                    ? 'Panel Administradora (Activo)'
                     : cmsSession.role === 'coordinator'
-                    ? 'CMS · Coordinador'
-                    : 'CMS Roles (Coordinador / Admin)'}
+                    ? 'Mi Panel de Vocero / Org'
+                    : 'Portal Voceros / Coordinadores'}
                 </span>
               </button>
             </li>

@@ -1,7 +1,9 @@
 import React from 'react';
+import { useCms } from '../context/CmsContext';
 import { IconScale, IconPhone, IconShield, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Footer() {
+  const { openCmsPortal } = useCms();
   return (
     <footer className="site-footer">
       <div className="container footer-content-summarized">
@@ -56,6 +58,14 @@ export default function Footer() {
             <span className="footer-tag-clean">Región Loreto</span>
             <span className="footer-tag-clean">Pueblos Originarios</span>
             <span className="footer-tag-clean">Derechos de la Niñez</span>
+            <button
+              type="button"
+              className="footer-admin-access-btn"
+              onClick={() => openCmsPortal('admin')}
+              title="Acceso exclusivo para la Administradora y Creadora del sitio"
+            >
+              🔒 Admin Web
+            </button>
           </div>
         </div>
       </div>

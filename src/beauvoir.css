@@ -2648,3 +2648,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+.footer-admin-access-btn {
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  color: inherit;
+  opacity: 0.72;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-admin-access-btn:hover {
+  opacity: 1;
+  border-color: var(--bv-turquoise);
+  color: var(--bv-turquoise);
+}

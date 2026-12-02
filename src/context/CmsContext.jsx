@@ -12,6 +12,7 @@ const KEYS = {
   proposals: 'amazonia_cms_proposals',
   siteConfig: 'amazonia_cms_site_config',
   session: 'amazonia_cms_session',
+  adminSecret: 'amazonia_cms_admin_secret',
 };
 
 const safeLoad = (key, fallback) => {
@@ -173,6 +174,26 @@ const INITIAL_ACTIVITIES = [
     featured: false,
     createdAt: '2026-12-01',
   },
+  {
+    id: 'act-5',
+    title: 'Asamblea Juvenil de Vigilancia de Albergues en Alto Amazonas',
+    topic: 'Violencia Escolar y Protección Infantil',
+    description:
+      'Propuesta enviada por voceros juveniles para conformar comités de vigilancia ciudadana junto a padres de familia y rondas.',
+    date: '2026-12-26',
+    time: '04:00 PM',
+    location: 'Yurimaguas, Alto Amazonas',
+    modality: 'Presencial abierto a vecinos',
+    slots: 45,
+    imageKey: 'escuela',
+    orgId: 'org-1',
+    orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
+    coordinatorId: 'coord-1',
+    coordinatorName: 'Katsun Antunish',
+    status: 'pendiente',
+    featured: false,
+    createdAt: '2026-12-02',
+  },
 ];
 
 const INITIAL_SIGNUPS = [
@@ -268,8 +289,12 @@ export function CmsProvider({ children }) {
     safeLoad(KEYS.session, { role: 'guest', coordinatorId: null })
   );
 
+  const [adminSecret, setAdminSecret] = useState(() =>
+    safeLoad(KEYS.adminSecret, ADMIN_ACCESS_CODE)
+  );
+
   const [cmsModalOpen, setCmsModalOpen] = useState(false);
-  const [cmsModalTab, setCmsModalTab] = useState('portal'); // 'portal' | 'login'
+  const [cmsModalTab, setCmsModalTab] = useState('coordinator'); // 'coordinator' | 'admin'
 
   // Sync persistence
   useEffect(() => safeSave(KEYS.orgs, organizations), [organizations]);
@@ -280,13 +305,14 @@ export function CmsProvider({ children }) {
   useEffect(() => safeSave(KEYS.proposals, proposals), [proposals]);
   useEffect(() => safeSave(KEYS.siteConfig, siteConfig), [siteConfig]);
   useEffect(() => safeSave(KEYS.session, cmsSession), [cmsSession]);
+  useEffect(() => safeSave(KEYS.adminSecret, adminSecret), [adminSecret]);
 
   const activeCoordinator = useMemo(
     () => coordinators.find((c) => c.id === cmsSession.coordinatorId) || null,
     [coordinators, cmsSession.coordinatorId]
   );
 
-  const openCmsPortal = (initialTab = 'portal') => {
+  const openCmsPortal = (initialTab = 'coordinator') => {
     setCmsModalTab(initialTab);
     setCmsModalOpen(true);
   };
@@ -295,10 +321,21 @@ export function CmsProvider({ children }) {
 
   // Auth actions
   const loginAsAdmin = (code) => {
-    if (code.trim() !== ADMIN_ACCESS_CODE) {
-      return { ok: false, error: 'Clave de administrador incorrecta.' };
+    if (code.trim() !== adminSecret) {
+      return { ok: false, error: 'Clave privada de Administradora incorrecta.' };
     }
     setCmsSession({ role: 'admin', coordinatorId: null });
+    return { ok: true };
+  };
+
+  const updateAdminSecret = (currentCode, nextCode) => {
+    if (currentCode.trim() !== adminSecret) {
+      return { ok: false, error: 'La clave actual no coincide.' };
+    }
+    if (nextCode.trim().length < 6) {
+      return { ok: false, error: 'La nueva clave debe tener al menos 6 caracteres.' };
+    }
+    setAdminSecret(nextCode.trim());
     return { ok: true };
   };
 
@@ -446,16 +483,18 @@ export function CmsProvider({ children }) {
     );
   };
 
-  // Coordinator / Admin: create & manage solidarity activities
+  // Coordinator creates solidarity activity -> waits for Admin approval unless created directly by Admin
   const createActivity = (activityData, coordinatorOverride = null) => {
     const coord = coordinatorOverride || activeCoordinator;
-    if (!coord && cmsSession.role !== 'admin') {
-      return { ok: false, error: 'Debes iniciar sesión como coordinador aprobado o admin.' };
+    const isAdminCreating = cmsSession.role === 'admin' && !coordinatorOverride;
+
+    if (!coord && !isAdminCreating) {
+      return { ok: false, error: 'Debes iniciar sesión como vocero/coordinador aprobado o administradora.' };
     }
-    if (coord && coord.status !== 'aprobado' && cmsSession.role !== 'admin') {
+    if (coord && coord.status !== 'aprobado' && !isAdminCreating) {
       return {
         ok: false,
-        error: 'Tu cuenta de coordinador aún espera aprobación del Administrador.',
+        error: 'Tu cuenta de vocero/coordinador aún espera aceptación de la Administradora.',
       };
     }
 
@@ -471,11 +510,11 @@ export function CmsProvider({ children }) {
       slots: Math.max(5, parseInt(activityData.slots, 10) || 25),
       imageKey: activityData.imageKey || 'belen',
       orgId: coord?.orgId || 'admin-red',
-      orgName: coord?.orgName || 'Coordinación General Red Amazonía',
+      orgName: coord?.orgName || 'Administración General Amazonía',
       coordinatorId: coord?.id || 'admin',
-      coordinatorName: coord?.name || 'Administrador General',
-      status: 'aprobada',
-      featured: Boolean(activityData.featured),
+      coordinatorName: coord?.name || 'Administradora General',
+      status: isAdminCreating ? 'aprobada' : 'pendiente',
+      featured: Boolean(isAdminCreating && activityData.featured),
       createdAt: new Date().toISOString().slice(0, 10),
     };
 
@@ -603,6 +642,7 @@ export function CmsProvider({ children }) {
     openCmsPortal,
     closeCmsPortal,
     loginAsAdmin,
+    updateAdminSecret,
     loginAsCoordinator,
     quickLoginCoordinator,
     logoutCms,

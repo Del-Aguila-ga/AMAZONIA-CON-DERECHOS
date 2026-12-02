@@ -137,16 +137,15 @@ export default function YouthRegistry() {
             <div>
               <strong>¡Registro completado con éxito!</strong>
               <p>
-                Tu colectivo quedó registrado y tu cuenta de <strong>Coordinador(a)</strong> espera aceptación del Administrador
-                para publicar actividades solidarias.
+                Tu colectivo quedó registrado y tu cuenta de <strong>Vocero/Coordinador(a)</strong> espera aceptación de la <strong>Administradora de la web</strong> para poder enviar actividades solidarias.
               </p>
             </div>
             <button
               type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => openCmsPortal('portal')}
+              onClick={() => openCmsPortal('coordinator')}
             >
-              Abrir Panel CMS
+              Abrir Portal Voceros
             </button>
           </div>
         )}
@@ -177,9 +176,9 @@ export default function YouthRegistry() {
           <button
             type="button"
             className="reg-tab-btn"
-            onClick={() => openCmsPortal('portal')}
+            onClick={() => openCmsPortal('coordinator')}
           >
-            <IconShield size={18} /> Publicar Actividad (CMS)
+            <IconShield size={18} /> Portal Voceros (Enviar Actividad)
           </button>
         </div>
 
