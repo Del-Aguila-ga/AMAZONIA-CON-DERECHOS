@@ -1,8 +1,16 @@
-import React, { useState } from 'react';
-import { IconShieldAlert, IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
+import React, { useState, useEffect } from 'react';
+import { IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <header className="site-header">
@@ -24,10 +32,10 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main navigation with ONLY 4 BUTTONS */}
+      {/* Main navigation */}
       <nav className="main-nav">
         <div className="container nav-content">
-          <a href="#inicio" className="brand-logo">
+          <a href="#inicio" className="brand-logo" onClick={() => setMenuOpen(false)}>
             <span className="logo-badge">
               <IconScale size={24} />
             </span>
@@ -37,33 +45,44 @@ export default function Header() {
             </div>
           </a>
 
-          {/* Mobile hamburger */}
-          <button 
-            type="button" 
-            className="mobile-toggle"
+          {/* Animated Hamburger -> X Toggle */}
+          <button
+            type="button"
+            className={`mobile-toggle ${menuOpen ? 'is-open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={menuOpen}
           >
             <span className="hamburger-line"></span>
             <span className="hamburger-line"></span>
             <span className="hamburger-line"></span>
           </button>
 
-          {/* Navigation links - STRICTLY 4 BUTTONS */}
+          {/* Smooth Backdrop Overlay for Mobile Menu */}
+          <div
+            className={`mobile-nav-backdrop ${menuOpen ? 'is-open' : ''}`}
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Navigation links */}
           <ul className={`nav-menu ${menuOpen ? 'is-open' : ''}`}>
             <li>
               <a href="#pobreza" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
-                Pobreza Multidimensional
+                <span className="nav-item-index">01</span>
+                <span>Pobreza Multidimensional</span>
               </a>
             </li>
             <li>
               <a href="#derechos" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
-                Derechos
+                <span className="nav-item-index">02</span>
+                <span>Derechos</span>
               </a>
             </li>
             <li>
               <a href="#ayuda" className="nav-btn-link nav-btn-urgent" onClick={() => setMenuOpen(false)}>
-                Ayuda Urgente
+                <span className="nav-item-index">03</span>
+                <span>Ayuda Urgente</span>
               </a>
             </li>
             <li>

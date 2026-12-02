@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PROPOSALS_DATA } from '../data/platformData';
+import CardCarousel from './CardCarousel';
 import { IconThumbsUp, IconCheckCircle2, IconSparkles, IconChevronRight } from './Icons';
 
 export default function ProposalsSection() {
@@ -56,8 +57,8 @@ export default function ProposalsSection() {
           </p>
         </div>
 
-        {/* Proposals Grid */}
-        <div className="proposals-cards-grid">
+        {/* Proposals Carousel */}
+        <CardCarousel itemCount={proposals.length} ariaLabel="Propuestas para una Amazonía con Derechos">
           {proposals.map((prop) => {
             const hasSupported = !!supportedMap[prop.id];
 
@@ -106,7 +107,7 @@ export default function ProposalsSection() {
               </div>
             );
           })}
-        </div>
+        </CardCarousel>
 
         {/* Add Citizen Proposal Interactive Box */}
         <div className="add-proposal-container">

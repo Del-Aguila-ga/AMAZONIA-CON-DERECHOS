@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { HELP_DIRECTORIES } from '../data/platformData';
+import CardCarousel from './CardCarousel';
 import { 
   IconPhone, 
   IconMapPin, 
@@ -51,8 +52,8 @@ export default function HelpCenter() {
           </p>
         </div>
 
-        {/* Quick Emergency Highlights Banner */}
-        <div className="emergency-hotlines-banner">
+        {/* Quick Emergency Highlights Carousel */}
+        <CardCarousel itemCount={3} ariaLabel="Líneas urgentes 24/7" compact>
           <div className="hotline-card hotline-100">
             <div className="hotline-icon">
               <IconPhone size={28} />
@@ -94,7 +95,7 @@ export default function HelpCenter() {
               Llamar 0800
             </a>
           </div>
-        </div>
+        </CardCarousel>
 
         {/* Search & Filter Toolbar */}
         <div className="help-search-bar">
@@ -123,15 +124,15 @@ export default function HelpCenter() {
           </div>
         </div>
 
-        {/* Channels Grid */}
-        <div className="help-cards-grid">
-          {filteredChannels.length === 0 ? (
-            <div className="no-help-results">
-              <IconAlertCircle size={32} />
-              <p>No se encontraron instituciones con los términos seleccionados.</p>
-            </div>
-          ) : (
-            filteredChannels.map((item) => (
+        {/* Channels Carousel */}
+        {filteredChannels.length === 0 ? (
+          <div className="no-help-results">
+            <IconAlertCircle size={32} />
+            <p>No se encontraron instituciones con los términos seleccionados.</p>
+          </div>
+        ) : (
+          <CardCarousel key={filterType + searchTerm} itemCount={filteredChannels.length} ariaLabel="Directorio de canales de ayuda">
+            {filteredChannels.map((item) => (
               <div key={item.id} className="help-channel-card">
                 <div className="channel-card-top" style={{ borderTopColor: item.color }}>
                   <div className="channel-type-badge" style={{ backgroundColor: `${item.color}15`, color: item.color }}>
@@ -178,9 +179,9 @@ export default function HelpCenter() {
                   )}
                 </div>
               </div>
-            ))
-          )}
-        </div>
+            ))}
+          </CardCarousel>
+        )}
 
         {/* Important Legal notice */}
         <div className="help-confidentiality-notice">

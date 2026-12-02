@@ -1285,3 +1285,402 @@
     font-size: 0.68rem;
   }
 }
+
+/* ===================================================
+   CARRUSEL UNIVERSAL PARA CARDS REPETITIVOS (AHORRA ESPACIO)
+   =================================================== */
+.card-carousel-shell {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.carousel-controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.carousel-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bv-turquoise);
+  letter-spacing: 0.06em;
+}
+
+.beauvoir-light .carousel-counter {
+  color: var(--bv-turquoise-deep);
+}
+
+.carousel-nav-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bv-turquoise);
+  background: transparent;
+  color: var(--bv-turquoise);
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.beauvoir-light .carousel-arrow-btn {
+  border-color: var(--bv-turquoise-deep);
+  color: var(--bv-turquoise-deep);
+}
+
+.carousel-arrow-btn:hover:not(:disabled) {
+  background: var(--bv-turquoise);
+  color: #050505;
+  transform: scale(1.06);
+}
+
+.carousel-arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.card-carousel-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bv-turquoise) transparent;
+}
+
+.card-carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+.card-carousel-track::-webkit-scrollbar-track {
+  background: rgba(128, 128, 128, 0.14);
+  border-radius: 9999px;
+}
+.card-carousel-track::-webkit-scrollbar-thumb {
+  background: var(--bv-turquoise);
+  border-radius: 9999px;
+}
+
+.card-carousel-track > * {
+  flex: 0 0 365px;
+  scroll-snap-align: start;
+}
+
+.card-carousel-shell.is-compact .card-carousel-track > * {
+  flex: 0 0 295px;
+}
+
+@media (max-width: 768px) {
+  .card-carousel-track > *,
+  .card-carousel-shell.is-compact .card-carousel-track > * {
+    flex: 0 0 84vw;
+  }
+}
+
+.carousel-dots-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.carousel-dot-pill {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(128, 128, 128, 0.4);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel-dot-pill.active {
+  width: 26px;
+  background: var(--bv-turquoise);
+}
+
+/* ===================================================
+   HISTORIAS FLOTANTES Y VENTANA PANTALLA COMPLETA
+   =================================================== */
+.floating-story-card {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.beauvoir-dark .floating-story-card {
+  background: var(--bv-surface-dark) !important;
+  border: 1px solid var(--bv-border-dark) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.beauvoir-light .floating-story-card {
+  background: #ffffff !important;
+  border: 1px solid #d4d4d8 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08) !important;
+}
+
+.floating-story-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--bv-turquoise) !important;
+  box-shadow: 0 18px 40px rgba(73, 197, 182, 0.2) !important;
+}
+
+.floating-story-media {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.floating-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.floating-story-card:hover .floating-story-media img {
+  transform: scale(1.06);
+}
+
+.floating-story-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #080808;
+  color: var(--bv-turquoise);
+  border: 1px solid var(--bv-turquoise);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.floating-story-open-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(8, 8, 8, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 9999px;
+}
+
+.floating-story-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.floating-story-excerpt {
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+.floating-story-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+}
+
+.floating-story-cta {
+  color: var(--bv-turquoise);
+  font-weight: 800;
+}
+
+.beauvoir-light .floating-story-cta {
+  color: var(--bv-turquoise-deep);
+}
+
+/* Fullscreen Floating Story Window */
+.story-fullscreen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: storyBackdropFade 0.22s ease-out;
+}
+
+@keyframes storyBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.story-fullscreen-window {
+  width: 100%;
+  max-width: 960px;
+  max-height: 92dvh;
+  background: #0d0d0d;
+  border: 1.5px solid var(--bv-turquoise);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+  animation: storyWindowOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.beauvoir-light .story-fullscreen-window {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+@keyframes storyWindowOpen {
+  from { opacity: 0; transform: scale(0.94) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.story-window-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+  flex-shrink: 0;
+}
+
+.story-window-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.story-window-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bv-turquoise);
+  color: #050505;
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.story-window-close-btn:hover {
+  transform: scale(1.05);
+  background: #73dad0;
+}
+
+.story-window-scroll-body {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.story-window-hero-img {
+  position: relative;
+  height: 280px;
+}
+
+.story-window-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-window-hero-img .hud-coord-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 18px;
+}
+
+.story-window-content {
+  padding: 26px 28px;
+}
+
+.story-window-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.story-window-switchers,
+.story-window-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .story-fullscreen-backdrop {
+    padding: 0;
+  }
+
+  .story-fullscreen-window {
+    max-width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .story-window-hero-img {
+    height: 200px;
+  }
+
+  .story-window-content {
+    padding: 18px 16px;
+  }
+
+  .story-window-footer {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .story-window-switchers,
+  .story-window-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

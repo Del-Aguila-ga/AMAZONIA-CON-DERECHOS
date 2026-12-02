@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { IconAlertCircle, IconDroplets, IconHeartPulse, IconShield } from './Icons';
+import CardCarousel from './CardCarousel';
 import { MULTIDIMENSIONAL_POVERTY } from '../data/platformData';
 import realBelenPalafitos from '../assets/real-belen-palafitos.jpg';
 import realFloatingBelen from '../assets/real/real-floating-belen.jpg';
@@ -76,8 +77,8 @@ export default function Hero() {
         </h1>
 
         <p className="hero-description">
-          Más del <strong>81% de las cuencas rurales de Loreto</strong> carecen de agua segura, salud y protección. 
-          El caso de <strong>Condorcanqui y la frontera con Datem del Marañón</strong> expone el abandono estatal sobre 
+          Más del <strong>81% de las cuencas rurales de Loreto</strong> carecen de agua segura, salud y protección.
+          El caso de <strong>Condorcanqui y la frontera con Datem del Marañón</strong> expone el abandono estatal sobre
           niñas y escolares <strong>Awajún y Wampís</strong>.
         </p>
 
@@ -133,9 +134,9 @@ export default function Hero() {
               transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             }}
           >
-            <img 
-              src={scene.img} 
-              alt={scene.captionText} 
+            <img
+              src={scene.img}
+              alt={scene.captionText}
               className="hero-loreto-image"
               loading="eager"
             />
@@ -158,8 +159,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Key Alarm Metrics Grid with Reliable Sources */}
-        <div className="hero-metrics-grid">
+        {/* Key Alarm Metrics Carousel with Reliable Sources */}
+        <CardCarousel itemCount={4} ariaLabel="Cifras críticas de Loreto" compact>
           <div className="metric-card">
             <div className="metric-header">
               <span className="metric-icon red"><IconAlertCircle size={22} /></span>
@@ -219,7 +220,7 @@ export default function Hero() {
               📋 <strong>Fuente:</strong> INEI - Encuesta Demográfica (ENDES)
             </div>
           </div>
-        </div>
+        </CardCarousel>
       </div>
     </section>
   );

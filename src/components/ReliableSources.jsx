@@ -1,5 +1,6 @@
 import React from 'react';
 import { IconScale, IconCheckCircle2, IconExternalLink, IconBookOpen } from './Icons';
+import CardCarousel from './CardCarousel';
 import { OFFICIAL_SOURCES } from '../data/platformData';
 
 export default function ReliableSources() {
@@ -87,8 +88,8 @@ export default function ReliableSources() {
           </p>
         </div>
 
-        {/* Sources Cards Grid */}
-        <div className="sources-official-grid">
+        {/* Sources Cards Carousel */}
+        <CardCarousel itemCount={sourcesList.length} ariaLabel="Fuentes oficiales confiables">
           {sourcesList.map((source, index) => (
             <div key={index} className="source-official-card">
               <div className="source-card-header" style={{ borderLeftColor: source.color }}>
@@ -120,7 +121,7 @@ export default function ReliableSources() {
               </div>
             </div>
           ))}
-        </div>
+        </CardCarousel>
 
         {/* Institutional Guarantee Banner */}
         <div className="sources-guarantee-banner">

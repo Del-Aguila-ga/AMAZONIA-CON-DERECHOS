@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CONDORCANQUI_CASE } from '../data/platformData';
+import CardCarousel from './CardCarousel';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
 import { 
   IconAlertCircle, 
@@ -49,8 +50,8 @@ export default function CondorcanquiCase() {
           </div>
         </div>
 
-        {/* Big numbers summary */}
-        <div className="condorcanqui-metrics-row">
+        {/* Big numbers summary carousel */}
+        <CardCarousel itemCount={CONDORCANQUI_CASE.keyMetrics.length} ariaLabel="Métricas del caso Condorcanqui" compact>
           {CONDORCANQUI_CASE.keyMetrics.map((metric, i) => (
             <div key={i} className="case-metric-box">
               <span className="case-metric-number">{metric.value}</span>
@@ -60,7 +61,7 @@ export default function CondorcanquiCase() {
               )}
             </div>
           ))}
-        </div>
+        </CardCarousel>
 
         {/* Narrative & Timeline Grid */}
         <div className="case-content-grid">

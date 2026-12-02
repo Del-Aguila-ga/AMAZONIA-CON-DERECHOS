@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { INITIAL_YOUTH_ORGS } from '../data/platformData';
+import CardCarousel from './CardCarousel';
 import imgJuventud from '../assets/real-awajun-wampis.jpg';
 import { 
   IconUsers, 
@@ -241,23 +242,23 @@ export default function YouthRegistry() {
               </div>
             </div>
 
-            {/* Organizations Grid */}
-            <div className="orgs-cards-grid">
-              {filteredOrgs.length === 0 ? (
-                <div className="no-orgs-found">
-                  <IconUsers size={40} />
-                  <h3>No se encontraron iniciativas con estos filtros</h3>
-                  <p>¿Perteneces a un colectivo en esta zona de Loreto? Sé el primero en registrarlo.</p>
-                  <button 
-                    type="button" 
-                    className="btn btn-primary"
-                    onClick={() => setActiveTab('registro')}
-                  >
-                    Inscribir Colectivo Ahora
-                  </button>
-                </div>
-              ) : (
-                filteredOrgs.map((org) => (
+            {/* Organizations Carousel */}
+            {filteredOrgs.length === 0 ? (
+              <div className="no-orgs-found">
+                <IconUsers size={40} />
+                <h3>No se encontraron iniciativas con estos filtros</h3>
+                <p>¿Perteneces a un colectivo en esta zona de Loreto? Sé el primero en registrarlo.</p>
+                <button 
+                  type="button" 
+                  className="btn btn-primary"
+                  onClick={() => setActiveTab('registro')}
+                >
+                  Inscribir Colectivo Ahora
+                </button>
+              </div>
+            ) : (
+              <CardCarousel key={searchTerm + selectedProvinceFilter + selectedFocusFilter} itemCount={filteredOrgs.length} ariaLabel="Directorio de organizaciones juveniles">
+                {filteredOrgs.map((org) => (
                   <div key={org.id} className="org-card">
                     <div className="org-card-top">
                       <div className="org-type-badge">
@@ -307,9 +308,9 @@ export default function YouthRegistry() {
                       </a>
                     </div>
                   </div>
-                ))
-              )}
-            </div>
+                ))}
+              </CardCarousel>
+            )}
           </div>
         )}
 
