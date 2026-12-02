@@ -177,7 +177,7 @@
   background: #ffffff;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 768px) {
   .beauvoir-dark .nav-menu {
     background: #0c0c0c;
     border-bottom: 2px solid var(--bv-turquoise);
