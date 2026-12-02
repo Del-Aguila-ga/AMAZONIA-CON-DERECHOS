@@ -173,15 +173,18 @@
   background: rgba(73, 197, 182, 0.1);
 }
 
+.beauvoir-dark .mobile-toggle {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
 .beauvoir-dark .hamburger-line {
   background: #ffffff;
 }
 
-@media (max-width: 768px) {
-  .beauvoir-dark .nav-menu {
-    background: #0c0c0c;
-    border-bottom: 2px solid var(--bv-turquoise);
-  }
+.beauvoir-dark .nav-menu {
+  background: #0c0c0c;
+  border: 1.5px solid var(--bv-turquoise);
 }
 
 /* Cards Dark Mode */

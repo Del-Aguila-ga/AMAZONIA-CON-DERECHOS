@@ -46,7 +46,7 @@ export default function Header() {
             </div>
           </a>
 
-          {/* Animated Hamburger -> X Toggle */}
+          {/* Animated Hamburger -> X Toggle Button (Desktop Web & Mobile) */}
           <button
             type="button"
             className={`mobile-toggle ${menuOpen ? 'is-open' : ''}`}
@@ -54,9 +54,12 @@ export default function Header() {
             aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
             aria-expanded={menuOpen}
           >
-            <span className="hamburger-line"></span>
-            <span className="hamburger-line"></span>
-            <span className="hamburger-line"></span>
+            <span className="hamburger-box" aria-hidden="true">
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+            </span>
+            <span className="menu-toggle-label">{menuOpen ? 'Cerrar' : 'Menú'}</span>
           </button>
 
           {/* Smooth Backdrop Overlay for Mobile Menu */}
