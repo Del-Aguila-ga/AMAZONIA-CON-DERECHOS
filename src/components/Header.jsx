@@ -14,19 +14,20 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      {/* Top emergency ribbon */}
+      {/* Top emergency ribbon (ultra-compact on mobile) */}
       <div className="emergency-ribbon">
         <div className="container ribbon-content">
           <div className="ribbon-alert">
-            <IconAlertCircle size={16} />
-            <span>Región Loreto • ¿En situación de violencia o emergencia médica?</span>
+            <IconAlertCircle size={14} />
+            <span className="ribbon-text-full">Región Loreto • ¿En situación de violencia o emergencia médica?</span>
+            <span className="ribbon-text-short">Auxilio 24/7:</span>
           </div>
           <div className="ribbon-links">
             <a href="tel:100" className="ribbon-btn urgent">
-              <IconPhone size={14} /> Línea 100 (Violencia)
+              <IconPhone size={13} /> <span>Línea 100</span> <span className="ribbon-btn-sub">(Violencia)</span>
             </a>
             <a href="tel:113" className="ribbon-btn health">
-              <IconPhone size={14} /> Línea 113 (VIH / Salud)
+              <IconPhone size={13} /> <span>Línea 113</span> <span className="ribbon-btn-sub">(VIH / Salud)</span>
             </a>
           </div>
         </div>

@@ -36,6 +36,10 @@
   font-weight: 600;
 }
 
+.ribbon-text-short {
+  display: none;
+}
+
 .ribbon-links {
   display: flex;
   align-items: center;
@@ -4224,44 +4228,60 @@
     font-weight: 450;
   }
 
-  /* Header móvil compacto (no ocupa media pantalla al hacer scroll) */
+  /* Header móvil ultra-compacto en una sola línea (ahorra espacio vertical) */
   .emergency-ribbon {
-    font-size: 0.76rem;
-    padding: 6px 0;
+    font-size: 0.72rem;
+    padding: 4px 0;
   }
 
   .ribbon-content {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .ribbon-alert {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    justify-content: center;
-    text-align: center;
+    justify-content: flex-start;
+    white-space: nowrap;
+    gap: 5px;
+  }
+
+  .ribbon-text-full {
+    display: none;
+  }
+
+  .ribbon-text-short {
+    display: inline;
   }
 
   .ribbon-links {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .ribbon-btn {
     text-align: center;
     justify-content: center;
-    padding: 6px 8px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    min-height: 36px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 750;
+    min-height: 26px;
     white-space: nowrap;
   }
 
+  .ribbon-btn-sub {
+    display: none;
+  }
+
   .main-nav {
-    padding: 10px 0;
+    padding: 8px 0;
   }
 
   .nav-content {
