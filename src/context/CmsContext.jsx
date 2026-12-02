@@ -1,0 +1,640 @@
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import { INITIAL_YOUTH_ORGS, PROPOSALS_DATA } from '../data/platformData';
+
+const CmsContext = createContext(null);
+
+const KEYS = {
+  orgs: 'amazonia_loretana_youth_orgs',
+  coordinators: 'amazonia_cms_coordinators',
+  activities: 'amazonia_cms_activities',
+  signups: 'amazonia_cms_signups',
+  stories: 'amazonia_loretana_citizen_stories',
+  proposals: 'amazonia_cms_proposals',
+  siteConfig: 'amazonia_cms_site_config',
+  session: 'amazonia_cms_session',
+};
+
+const safeLoad = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const safeSave = (key, value) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    console.error(e);
+  }
+};
+
+export const PROBLEM_TOPICS = [
+  'Violencia Escolar y Protección Infantil',
+  'Salud Intercultural y Prevención VIH/TARV',
+  'Agua Segura y Saneamiento Fluvial',
+  'Asesoría Legal y Línea 100',
+  'Educación Bilingüe y Residencias Seguras',
+];
+
+const INITIAL_COORDINATORS = [
+  {
+    id: 'coord-1',
+    name: 'Katsun Antunish',
+    email: 'rejia.loreto@gmail.com',
+    phone: '+51 965 412 890',
+    orgId: 'org-1',
+    orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
+    province: 'Datem del Marañón (San Lorenzo)',
+    accessCode: 'loreto2026',
+    status: 'aprobado',
+    createdAt: '2026-11-10',
+  },
+  {
+    id: 'coord-2',
+    name: 'Camila Rengifo Pinedo',
+    email: 'loreto.derechos@unap.edu.pe',
+    phone: '+51 965 890 124',
+    orgId: 'org-3',
+    orgName: 'Voluntariado Universitario Loreto con Derechos',
+    province: 'Maynas (Iquitos)',
+    accessCode: 'loreto2026',
+    status: 'aprobado',
+    createdAt: '2026-11-12',
+  },
+  {
+    id: 'coord-3',
+    name: 'Marcos Curitima',
+    email: 'guardianes.maranon@gmail.com',
+    phone: '+51 978 123 456',
+    orgId: 'org-4',
+    orgName: 'Guardianes de la Cuenca del Marañón',
+    province: 'Loreto (Nauta)',
+    accessCode: 'loreto2026',
+    status: 'aprobado',
+    createdAt: '2026-11-15',
+  },
+  {
+    id: 'coord-4',
+    name: 'Rosa Mashian (Solicitud)',
+    email: 'alianza.cenepa@gmail.com',
+    phone: '+51 948 310 211',
+    orgId: 'org-pending-demo',
+    orgName: 'Juventud Unida del Alto Cenepa',
+    province: 'Condorcanqui (El Cenepa / Nieva)',
+    accessCode: 'loreto2026',
+    status: 'pendiente',
+    createdAt: '2026-12-01',
+  },
+];
+
+const INITIAL_ACTIVITIES = [
+  {
+    id: 'act-1',
+    title: 'Jornada Comunitaria de Agua Segura y Filtros Caseros en Belén',
+    topic: 'Agua Segura y Saneamiento Fluvial',
+    description:
+      'Armado y entrega gratuita de filtros bioarena y charlas de prevención de parasitosis infantil para familias de palafitos en la Zona Baja de Belén. Abierto a vecinos, estudiantes y ciudadanos sin pertenecer a un voluntariado.',
+    date: '2026-12-12',
+    time: '08:30 AM',
+    location: 'Embarcadero Zona Baja de Belén, Iquitos (Maynas)',
+    modality: 'Presencial en comunidad',
+    slots: 35,
+    imageKey: 'belen',
+    orgId: 'org-4',
+    orgName: 'Guardianes de la Cuenca del Marañón',
+    coordinatorId: 'coord-3',
+    coordinatorName: 'Marcos Curitima',
+    status: 'aprobada',
+    featured: true,
+    createdAt: '2026-11-28',
+  },
+  {
+    id: 'act-2',
+    title: 'Feria Itinerante: Rutas de Denuncia Línea 100 y Protección Escolar',
+    topic: 'Violencia Escolar y Protección Infantil',
+    description:
+      'Difusión de folletos bilingües (Awajún, Kukama y Castellano), orientación psicológica inicial y mapeo de albergues seguros junto a madres y estudiantes.',
+    date: '2026-12-15',
+    time: '09:00 AM',
+    location: 'Plaza de Armas de San Lorenzo, Datem del Marañón',
+    modality: 'Presencial intercultural',
+    slots: 40,
+    imageKey: 'escuela',
+    orgId: 'org-1',
+    orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
+    coordinatorId: 'coord-1',
+    coordinatorName: 'Katsun Antunish',
+    status: 'aprobada',
+    featured: true,
+    createdAt: '2026-11-29',
+  },
+  {
+    id: 'act-3',
+    title: 'Brigada Solidaria de Orientación VIH/TARV y Consultorio Legal UNAP',
+    topic: 'Salud Intercultural y Prevención VIH/TARV',
+    description:
+      'Acompañamiento ciudadano para pruebas rápidas confidenciales, información sobre tratamiento TARV gratuito (Línea 113) y redacción de quejas ante Defensoría del Pueblo por desabastecimiento.',
+    date: '2026-12-19',
+    time: '03:00 PM',
+    location: 'Malecón de Nauta / Embarcadero Río Marañón',
+    modality: 'Brigada fluvial abierta',
+    slots: 30,
+    imageKey: 'posta',
+    orgId: 'org-3',
+    orgName: 'Voluntariado Universitario Loreto con Derechos',
+    coordinatorId: 'coord-2',
+    coordinatorName: 'Camila Rengifo Pinedo',
+    status: 'aprobada',
+    featured: false,
+    createdAt: '2026-11-30',
+  },
+  {
+    id: 'act-4',
+    title: 'Colecta Solidaria de Kits Escolares y Útiles de Higiene para Cuencas',
+    topic: 'Educación Bilingüe y Residencias Seguras',
+    description:
+      'Acopio ciudadano en Iquitos y despacho en lancha hacia escuelas secundarias rurales del río Tigre y Alto Marañón. Cualquier persona puede sumarse donando 1 hora de empaque o materiales.',
+    date: '2026-12-22',
+    time: '10:00 AM',
+    location: 'Centro Cívico / Plaza 28 de Julio, Iquitos',
+    modality: 'Acopio ciudadano abierto',
+    slots: 50,
+    imageKey: 'lancha',
+    orgId: 'org-3',
+    orgName: 'Voluntariado Universitario Loreto con Derechos',
+    coordinatorId: 'coord-2',
+    coordinatorName: 'Camila Rengifo Pinedo',
+    status: 'aprobada',
+    featured: false,
+    createdAt: '2026-12-01',
+  },
+];
+
+const INITIAL_SIGNUPS = [
+  {
+    id: 'sup-1',
+    activityId: 'act-1',
+    fullName: 'Lucía Paredes Ríos',
+    contact: '965 201 445',
+    district: 'Punchana, Maynas',
+    note: 'No pertenezco a ningún colectivo pero quiero apoyar repartiendo filtros.',
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'sup-2',
+    activityId: 'act-1',
+    fullName: 'Jhonatan Tamani',
+    contact: 'jtamani@gmail.com',
+    district: 'Belén, Iquitos',
+    note: 'Disponible desde las 8 AM con bote pequeño.',
+    createdAt: '2026-12-01',
+  },
+  {
+    id: 'sup-3',
+    activityId: 'act-2',
+    fullName: 'Elena Shajian',
+    contact: '942 889 102',
+    district: 'San Lorenzo',
+    note: 'Puedo apoyar traduciendo material al awajún.',
+    createdAt: '2026-12-01',
+  },
+];
+
+export const DEFAULT_SITE_CONFIG = {
+  announcementEnabled: false,
+  announcementText:
+    'Convocatoria Abierta Loreto: organizaciones juveniles publican brigadas solidarias para toda la ciudadanía.',
+  heroBadge: 'OBSERVATORIO DOCUMENTAL • REGIÓN LORETO, PERÚ',
+  visibleSections: {
+    galeria: true,
+    pobreza: true,
+    fuentes: true,
+    condorcanqui: true,
+    derechos: true,
+    mapa: true,
+    historias: true,
+    ayuda: true,
+    propuestas: true,
+    actividades: true,
+    voluntariado: true,
+  },
+};
+
+export const ADMIN_ACCESS_CODE = 'admin-loreto-2026';
+
+export function CmsProvider({ children }) {
+  const [organizations, setOrganizations] = useState(() => {
+    const loaded = safeLoad(KEYS.orgs, INITIAL_YOUTH_ORGS);
+    return Array.isArray(loaded)
+      ? loaded.map((o) => ({ status: 'aprobado', ...o }))
+      : INITIAL_YOUTH_ORGS.map((o) => ({ ...o, status: 'aprobado' }));
+  });
+
+  const [coordinators, setCoordinators] = useState(() =>
+    safeLoad(KEYS.coordinators, INITIAL_COORDINATORS)
+  );
+  const [activities, setActivities] = useState(() =>
+    safeLoad(KEYS.activities, INITIAL_ACTIVITIES)
+  );
+  const [activitySignups, setActivitySignups] = useState(() =>
+    safeLoad(KEYS.signups, INITIAL_SIGNUPS)
+  );
+  const [citizenStories, setCitizenStories] = useState(() => {
+    const loaded = safeLoad(KEYS.stories, []);
+    return Array.isArray(loaded) ? loaded : [];
+  });
+  const [proposals, setProposals] = useState(() => {
+    const loaded = safeLoad(KEYS.proposals, PROPOSALS_DATA);
+    return Array.isArray(loaded) && loaded.length > 0 ? loaded : PROPOSALS_DATA;
+  });
+  const [siteConfig, setSiteConfig] = useState(() => {
+    const loaded = safeLoad(KEYS.siteConfig, DEFAULT_SITE_CONFIG);
+    return {
+      ...DEFAULT_SITE_CONFIG,
+      ...loaded,
+      visibleSections: {
+        ...DEFAULT_SITE_CONFIG.visibleSections,
+        ...(loaded?.visibleSections || {}),
+      },
+    };
+  });
+
+  const [cmsSession, setCmsSession] = useState(() =>
+    safeLoad(KEYS.session, { role: 'guest', coordinatorId: null })
+  );
+
+  const [cmsModalOpen, setCmsModalOpen] = useState(false);
+  const [cmsModalTab, setCmsModalTab] = useState('portal'); // 'portal' | 'login'
+
+  // Sync persistence
+  useEffect(() => safeSave(KEYS.orgs, organizations), [organizations]);
+  useEffect(() => safeSave(KEYS.coordinators, coordinators), [coordinators]);
+  useEffect(() => safeSave(KEYS.activities, activities), [activities]);
+  useEffect(() => safeSave(KEYS.signups, activitySignups), [activitySignups]);
+  useEffect(() => safeSave(KEYS.stories, citizenStories), [citizenStories]);
+  useEffect(() => safeSave(KEYS.proposals, proposals), [proposals]);
+  useEffect(() => safeSave(KEYS.siteConfig, siteConfig), [siteConfig]);
+  useEffect(() => safeSave(KEYS.session, cmsSession), [cmsSession]);
+
+  const activeCoordinator = useMemo(
+    () => coordinators.find((c) => c.id === cmsSession.coordinatorId) || null,
+    [coordinators, cmsSession.coordinatorId]
+  );
+
+  const openCmsPortal = (initialTab = 'portal') => {
+    setCmsModalTab(initialTab);
+    setCmsModalOpen(true);
+  };
+
+  const closeCmsPortal = () => setCmsModalOpen(false);
+
+  // Auth actions
+  const loginAsAdmin = (code) => {
+    if (code.trim() !== ADMIN_ACCESS_CODE) {
+      return { ok: false, error: 'Clave de administrador incorrecta.' };
+    }
+    setCmsSession({ role: 'admin', coordinatorId: null });
+    return { ok: true };
+  };
+
+  const loginAsCoordinator = (email, accessCode) => {
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanCode = accessCode.trim();
+    const match = coordinators.find(
+      (c) => c.email.toLowerCase() === cleanEmail && c.accessCode === cleanCode
+    );
+    if (!match) {
+      return {
+        ok: false,
+        error: 'No encontramos un coordinador con ese correo y clave de acceso.',
+      };
+    }
+    setCmsSession({ role: 'coordinator', coordinatorId: match.id });
+    return { ok: true, coordinator: match };
+  };
+
+  const quickLoginCoordinator = (coordinatorId) => {
+    const exists = coordinators.find((c) => c.id === coordinatorId);
+    if (!exists) return;
+    setCmsSession({ role: 'coordinator', coordinatorId });
+  };
+
+  const logoutCms = () => {
+    setCmsSession({ role: 'guest', coordinatorId: null });
+  };
+
+  // Register Youth Org + automatically create coordinator account (pending admin review)
+  const registerOrganizationWithCoordinator = (orgPayload, accessCode = 'loreto2026') => {
+    const orgId = `org-${Date.now()}`;
+    const newOrg = {
+      id: orgId,
+      name: orgPayload.name,
+      type: orgPayload.type,
+      leader: orgPayload.leader,
+      email: orgPayload.email,
+      phone: orgPayload.phone || '+51 900 000 000',
+      province: orgPayload.province,
+      focusArea: orgPayload.focusArea,
+      membersCount: parseInt(orgPayload.membersCount, 10) || 1,
+      description:
+        orgPayload.description ||
+        'Comprometidos con la sensibilización y defensa de los derechos humanos en Loreto.',
+      verified: false,
+      status: 'pendiente',
+      badges: ['Defensoría Juvenil Loreto', 'En Revisión Admin'],
+    };
+
+    const coordId = `coord-${Date.now()}`;
+    const newCoordinator = {
+      id: coordId,
+      name: orgPayload.leader,
+      email: orgPayload.email,
+      phone: orgPayload.phone || '+51 900 000 000',
+      orgId,
+      orgName: orgPayload.name,
+      province: orgPayload.province,
+      accessCode: accessCode.trim() || 'loreto2026',
+      status: 'pendiente',
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+
+    setOrganizations((prev) => [newOrg, ...prev]);
+    setCoordinators((prev) => [newCoordinator, ...prev]);
+    return { org: newOrg, coordinator: newCoordinator };
+  };
+
+  // Coordinator application directly from CMS Portal
+  const applyAsCoordinator = (payload) => {
+    const cleanEmail = payload.email.trim().toLowerCase();
+    if (coordinators.some((c) => c.email.toLowerCase() === cleanEmail)) {
+      return { ok: false, error: 'Ya existe una solicitud o cuenta registrada con ese correo.' };
+    }
+    const result = registerOrganizationWithCoordinator(
+      {
+        name: payload.orgName.trim(),
+        type: payload.type || 'Organización Juvenil Loretana',
+        leader: payload.name.trim(),
+        email: payload.email.trim(),
+        phone: payload.phone.trim(),
+        province: payload.province,
+        focusArea: payload.focusArea || 'Sensibilización en Derechos Humanos y Ley 30364',
+        membersCount: payload.membersCount || 10,
+        description: payload.description?.trim() || '',
+      },
+      payload.accessCode
+    );
+    setCmsSession({ role: 'coordinator', coordinatorId: result.coordinator.id });
+    return { ok: true, ...result };
+  };
+
+  // Admin: approve/reject/suspend coordinators & linked orgs
+  const updateCoordinatorStatus = (coordinatorId, nextStatus) => {
+    const target = coordinators.find((c) => c.id === coordinatorId);
+    setCoordinators((prev) =>
+      prev.map((c) => (c.id === coordinatorId ? { ...c, status: nextStatus } : c))
+    );
+    if (target?.orgId) {
+      setOrganizations((prev) =>
+        prev.map((o) =>
+          o.id === target.orgId
+            ? {
+                ...o,
+                status: nextStatus === 'aprobado' ? 'aprobado' : nextStatus,
+                verified: nextStatus === 'aprobado',
+                badges:
+                  nextStatus === 'aprobado'
+                    ? ['Defensoría Juvenil Loreto', 'Aprobado CMS', 'Amazonía Loretana']
+                    : ['Revisión CMS'],
+              }
+            : o
+        )
+      );
+    }
+  };
+
+  const deleteCoordinator = (coordinatorId) => {
+    setCoordinators((prev) => prev.filter((c) => c.id !== coordinatorId));
+    if (cmsSession.coordinatorId === coordinatorId) {
+      setCmsSession({ role: 'guest', coordinatorId: null });
+    }
+  };
+
+  const deleteOrganization = (orgId) => {
+    setOrganizations((prev) => prev.filter((o) => o.id !== orgId));
+  };
+
+  const approveOrganizationDirect = (orgId) => {
+    setOrganizations((prev) =>
+      prev.map((o) =>
+        o.id === orgId
+          ? {
+              ...o,
+              status: 'aprobado',
+              verified: true,
+              badges: ['Defensoría Juvenil Loreto', 'Aprobado CMS', 'Amazonía Loretana'],
+            }
+          : o
+      )
+    );
+    setCoordinators((prev) =>
+      prev.map((c) => (c.orgId === orgId ? { ...c, status: 'aprobado' } : c))
+    );
+  };
+
+  // Coordinator / Admin: create & manage solidarity activities
+  const createActivity = (activityData, coordinatorOverride = null) => {
+    const coord = coordinatorOverride || activeCoordinator;
+    if (!coord && cmsSession.role !== 'admin') {
+      return { ok: false, error: 'Debes iniciar sesión como coordinador aprobado o admin.' };
+    }
+    if (coord && coord.status !== 'aprobado' && cmsSession.role !== 'admin') {
+      return {
+        ok: false,
+        error: 'Tu cuenta de coordinador aún espera aprobación del Administrador.',
+      };
+    }
+
+    const newActivity = {
+      id: `act-${Date.now()}`,
+      title: activityData.title.trim(),
+      topic: activityData.topic,
+      description: activityData.description.trim(),
+      date: activityData.date,
+      time: activityData.time || '09:00 AM',
+      location: activityData.location.trim(),
+      modality: activityData.modality || 'Presencial abierto',
+      slots: Math.max(5, parseInt(activityData.slots, 10) || 25),
+      imageKey: activityData.imageKey || 'belen',
+      orgId: coord?.orgId || 'admin-red',
+      orgName: coord?.orgName || 'Coordinación General Red Amazonía',
+      coordinatorId: coord?.id || 'admin',
+      coordinatorName: coord?.name || 'Administrador General',
+      status: 'aprobada',
+      featured: Boolean(activityData.featured),
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+
+    setActivities((prev) => [newActivity, ...prev]);
+    return { ok: true, activity: newActivity };
+  };
+
+  const updateActivityStatus = (activityId, status) => {
+    setActivities((prev) =>
+      prev.map((a) => (a.id === activityId ? { ...a, status } : a))
+    );
+  };
+
+  const toggleActivityFeatured = (activityId) => {
+    setActivities((prev) =>
+      prev.map((a) => (a.id === activityId ? { ...a, featured: !a.featured } : a))
+    );
+  };
+
+  const deleteActivity = (activityId) => {
+    setActivities((prev) => prev.filter((a) => a.id !== activityId));
+    setActivitySignups((prev) => prev.filter((s) => s.activityId !== activityId));
+  };
+
+  // Public Citizen (non-volunteer) joins a solidarity activity
+  const joinActivityAsCitizen = (activityId, participant) => {
+    const cleanName = participant.fullName.trim();
+    const cleanContact = participant.contact.trim();
+    if (!cleanName || !cleanContact) {
+      return { ok: false, error: 'Ingresa tu nombre y un teléfono o correo para coordinar.' };
+    }
+
+    const exists = activitySignups.some(
+      (s) =>
+        s.activityId === activityId &&
+        s.contact.trim().toLowerCase() === cleanContact.toLowerCase()
+    );
+    if (exists) {
+      return {
+        ok: false,
+        error: 'Este contacto ya figura inscrito en esta actividad solidaria.',
+      };
+    }
+
+    const newSignup = {
+      id: `sup-${Date.now()}`,
+      activityId,
+      fullName: cleanName,
+      contact: cleanContact,
+      district: participant.district?.trim() || 'Loreto',
+      note: participant.note?.trim() || 'Ciudadano/a independiente sumándose a la actividad',
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+
+    setActivitySignups((prev) => [newSignup, ...prev]);
+    return { ok: true, signup: newSignup };
+  };
+
+  const leaveActivitySignup = (signupId) => {
+    setActivitySignups((prev) => prev.filter((s) => s.id !== signupId));
+  };
+
+  // Citizen Stories CRUD (used by StoriesSection + Admin)
+  const addCitizenStory = (newStory) => {
+    setCitizenStories((prev) => [newStory, ...prev]);
+  };
+
+  const deleteCitizenStory = (storyId) => {
+    setCitizenStories((prev) => prev.filter((s) => s.id !== storyId));
+  };
+
+  // Proposals CRUD (used by ProposalsSection + Admin)
+  const addProposal = (newProp) => {
+    setProposals((prev) => [newProp, ...prev]);
+  };
+
+  const voteProposal = (propId) => {
+    setProposals((prev) =>
+      prev.map((p) => (p.id === propId ? { ...p, votes: p.votes + 1 } : p))
+    );
+  };
+
+  const deleteProposal = (propId) => {
+    setProposals((prev) => prev.filter((p) => p.id !== propId));
+  };
+
+  // Site Config updates (Admin)
+  const updateSiteConfig = (patch) => {
+    setSiteConfig((prev) => ({
+      ...prev,
+      ...patch,
+      visibleSections: {
+        ...prev.visibleSections,
+        ...(patch.visibleSections || {}),
+      },
+    }));
+  };
+
+  const toggleSectionVisibility = (sectionKey) => {
+    setSiteConfig((prev) => ({
+      ...prev,
+      visibleSections: {
+        ...prev.visibleSections,
+        [sectionKey]: !prev.visibleSections[sectionKey],
+      },
+    }));
+  };
+
+  const resetSiteConfig = () => {
+    setSiteConfig(DEFAULT_SITE_CONFIG);
+  };
+
+  const value = {
+    organizations,
+    coordinators,
+    activities,
+    activitySignups,
+    citizenStories,
+    proposals,
+    siteConfig,
+    cmsSession,
+    activeCoordinator,
+    cmsModalOpen,
+    cmsModalTab,
+    openCmsPortal,
+    closeCmsPortal,
+    loginAsAdmin,
+    loginAsCoordinator,
+    quickLoginCoordinator,
+    logoutCms,
+    registerOrganizationWithCoordinator,
+    applyAsCoordinator,
+    updateCoordinatorStatus,
+    deleteCoordinator,
+    deleteOrganization,
+    approveOrganizationDirect,
+    createActivity,
+    updateActivityStatus,
+    toggleActivityFeatured,
+    deleteActivity,
+    joinActivityAsCitizen,
+    leaveActivitySignup,
+    addCitizenStory,
+    deleteCitizenStory,
+    addProposal,
+    voteProposal,
+    deleteProposal,
+    updateSiteConfig,
+    toggleSectionVisibility,
+    resetSiteConfig,
+  };
+
+  return <CmsContext.Provider value={value}>{children}</CmsContext.Provider>;
+}
+
+export function useCms() {
+  const ctx = useContext(CmsContext);
+  if (!ctx) {
+    throw new Error('useCms debe usarse dentro de CmsProvider');
+  }
+  return ctx;
+}

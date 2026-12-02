@@ -274,6 +274,40 @@
 .nav-menu.is-open li:nth-child(2) { transition-delay: 0.08s; }
 .nav-menu.is-open li:nth-child(3) { transition-delay: 0.12s; }
 .nav-menu.is-open li:nth-child(4) { transition-delay: 0.16s; }
+.nav-menu.is-open li:nth-child(5) { transition-delay: 0.2s; }
+.nav-menu.is-open li:nth-child(6) { transition-delay: 0.24s; }
+
+.nav-cms-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1.5px solid #49c5b6;
+  background: rgba(73, 197, 182, 0.14);
+  color: #49c5b6;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.nav-cms-btn:hover {
+  background: #49c5b6;
+  color: #050505;
+}
+
+.beauvoir-light .nav-cms-btn {
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.beauvoir-light .nav-cms-btn:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
 
 .nav-item-index {
   display: inline-block;

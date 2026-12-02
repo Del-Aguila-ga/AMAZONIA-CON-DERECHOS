@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { INITIAL_YOUTH_ORGS } from '../data/platformData';
+import React, { useState } from 'react';
+import { useCms } from '../context/CmsContext';
 import CardCarousel from './CardCarousel';
 import imgJuventud from '../assets/real-awajun-wampis.jpg';
 import { 
@@ -17,18 +17,13 @@ import {
 } from './Icons';
 
 export default function YouthRegistry() {
+  const {
+    organizations,
+    registerOrganizationWithCoordinator,
+    openCmsPortal,
+  } = useCms();
+
   const [activeTab, setActiveTab] = useState('directorio'); // 'directorio' | 'registro' | 'carnet'
-  
-  // Load from localStorage or fallback to INITIAL_YOUTH_ORGS
-  const [organizations, setOrganizations] = useState(() => {
-    try {
-      const saved = localStorage.getItem('amazonia_loretana_youth_orgs');
-      if (saved) return JSON.parse(saved);
-    } catch (e) {
-      console.error(e);
-    }
-    return INITIAL_YOUTH_ORGS;
-  });
 
   // Filter & Search states
   const [searchTerm, setSearchTerm] = useState('');
@@ -45,20 +40,12 @@ export default function YouthRegistry() {
     province: 'Maynas (Iquitos)',
     focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
     membersCount: 15,
+    accessCode: 'loreto2026',
     description: '',
   });
 
-  const [lastRegistered, setLastRegistered] = useState(INITIAL_YOUTH_ORGS[2] || INITIAL_YOUTH_ORGS[0]);
+  const [lastRegistered, setLastRegistered] = useState(organizations[2] || organizations[0]);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
-
-  // Sync with localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem('amazonia_loretana_youth_orgs', JSON.stringify(organizations));
-    } catch (e) {
-      console.error(e);
-    }
-  }, [organizations]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -69,23 +56,12 @@ export default function YouthRegistry() {
     e.preventDefault();
     if (!formData.name.trim() || !formData.leader.trim()) return;
 
-    const newOrg = {
-      id: `org-${Date.now()}`,
-      name: formData.name,
-      type: formData.type,
-      leader: formData.leader,
-      email: formData.email,
-      phone: formData.phone || '+51 900 000 000',
-      province: formData.province,
-      focusArea: formData.focusArea,
-      membersCount: parseInt(formData.membersCount, 10) || 1,
-      description: formData.description || 'Comprometidos con la sensibilización y defensa de los derechos de la persona en comunidades de Loreto.',
-      verified: true,
-      badges: ['Defensoría Juvenil Loreto', 'Sensibilización DDHH', 'Amazonía Loretana']
-    };
+    const { org } = registerOrganizationWithCoordinator(
+      formData,
+      formData.accessCode || 'loreto2026'
+    );
 
-    setOrganizations([newOrg, ...organizations]);
-    setLastRegistered(newOrg);
+    setLastRegistered(org);
     setShowSuccessToast(true);
     setActiveTab('carnet'); // Switch to credential view to show the result
 
@@ -99,10 +75,11 @@ export default function YouthRegistry() {
       province: 'Maynas (Iquitos)',
       focusArea: 'Sensibilización en Derechos Humanos y Ley 30364',
       membersCount: 15,
+      accessCode: 'loreto2026',
       description: '',
     });
 
-    setTimeout(() => setShowSuccessToast(false), 5000);
+    setTimeout(() => setShowSuccessToast(false), 6000);
   };
 
   // Filtered orgs
@@ -159,8 +136,18 @@ export default function YouthRegistry() {
             <IconCheckCircle2 size={24} className="text-green" />
             <div>
               <strong>¡Registro completado con éxito!</strong>
-              <p>Tu colectivo ha sido incorporado al Directorio Activo de Loreto y se ha generado tu Credencial Digital de Defensor/a.</p>
+              <p>
+                Tu colectivo quedó registrado y tu cuenta de <strong>Coordinador(a)</strong> espera aceptación del Administrador
+                para publicar actividades solidarias.
+              </p>
             </div>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => openCmsPortal('portal')}
+            >
+              Abrir Panel CMS
+            </button>
           </div>
         )}
 
@@ -186,6 +173,13 @@ export default function YouthRegistry() {
             onClick={() => setActiveTab('carnet')}
           >
             <IconAward size={18} /> Credencial Digital Loretana
+          </button>
+          <button
+            type="button"
+            className="reg-tab-btn"
+            onClick={() => openCmsPortal('portal')}
+          >
+            <IconShield size={18} /> Publicar Actividad (CMS)
           </button>
         </div>
 
@@ -264,8 +258,8 @@ export default function YouthRegistry() {
                       <div className="org-type-badge">
                         {org.type}
                       </div>
-                      <span className="org-verified-tag">
-                        <IconCheckCircle2 size={14} /> Verificado
+                      <span className={`org-verified-tag ${org.verified ? '' : 'is-pending'}`}>
+                        <IconCheckCircle2 size={14} /> {org.verified ? 'Verificado' : 'Pendiente Admin'}
                       </span>
                     </div>
 
@@ -466,6 +460,20 @@ export default function YouthRegistry() {
                       value={formData.membersCount}
                       onChange={handleInputChange}
                       className="form-control"
+                    />
+                  </div>
+
+                  {/* Clave de Coordinador para CMS */}
+                  <div className="form-group">
+                    <label>Clave de Coordinador para publicar actividades (CMS)</label>
+                    <input
+                      type="text"
+                      name="accessCode"
+                      placeholder="Ej. loreto2026"
+                      value={formData.accessCode}
+                      onChange={handleInputChange}
+                      className="form-control"
+                      required
                     />
                   </div>
                 </div>

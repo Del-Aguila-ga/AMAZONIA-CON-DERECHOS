@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { IconPhone, IconScale, IconUsers, IconAlertCircle } from './Icons';
+import { useCms } from '../context/CmsContext';
+import { IconPhone, IconScale, IconUsers, IconAlertCircle, IconShield } from './Icons';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { openCmsPortal, cmsSession } = useCms();
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -90,9 +92,34 @@ export default function Header() {
               </a>
             </li>
             <li>
+              <a href="#actividades" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
+                <span className="nav-item-index">04</span>
+                <span>Actividades Solidarias</span>
+              </a>
+            </li>
+            <li>
               <a href="#voluntariado" className="nav-cta" onClick={() => setMenuOpen(false)}>
                 <IconUsers size={16} /> Registro Voluntariado
               </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="nav-cms-btn"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openCmsPortal('portal');
+                }}
+              >
+                <IconShield size={16} />
+                <span>
+                  {cmsSession.role === 'admin'
+                    ? 'CMS · Admin Activo'
+                    : cmsSession.role === 'coordinator'
+                    ? 'CMS · Coordinador'
+                    : 'CMS Roles (Coordinador / Admin)'}
+                </span>
+              </button>
             </li>
           </ul>
         </div>

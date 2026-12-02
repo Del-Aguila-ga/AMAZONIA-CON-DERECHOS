@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { STORIES_DATA } from '../data/platformData';
+import { useCms } from '../context/CmsContext';
 import CardCarousel from './CardCarousel';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
 import imgPosta from '../assets/real/real-nauta-loreto.jpg';
@@ -84,18 +85,7 @@ const INITIAL_FORM = {
 };
 
 export default function StoriesSection() {
-  const [citizenStories, setCitizenStories] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : [];
-      }
-    } catch (e) {
-      console.error(e);
-    }
-    return [];
-  });
+  const { citizenStories, addCitizenStory, deleteCitizenStory } = useCms();
 
   const [openStoryId, setOpenStoryId] = useState(null);
   const [isComposerOpen, setIsComposerOpen] = useState(false);
@@ -114,14 +104,6 @@ export default function StoriesSection() {
     () => [...citizenStories, ...STORIES_DATA],
     [citizenStories]
   );
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(citizenStories));
-    } catch (e) {
-      console.error(e);
-    }
-  }, [citizenStories]);
 
   const activeStory = allStories.find((s) => s.id === openStoryId) || null;
   const activeIdx = allStories.findIndex((s) => s.id === openStoryId);
@@ -223,7 +205,7 @@ export default function StoriesSection() {
       isCitizenSubmission: true,
     };
 
-    setCitizenStories((prev) => [newStory, ...prev]);
+    addCitizenStory(newStory);
     setLightsCount((prev) => ({ ...prev, [newStory.id]: 1 }));
     setFormData(INITIAL_FORM);
     setFormError('');
@@ -234,7 +216,7 @@ export default function StoriesSection() {
   };
 
   const handleDeleteCitizenStory = (id) => {
-    setCitizenStories((prev) => prev.filter((item) => item.id !== id));
+    deleteCitizenStory(id);
     setOpenStoryId(null);
   };
 

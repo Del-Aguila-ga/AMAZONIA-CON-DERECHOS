@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { PROPOSALS_DATA } from '../data/platformData';
+import { useCms } from '../context/CmsContext';
 import CardCarousel from './CardCarousel';
 import { IconThumbsUp, IconCheckCircle2, IconSparkles, IconChevronRight } from './Icons';
 
 export default function ProposalsSection() {
-  const [proposals, setProposals] = useState(PROPOSALS_DATA);
+  const { proposals, addProposal, voteProposal } = useCms();
   const [supportedMap, setSupportedMap] = useState({});
   const [newProposalText, setNewProposalText] = useState('');
   const [newProposalAuthor, setNewProposalAuthor] = useState('');
@@ -12,14 +12,7 @@ export default function ProposalsSection() {
 
   const handleSupport = (id) => {
     if (supportedMap[id]) return; // already supported
-
-    setProposals(prev => prev.map(p => {
-      if (p.id === id) {
-        return { ...p, votes: p.votes + 1 };
-      }
-      return p;
-    }));
-
+    voteProposal(id);
     setSupportedMap(prev => ({ ...prev, [id]: true }));
   };
 
@@ -37,7 +30,7 @@ export default function ProposalsSection() {
       impact: `Aportada por: ${newProposalAuthor || 'Ciudadano/a Anónimo'}`
     };
 
-    setProposals([newObj, ...proposals]);
+    addProposal(newObj);
     setSupportedMap(prev => ({ ...prev, [newObj.id]: true }));
     setNewProposalText('');
     setNewProposalAuthor('');

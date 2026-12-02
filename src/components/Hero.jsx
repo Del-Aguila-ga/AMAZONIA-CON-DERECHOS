@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useCms } from '../context/CmsContext';
 import { IconAlertCircle, IconDroplets, IconHeartPulse, IconShield } from './Icons';
 import CardCarousel from './CardCarousel';
 import { MULTIDIMENSIONAL_POVERTY } from '../data/platformData';
@@ -49,6 +50,7 @@ const HERO_SCENES = [
 ];
 
 export default function Hero() {
+  const { siteConfig } = useCms();
   const [activeSceneIdx, setActiveSceneIdx] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
@@ -69,7 +71,7 @@ export default function Hero() {
       <div className="container hero-container">
         <div className="hero-badge">
           <span className="pulse-dot"></span>
-          OBSERVATORIO DOCUMENTAL • REGIÓN LORETO, PERÚ
+          {siteConfig.heroBadge || 'OBSERVATORIO DOCUMENTAL • REGIÓN LORETO, PERÚ'}
         </div>
 
         <h1 className="hero-title">
@@ -103,8 +105,11 @@ export default function Hero() {
             <a href="#condorcanqui" className="hero-shortcut-chip">
               05 · Condorcanqui
             </a>
+            <a href="#actividades" className="hero-shortcut-chip">
+              11 · Actividades Solidarias
+            </a>
             <a href="#voluntariado" className="hero-shortcut-chip">
-              11 · Voluntariado
+              12 · Voluntariado
             </a>
           </div>
         </div>
