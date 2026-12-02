@@ -1820,3 +1820,257 @@
     display: inline-flex;
   }
 }
+
+/* ===================================================
+   CITIZEN / WITNESS STORY COMPOSER & CTA BAR
+   =================================================== */
+.stories-share-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1.5px solid rgba(73, 197, 182, 0.45);
+  background: rgba(73, 197, 182, 0.08);
+}
+
+.beauvoir-light .stories-share-cta-bar {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.stories-share-cta-copy {
+  flex: 1;
+}
+
+.stories-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bv-turquoise);
+  margin-bottom: 6px;
+}
+
+.beauvoir-light .stories-share-pill {
+  color: var(--bv-turquoise-deep);
+}
+
+.stories-share-cta-copy h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.stories-share-cta-copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.stories-share-cta-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stories-publish-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background: rgba(73, 197, 182, 0.16);
+  border: 1px solid var(--bv-turquoise);
+  color: var(--bv-turquoise);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.beauvoir-light .stories-publish-toast {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.floating-story-card.is-citizen-story {
+  border-color: rgba(73, 197, 182, 0.65);
+}
+
+.citizen-story-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(73, 197, 182, 0.18);
+  color: var(--bv-turquoise);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.beauvoir-light .citizen-story-badge {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.story-delete-citizen-btn {
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #f87171;
+}
+
+.story-delete-citizen-btn:hover {
+  background: rgba(248, 113, 113, 0.15);
+}
+
+/* Composer Modal Layout */
+.story-composer-window {
+  max-width: 820px;
+}
+
+.story-composer-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.story-composer-intro {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 18px 0;
+  opacity: 0.88;
+}
+
+.story-form-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid #f87171;
+  color: #fecaca;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.beauvoir-light .story-form-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.witness-role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.witness-role-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.witness-role-pill:hover {
+  border-color: var(--bv-turquoise);
+}
+
+.witness-role-pill.active {
+  background: var(--bv-turquoise);
+  border-color: var(--bv-turquoise);
+  color: #050505;
+}
+
+.story-anon-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(73, 197, 182, 0.35);
+  background: rgba(73, 197, 182, 0.08);
+  font-size: 0.84rem;
+  margin: 14px 0 16px 0;
+  cursor: pointer;
+}
+
+.story-anon-toggle input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--bv-turquoise);
+  flex-shrink: 0;
+}
+
+.story-photo-picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.story-photo-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.story-photo-choice img {
+  width: 100%;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.story-photo-choice span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.story-photo-choice.active {
+  border-color: var(--bv-turquoise);
+  background: rgba(73, 197, 182, 0.14);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .stories-share-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .stories-share-cta-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .story-photo-picker {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
