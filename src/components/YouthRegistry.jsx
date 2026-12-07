@@ -46,11 +46,11 @@ export default function YouthRegistry() {
     customFocusArea: '',
     extraLines: [],
     membersCount: 15,
-    accessCode: 'loreto2026',
     legalDocType: LEGAL_DOCUMENT_TYPES[0],
-    legalDocNumber: '',
     legalDocFileName: '',
+    legalDocFileSizeKb: null,
     legalDocFileData: '',
+    legalDocFilterStatus: 'pendiente',
     description: '',
   });
   const [legalFileError, setLegalFileError] = useState('');
@@ -68,22 +68,58 @@ export default function YouthRegistry() {
     setLegalFileError('');
     const file = e.target.files?.[0];
     if (!file) {
-      setFormData((prev) => ({ ...prev, legalDocFileName: '', legalDocFileData: '' }));
+      setFormData((prev) => ({
+        ...prev,
+        legalDocFileName: '',
+        legalDocFileSizeKb: null,
+        legalDocFileData: '',
+        legalDocFilterStatus: 'pendiente',
+      }));
       return;
     }
+
+    const allowedTypes = [
+      'application/pdf',
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+    ];
+    const allowedExt = /\.(pdf|jpe?g|png|webp)$/i.test(file.name);
+    if (!allowedTypes.includes(file.type) && !allowedExt) {
+      setLegalFileError('Formato no válido. Solo se aceptan documentos en PDF, JPG, PNG o WEBP.');
+      e.target.value = '';
+      return;
+    }
+
+    const minBytes = 5 * 1024; // 5 KB minimum to avoid empty/corrupted files
     const maxBytes = 2 * 1024 * 1024; // 2 MB
+    if (file.size < minBytes) {
+      setLegalFileError('El archivo parece estar vacío o incompleto (mínimo 5 KB). Sube el documento legal legible.');
+      e.target.value = '';
+      return;
+    }
     if (file.size > maxBytes) {
       setLegalFileError('El archivo supera los 2 MB. Sube un PDF o imagen más liviana.');
       e.target.value = '';
-      setFormData((prev) => ({ ...prev, legalDocFileName: '', legalDocFileData: '' }));
+      setFormData((prev) => ({
+        ...prev,
+        legalDocFileName: '',
+        legalDocFileSizeKb: null,
+        legalDocFileData: '',
+        legalDocFilterStatus: 'pendiente',
+      }));
       return;
     }
+
+    const sizeKb = Math.max(1, Math.round(file.size / 1024));
     const reader = new FileReader();
     reader.onload = () => {
       setFormData((prev) => ({
         ...prev,
         legalDocFileName: file.name,
+        legalDocFileSizeKb: sizeKb,
         legalDocFileData: typeof reader.result === 'string' ? reader.result : '',
+        legalDocFilterStatus: 'pre_verificado',
       }));
     };
     reader.onerror = () => {
@@ -109,8 +145,8 @@ export default function YouthRegistry() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.leader.trim()) return;
-    if (!formData.legalDocNumber.trim() || !formData.legalDocFileName) {
-      setLegalFileError('Debes indicar el número y adjuntar el documento legal que respalda a tu organización o voluntariado.');
+    if (!formData.legalDocFileName || formData.legalDocFilterStatus !== 'pre_verificado') {
+      setLegalFileError('Debes adjuntar un documento legal válido (PDF o imagen) que supere el filtro de verificación.');
       return;
     }
 
@@ -119,17 +155,14 @@ export default function YouthRegistry() {
         ? formData.customFocusArea.trim() || 'Sensibilización Comunitaria Multidimensional'
         : formData.focusArea;
 
-    const { org } = registerOrganizationWithCoordinator(
-      {
-        ...formData,
-        focusArea: resolvedFocusArea,
-        description:
-          formData.extraLines.length > 0
-            ? `${formData.description.trim()} | Líneas complementarias: ${formData.extraLines.join(', ')}.`
-            : formData.description,
-      },
-      formData.accessCode || 'loreto2026'
-    );
+    const { org } = registerOrganizationWithCoordinator({
+      ...formData,
+      focusArea: resolvedFocusArea,
+      description:
+        formData.extraLines.length > 0
+          ? `${formData.description.trim()} | Líneas complementarias: ${formData.extraLines.join(', ')}.`
+          : formData.description,
+    });
 
     setLastRegistered(org);
     setShowSuccessToast(true);
@@ -147,11 +180,11 @@ export default function YouthRegistry() {
       customFocusArea: '',
       extraLines: [],
       membersCount: 15,
-      accessCode: 'loreto2026',
       legalDocType: LEGAL_DOCUMENT_TYPES[0],
-      legalDocNumber: '',
       legalDocFileName: '',
+      legalDocFileSizeKb: null,
       legalDocFileData: '',
+      legalDocFilterStatus: 'pendiente',
       description: '',
     });
     setLegalFileError('');
@@ -219,9 +252,9 @@ export default function YouthRegistry() {
           <div className="registry-success-toast">
             <IconCheckCircle2 size={24} className="text-green" />
             <div>
-              <strong>¡Inscripción de organización y coordinador enviada!</strong>
+              <strong>¡Inscripción y documento legal enviados a verificación!</strong>
               <p>
-                Tu colectivo quedó registrado en revisión. Cuando la <strong>Administradora apruebe tu cuenta de coordinador</strong>, podrás iniciar sesión desde el botón <strong>CMS / Intranet</strong> en el pie de página (Footer).
+                Tu documento legal superó el filtro preliminar. Cuando la <strong>Administradora valide el documento y apruebe tu cuenta</strong>, la página generará automáticamente tu clave de coordinador y la enviará a tu correo electrónico registrado.
               </p>
             </div>
           </div>
@@ -565,7 +598,7 @@ export default function YouthRegistry() {
                   </div>
 
                   {/* Número de miembros */}
-                  <div className="form-group">
+                  <div className="form-group full-width">
                     <label>Número Estimado de Voluntarios Activos</label>
                     <input 
                       type="number"
@@ -577,68 +610,39 @@ export default function YouthRegistry() {
                       className="form-control"
                     />
                   </div>
-
-                  {/* Clave de Coordinador para CMS */}
-                  <div className="form-group">
-                    <label>Clave de Coordinador para publicar actividades (CMS)</label>
-                    <input
-                      type="text"
-                      name="accessCode"
-                      placeholder="Ej. loreto2026"
-                      value={formData.accessCode}
-                      onChange={handleInputChange}
-                      className="form-control"
-                      required
-                    />
-                  </div>
                 </div>
 
-                {/* Documento Legal de Acreditación */}
+                {/* Documento Legal de Acreditación con Filtro */}
                 <div className="legal-doc-fieldset">
                   <div className="legal-doc-fieldset-head">
                     <IconShield size={18} />
                     <div>
                       <strong>Acreditación Legal de Organización o Voluntariado Confiable *</strong>
                       <p>
-                        Para proteger a la ciudadanía y a la niñez, la Administradora verificará este documento antes de aprobar tu cuenta de coordinador.
+                        Tu documento pasará por un filtro de verificación y validación de la Administradora. Una vez verificado, la plataforma generará y enviará automáticamente tu clave de coordinador al correo electrónico que registraste.
                       </p>
                     </div>
                   </div>
 
-                  <div className="form-grid-two">
-                    <div className="form-group">
-                      <label>Tipo de Documento Legal *</label>
-                      <select
-                        name="legalDocType"
-                        value={formData.legalDocType}
-                        onChange={handleInputChange}
-                        className="form-control"
-                        required
-                      >
-                        {LEGAL_DOCUMENT_TYPES.map((docType) => (
-                          <option key={docType} value={docType}>
-                            {docType}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="form-group">
-                      <label>N° de Partida, Resolución, RUC o Registro *</label>
-                      <input
-                        type="text"
-                        name="legalDocNumber"
-                        placeholder="Ej. Partida N° 11048291 / RUC 20601234567 / Res. N° 045-2026"
-                        value={formData.legalDocNumber}
-                        onChange={handleInputChange}
-                        className="form-control"
-                        required
-                      />
-                    </div>
+                  <div className="form-group full-width">
+                    <label>Tipo de Documento Legal *</label>
+                    <select
+                      name="legalDocType"
+                      value={formData.legalDocType}
+                      onChange={handleInputChange}
+                      className="form-control"
+                      required
+                    >
+                      {LEGAL_DOCUMENT_TYPES.map((docType) => (
+                        <option key={docType} value={docType}>
+                          {docType}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   <div className="form-group full-width">
-                    <label>Adjuntar Documento Legal (PDF, JPG o PNG — máx. 2 MB) *</label>
+                    <label>Adjuntar Documento Legal (PDF, JPG o PNG — entre 5 KB y 2 MB) *</label>
                     <input
                       ref={legalFileInputRef}
                       type="file"
@@ -649,7 +653,7 @@ export default function YouthRegistry() {
                     />
                     {formData.legalDocFileName && (
                       <div className="legal-file-chip">
-                        📄 Archivo cargado: <strong>{formData.legalDocFileName}</strong>
+                        ✓ Filtro preliminar superado: <strong>{formData.legalDocFileName}</strong> ({formData.legalDocFileSizeKb} KB)
                       </div>
                     )}
                     {legalFileError && (

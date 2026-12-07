@@ -17,6 +17,17 @@ const KEYS = {
   adminAccounts: 'amazonia_cms_admin_accounts',
 };
 
+const generateCoordinatorAccessCode = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let partA = '';
+  let partB = '';
+  for (let i = 0; i < 4; i += 1) {
+    partA += chars.charAt(Math.floor(Math.random() * chars.length));
+    partB += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return `LOR-${partA}-${partB}`;
+};
+
 const safeLoad = (key, fallback) => {
   try {
     const raw = localStorage.getItem(key);
@@ -508,18 +519,33 @@ export function CmsProvider({ children }) {
   const loginAsCoordinator = (email, accessCode) => {
     const cleanEmail = email.trim().toLowerCase();
     const cleanCode = accessCode.trim();
-    const match = coordinators.find(
-      (c) => c.email.toLowerCase() === cleanEmail && c.accessCode === cleanCode
+    const byEmail = coordinators.find(
+      (c) => c.email.toLowerCase() === cleanEmail
     );
-    if (!match) {
+    if (!byEmail) {
       return {
         ok: false,
-        error: 'Correo o clave de coordinador incorrectos.',
+        error: 'No existe un coordinador registrado con ese correo.',
       };
     }
-    setCmsSession({ role: 'coordinator', coordinatorId: match.id });
+    if (byEmail.status !== 'aprobado' || !byEmail.accessCode) {
+      return {
+        ok: false,
+        error:
+          byEmail.status === 'rechazado'
+            ? 'Tu solicitud fue desaprobada tras la revisión del documento legal.'
+            : 'Tu documento legal aún está en verificación. Recibirás tu clave por correo al ser aprobado.',
+      };
+    }
+    if (byEmail.accessCode !== cleanCode) {
+      return {
+        ok: false,
+        error: 'La clave de coordinador enviada a tu correo no coincide.',
+      };
+    }
+    setCmsSession({ role: 'coordinator', coordinatorId: byEmail.id });
     enterIntranet();
-    return { ok: true, coordinator: match };
+    return { ok: true, coordinator: byEmail };
   };
 
   const quickLoginCoordinator = (coordinatorId) => {
@@ -534,8 +560,8 @@ export function CmsProvider({ children }) {
     setViewMode('public');
   };
 
-  // Register Youth Org + automatically create coordinator account (pending admin review)
-  const registerOrganizationWithCoordinator = (orgPayload, accessCode = 'loreto2026') => {
+  // Register Youth Org + automatically create coordinator account (pending legal doc verification)
+  const registerOrganizationWithCoordinator = (orgPayload) => {
     const orgId = `org-${Date.now()}`;
     const newOrg = {
       id: orgId,
@@ -551,12 +577,13 @@ export function CmsProvider({ children }) {
         orgPayload.description ||
         'Comprometidos con la sensibilización y defensa de los derechos humanos en Loreto.',
       legalDocType: orgPayload.legalDocType || LEGAL_DOCUMENT_TYPES[0],
-      legalDocNumber: orgPayload.legalDocNumber || 'Por verificar',
       legalDocFileName: orgPayload.legalDocFileName || '',
+      legalDocFileSizeKb: orgPayload.legalDocFileSizeKb || null,
       legalDocFileData: orgPayload.legalDocFileData || null,
+      legalDocFilterStatus: orgPayload.legalDocFilterStatus || 'pre_verificado',
       verified: false,
       status: 'pendiente',
-      badges: ['Defensoría Juvenil Loreto', 'En Revisión Admin'],
+      badges: ['Defensoría Juvenil Loreto', 'En Filtro Legal'],
     };
 
     const coordId = `coord-${Date.now()}`;
@@ -570,10 +597,14 @@ export function CmsProvider({ children }) {
       province: orgPayload.province,
       focusArea: orgPayload.focusArea,
       legalDocType: orgPayload.legalDocType || LEGAL_DOCUMENT_TYPES[0],
-      legalDocNumber: orgPayload.legalDocNumber || 'Por verificar',
       legalDocFileName: orgPayload.legalDocFileName || '',
+      legalDocFileSizeKb: orgPayload.legalDocFileSizeKb || null,
       legalDocFileData: orgPayload.legalDocFileData || null,
-      accessCode: accessCode.trim() || 'loreto2026',
+      legalDocFilterStatus: orgPayload.legalDocFilterStatus || 'pre_verificado',
+      legalDocVerified: false,
+      accessCode: '',
+      emailDispatchStatus: 'pendiente',
+      emailDispatchedAt: null,
       status: 'pendiente',
       createdAt: new Date().toISOString().slice(0, 10),
     };
@@ -607,11 +638,38 @@ export function CmsProvider({ children }) {
     return { ok: true, ...result };
   };
 
-  // Admin: approve/reject/suspend coordinators & linked orgs
+  // Admin: verify legal doc, approve/reject coordinators & auto-generate/dispatch coordinator key
   const updateCoordinatorStatus = (coordinatorId, nextStatus) => {
     const target = coordinators.find((c) => c.id === coordinatorId);
+    if (!target) return null;
+
+    const generatedCode =
+      nextStatus === 'aprobado'
+        ? target.accessCode || generateCoordinatorAccessCode()
+        : target.accessCode || '';
+    const today = new Date().toISOString().slice(0, 10);
+
     setCoordinators((prev) =>
-      prev.map((c) => (c.id === coordinatorId ? { ...c, status: nextStatus } : c))
+      prev.map((c) =>
+        c.id === coordinatorId
+          ? {
+              ...c,
+              status: nextStatus,
+              accessCode: generatedCode,
+              legalDocVerified: nextStatus === 'aprobado',
+              legalDocFilterStatus:
+                nextStatus === 'aprobado'
+                  ? 'verificado_admin'
+                  : nextStatus === 'rechazado'
+                  ? 'rechazado'
+                  : 'pre_verificado',
+              emailDispatchStatus:
+                nextStatus === 'aprobado' ? 'enviado' : c.emailDispatchStatus || 'pendiente',
+              emailDispatchedAt:
+                nextStatus === 'aprobado' ? today : c.emailDispatchedAt || null,
+            }
+          : c
+      )
     );
     if (target?.orgId) {
       setOrganizations((prev) =>
@@ -621,15 +679,21 @@ export function CmsProvider({ children }) {
                 ...o,
                 status: nextStatus === 'aprobado' ? 'aprobado' : nextStatus,
                 verified: nextStatus === 'aprobado',
+                legalDocFilterStatus:
+                  nextStatus === 'aprobado' ? 'verificado_admin' : nextStatus,
                 badges:
                   nextStatus === 'aprobado'
-                    ? ['Defensoría Juvenil Loreto', 'Aprobado CMS', 'Amazonía Loretana']
+                    ? ['Defensoría Juvenil Loreto', 'Documento Legal Verificado', 'Aprobado CMS']
                     : ['Revisión CMS'],
               }
             : o
         )
       );
     }
+    return {
+      coordinator: { ...target, status: nextStatus, accessCode: generatedCode },
+      generatedCode,
+    };
   };
 
   const deleteCoordinator = (coordinatorId) => {

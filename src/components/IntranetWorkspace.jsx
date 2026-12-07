@@ -76,7 +76,6 @@ export default function IntranetWorkspace() {
     activeCoordinator,
     exitIntranet,
     logoutCms,
-    updateAdminSecret,
     createAdminAccount,
     toggleAdminAccountStatus,
     deleteAdminAccount,
@@ -104,9 +103,9 @@ export default function IntranetWorkspace() {
   // Coordinator active tab
   const [coordTab, setCoordTab] = useState('mensajes'); // 'mensajes' | 'actividades'
 
-  // Admin password change
-  const [secretForm, setSecretForm] = useState({ current: '', next: '' });
-  const [secretMsg, setSecretMsg] = useState('');
+  // Coordinator filter in Admin tab + key dispatch feedback
+  const [coordFilter, setCoordFilter] = useState('all'); // 'all' | 'pendiente' | 'aprobado' | 'rechazado'
+  const [coordDispatchNotice, setCoordDispatchNotice] = useState(null);
 
   // Create additional administrator accounts/passwords
   const [newAdminForm, setNewAdminForm] = useState({
@@ -161,7 +160,7 @@ export default function IntranetWorkspace() {
   const handleExportOrgsCsv = () => {
     exportToCsv(
       'organizaciones-coordinadores-loreto.csv',
-      ['Organización', 'Tipo', 'Coordinador', 'Correo', 'Teléfono', 'Provincia', 'Miembros', 'Tipo Documento Legal', 'N° Documento Legal', 'Archivo Legal', 'Estado'],
+      ['Organización', 'Tipo', 'Coordinador', 'Correo', 'Teléfono', 'Provincia', 'Miembros', 'Tipo Documento Legal', 'Archivo Legal', 'Estado'],
       organizations.map((o) => [
         o.name,
         o.type,
@@ -171,11 +170,36 @@ export default function IntranetWorkspace() {
         o.province,
         o.membersCount,
         o.legalDocType || 'Registrado',
-        o.legalDocNumber || '—',
         o.legalDocFileName || '—',
         o.verified ? 'Aprobada' : 'Pendiente / Desaprobada',
       ])
     );
+  };
+
+  const buildCoordinatorMailto = (coord, code) => {
+    const subject = encodeURIComponent(
+      `[Amazonía Loretana con Derechos] Tu clave de acceso como Coordinador(a) — ${coord.orgName}`
+    );
+    const body = encodeURIComponent(
+      `Hola ${coord.name},\n\n` +
+        `Tu documento legal de la organización "${coord.orgName}" ha sido verificado y aprobado por la Administradora de Amazonía Loretana con Derechos.\n\n` +
+        `Tus credenciales para ingresar a la Intranet CMS (desde el botón "Iniciar Sesión CMS / Intranet" en el pie de página) son:\n` +
+        `• Correo registrado: ${coord.email}\n` +
+        `• Clave de Coordinador: ${code}\n\n` +
+        `Desde la Intranet podrás publicar actividades solidarias y recibir los mensajes de voluntarios interesados.\n\n` +
+        `Atentamente,\nAdministración — Amazonía Loretana con Derechos`
+    );
+    return `mailto:${encodeURIComponent(coord.email)}?subject=${subject}&body=${body}`;
+  };
+
+  const handleVerifyAndApproveCoordinator = (coordId) => {
+    const result = updateCoordinatorStatus(coordId, 'aprobado');
+    if (result?.coordinator && result?.generatedCode) {
+      setCoordDispatchNotice({
+        coord: result.coordinator,
+        code: result.generatedCode,
+      });
+    }
   };
 
   const openLegalDocument = async (fileData, fileName) => {
@@ -231,18 +255,6 @@ export default function IntranetWorkspace() {
       description: '',
     });
     setTimeout(() => setCoordNotice(''), 6000);
-  };
-
-  const handleChangeAdminSecret = (e) => {
-    e.preventDefault();
-    const res = updateAdminSecret(secretForm.current, secretForm.next);
-    if (!res.ok) {
-      setSecretMsg(res.error);
-      return;
-    }
-    setSecretForm({ current: '', next: '' });
-    setSecretMsg('✓ Clave privada de Administradora actualizada.');
-    setTimeout(() => setSecretMsg(''), 4500);
   };
 
   const handleGenerateAdminPassword = () => {
@@ -397,15 +409,63 @@ export default function IntranetWorkspace() {
               </button>
             </div>
 
-            {/* TAB 1: COORDINADORES TABLE */}
+            {/* TAB 1: COORDINADORES TABLE WITH LEGAL VERIFICATION FILTER */}
             {adminTab === 'coordinadores' && (
               <div className="intranet-card">
                 <div className="intranet-card-head">
                   <div>
-                    <h3>Control de Cuentas de Coordinadores</h3>
-                    <p>Aprueba o desaprueba las cuentas de coordinadores que se inscribieron en el formulario público.</p>
+                    <h3>Control y Filtro Legal de Coordinadores</h3>
+                    <p>
+                      Verifica el documento legal adjunto. Al aprobar una cuenta, la plataforma genera automáticamente su clave de coordinador y la prepara/envía al correo registrado.
+                    </p>
+                  </div>
+                  <div className="intranet-table-actions">
+                    {[
+                      { id: 'all', label: `Todos (${coordinators.length})` },
+                      { id: 'pendiente', label: `En Filtro (${pendingCoordsCount})` },
+                      {
+                        id: 'aprobado',
+                        label: `Verificados (${coordinators.filter((x) => x.status === 'aprobado').length})`,
+                      },
+                      {
+                        id: 'rechazado',
+                        label: `Desaprobados (${coordinators.filter((x) => x.status === 'rechazado').length})`,
+                      },
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        className={`btn btn-sm ${coordFilter === f.id ? 'btn-primary' : 'btn-outline'}`}
+                        onClick={() => setCoordFilter(f.id)}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
+
+                {coordDispatchNotice && (
+                  <div className="legal-file-chip" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', width: '100%' }}>
+                    <span>
+                      ✓ Documento legal verificado para <strong>{coordDispatchNotice.coord.name}</strong> ({coordDispatchNotice.coord.email}). Clave generada automáticamente: <code>{coordDispatchNotice.code}</code>
+                    </span>
+                    <div className="intranet-table-actions">
+                      <a
+                        href={buildCoordinatorMailto(coordDispatchNotice.coord, coordDispatchNotice.code)}
+                        className="btn btn-primary btn-sm"
+                      >
+                        ✉️ Enviar clave por correo ahora
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => setCoordDispatchNotice(null)}
+                      >
+                        Cerrar aviso
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 <div className="intranet-table-wrap">
                   <table className="intranet-table">
@@ -414,84 +474,110 @@ export default function IntranetWorkspace() {
                         <th>Coordinador(a)</th>
                         <th>Organización Juvenil</th>
                         <th>Provincia</th>
-                        <th>Documento Legal</th>
-                        <th>Línea de Sensibilización</th>
+                        <th>Filtro de Documento Legal</th>
+                        <th>Clave y Envío por Correo</th>
                         <th>Contacto</th>
-                        <th>Fecha</th>
                         <th>Estado</th>
                         <th>Acciones</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {coordinators.length === 0 ? (
+                      {coordinators.filter((c) => coordFilter === 'all' || c.status === coordFilter).length === 0 ? (
                         <tr>
-                          <td colSpan={9}>No hay coordinadores registrados.</td>
+                          <td colSpan={8}>No hay coordinadores en este filtro.</td>
                         </tr>
                       ) : (
-                        coordinators.map((c) => (
-                          <tr key={c.id}>
-                            <td><strong>{c.name}</strong></td>
-                            <td>{c.orgName}</td>
-                            <td>{c.province}</td>
-                            <td className="intranet-doc-cell">
-                              <strong>{c.legalDocType || 'Sin especificar'}</strong>
-                              <small>{c.legalDocNumber || 'Pendiente de número'}</small>
-                              {c.legalDocFileData ? (
-                                <button
-                                  type="button"
-                                  className="btn btn-outline btn-sm intranet-doc-btn"
-                                  onClick={() => openLegalDocument(c.legalDocFileData, c.legalDocFileName)}
-                                >
-                                  📄 Ver documento ({c.legalDocFileName})
-                                </button>
-                              ) : c.legalDocFileName ? (
-                                <span className="intranet-doc-badge">📄 {c.legalDocFileName}</span>
-                              ) : (
-                                <span className="intranet-doc-missing">Sin archivo adjunto</span>
-                              )}
-                            </td>
-                            <td>{c.focusArea || 'General DDHH'}</td>
-                            <td>
-                              <div>{c.email}</div>
-                              <small>{c.phone}</small>
-                            </td>
-                            <td>{c.createdAt}</td>
-                            <td>
-                              <span className={`cms-status-pill ${c.status}`}>
-                                {statusLabel(c.status)}
-                              </span>
-                            </td>
-                            <td>
-                              <div className="intranet-table-actions">
-                                {c.status !== 'aprobado' && (
+                        coordinators
+                          .filter((c) => coordFilter === 'all' || c.status === coordFilter)
+                          .map((c) => (
+                            <tr key={c.id}>
+                              <td>
+                                <strong>{c.name}</strong>
+                                <div><small>{c.focusArea || 'General DDHH'}</small></div>
+                              </td>
+                              <td>{c.orgName}</td>
+                              <td>{c.province}</td>
+                              <td className="intranet-doc-cell">
+                                <strong>{c.legalDocType || 'Sin especificar'}</strong>
+                                <small>
+                                  {c.status === 'aprobado'
+                                    ? '✓ Verificado por Administradora'
+                                    : c.status === 'rechazado'
+                                    ? '✕ Documento rechazado'
+                                    : '🔎 Filtro preliminar superado'}
+                                </small>
+                                {c.legalDocFileData ? (
                                   <button
                                     type="button"
-                                    className="btn btn-primary btn-sm"
-                                    onClick={() => updateCoordinatorStatus(c.id, 'aprobado')}
+                                    className="btn btn-outline btn-sm intranet-doc-btn"
+                                    onClick={() => openLegalDocument(c.legalDocFileData, c.legalDocFileName)}
                                   >
-                                    ✓ Aprobar
+                                    📄 Ver documento ({c.legalDocFileName})
                                   </button>
+                                ) : c.legalDocFileName ? (
+                                  <span className="intranet-doc-badge">📄 {c.legalDocFileName}</span>
+                                ) : (
+                                  <span className="intranet-doc-missing">Sin archivo adjunto</span>
                                 )}
-                                {c.status !== 'rechazado' && (
+                              </td>
+                              <td>
+                                {c.status === 'aprobado' && c.accessCode ? (
+                                  <div className="intranet-doc-cell">
+                                    <code>{c.accessCode}</code>
+                                    <small>✉️ Lista para / enviada al correo</small>
+                                    <a
+                                      href={buildCoordinatorMailto(c, c.accessCode)}
+                                      className="btn btn-outline btn-sm intranet-doc-btn"
+                                    >
+                                      ✉️ Enviar correo
+                                    </a>
+                                  </div>
+                                ) : c.status === 'rechazado' ? (
+                                  <small>No emitida</small>
+                                ) : (
+                                  <small>Se genera y envía al verificar</small>
+                                )}
+                              </td>
+                              <td>
+                                <div>{c.email}</div>
+                                <small>{c.phone}</small>
+                              </td>
+                              <td>
+                                <span className={`cms-status-pill ${c.status}`}>
+                                  {statusLabel(c.status)}
+                                </span>
+                              </td>
+                              <td>
+                                <div className="intranet-table-actions">
+                                  {c.status !== 'aprobado' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-primary btn-sm"
+                                      onClick={() => handleVerifyAndApproveCoordinator(c.id)}
+                                    >
+                                      ✓ Verificar y Enviar Clave
+                                    </button>
+                                  )}
+                                  {c.status !== 'rechazado' && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() => updateCoordinatorStatus(c.id, 'rechazado')}
+                                    >
+                                      Desaprobar
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
-                                    className="btn btn-outline btn-sm"
-                                    onClick={() => updateCoordinatorStatus(c.id, 'rechazado')}
+                                    className="btn btn-sm story-delete-citizen-btn"
+                                    onClick={() => deleteCoordinator(c.id)}
                                   >
-                                    Desaprobar
+                                    Eliminar
                                   </button>
-                                )}
-                                <button
-                                  type="button"
-                                  className="btn btn-sm story-delete-citizen-btn"
-                                  onClick={() => deleteCoordinator(c.id)}
-                                >
-                                  Eliminar
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))
+                                </div>
+                              </td>
+                            </tr>
+                          ))
                       )}
                     </tbody>
                   </table>
@@ -601,7 +687,7 @@ export default function IntranetWorkspace() {
                             <td>{org.province}</td>
                             <td className="intranet-doc-cell">
                               <strong>{org.legalDocType || 'Acreditación institucional'}</strong>
-                              <small>{org.legalDocNumber || 'Verificado en padrón'}</small>
+                              <small>{org.verified ? '✓ Verificado' : '🔎 En filtro de revisión'}</small>
                               {org.legalDocFileData && (
                                 <button
                                   type="button"
@@ -1200,44 +1286,6 @@ export default function IntranetWorkspace() {
                       </tbody>
                     </table>
                   </div>
-                </div>
-
-                {/* Change Principal Admin Key */}
-                <div className="intranet-card">
-                  <h3>Cambiar Clave Privada de Administradora Principal</h3>
-                  {secretMsg && <p className="cms-card-hint">{secretMsg}</p>}
-                  <form onSubmit={handleChangeAdminSecret} className="form-grid-two">
-                    <div className="form-group">
-                      <label>Clave actual</label>
-                      <input
-                        type="password"
-                        className="form-control"
-                        value={secretForm.current}
-                        onChange={(e) =>
-                          setSecretForm((p) => ({ ...p, current: e.target.value }))
-                        }
-                        required
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label>Nueva clave privada</label>
-                      <input
-                        type="password"
-                        className="form-control"
-                        placeholder="Mínimo 6 caracteres"
-                        value={secretForm.next}
-                        onChange={(e) =>
-                          setSecretForm((p) => ({ ...p, next: e.target.value }))
-                        }
-                        required
-                      />
-                    </div>
-                    <div className="form-group full-width">
-                      <button type="submit" className="btn btn-primary btn-sm">
-                        Actualizar Clave Principal
-                      </button>
-                    </div>
-                  </form>
                 </div>
               </div>
             )}
