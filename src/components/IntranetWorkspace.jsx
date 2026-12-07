@@ -75,6 +75,7 @@ export default function IntranetWorkspace() {
     attendanceFormConfig,
     cmsSession,
     cloudSyncStatus,
+    refreshFromCloud,
     adminAccounts,
     activeCoordinator,
     exitIntranet,
@@ -354,8 +355,18 @@ export default function IntranetWorkspace() {
                 ? '🔄 Conectando Supabase...'
                 : cloudSyncStatus === 'error'
                 ? '⚠️ Error Supabase'
-                : '💻 Modo local (falta .env Supabase)'}
+                : '💻 Modo local (falta configurar Supabase)'}
             </span>
+            {cloudSyncStatus !== 'local' && (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={refreshFromCloud}
+                title="Traer solicitudes nuevas desde Supabase ahora"
+              >
+                🔄 Sincronizar
+              </button>
+            )}
             <button type="button" className="btn btn-outline btn-sm" onClick={exitIntranet}>
               ← Volver a la Página Web
             </button>

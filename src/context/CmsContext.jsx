@@ -324,29 +324,76 @@ export function CmsProvider({ children }) {
   const isHydratingRef = useRef(false);
   const lastSentJsonRef = useRef({});
 
-  const pushKeyToCloud = useCallback((remoteKey, data) => {
-    if (!isSupabaseConfigured || !supabase) return;
-    if (!cloudReadyRef.current || isHydratingRef.current) return;
-    let serialized = '';
-    try {
-      serialized = JSON.stringify(data);
-    } catch {
-      return;
-    }
-    if (lastSentJsonRef.current[remoteKey] === serialized) return;
-    lastSentJsonRef.current[remoteKey] = serialized;
+  const sanitizeForCloud = useCallback((data, stripAllLargeBlobs = false) => {
+    const maxDataLen = stripAllLargeBlobs ? 0 : 700000;
+    if (!Array.isArray(data)) return data;
+    return data.map((item) => {
+      if (!item || typeof item !== 'object') return item;
+      if (typeof item.legalDocFileData === 'string') {
+        if (
+          item.legalDocFileData.startsWith('blob:') ||
+          item.legalDocFileData.length > maxDataLen
+        ) {
+          return { ...item, legalDocFileData: null };
+        }
+      }
+      return item;
+    });
+  }, []);
 
-    supabase
-      .from('cms_store')
-      .upsert({ key: remoteKey, data }, { onConflict: 'key' })
-      .then(({ error }) => {
-        if (error) {
-          console.error(`Supabase sync error [${remoteKey}]:`, error.message);
+  const pushKeyToCloud = useCallback(
+    async (remoteKey, data) => {
+      if (!isSupabaseConfigured || !supabase) return;
+      if (!cloudReadyRef.current || isHydratingRef.current) return;
+
+      const cleanData = sanitizeForCloud(data, false);
+      let serialized = '';
+      try {
+        serialized = JSON.stringify(cleanData);
+      } catch {
+        return;
+      }
+      if (lastSentJsonRef.current[remoteKey] === serialized) return;
+      lastSentJsonRef.current[remoteKey] = serialized;
+
+      const { error } = await supabase
+        .from('cms_store')
+        .upsert({ key: remoteKey, data: cleanData }, { onConflict: 'key' });
+
+      if (error) {
+        // Fallback: retry with compact payload (without inline file blobs) so the record NEVER gets lost
+        const compactData = sanitizeForCloud(data, true);
+        const { error: retryErr } = await supabase
+          .from('cms_store')
+          .upsert({ key: remoteKey, data: compactData }, { onConflict: 'key' });
+        if (retryErr) {
+          console.error(`Supabase sync error [${remoteKey}]:`, retryErr.message);
           setCloudSyncStatus('error');
         } else {
           setCloudSyncStatus('connected');
         }
-      });
+      } else {
+        setCloudSyncStatus('connected');
+      }
+    },
+    [sanitizeForCloud]
+  );
+
+  const applyRemoteKeyRef = useRef(null);
+
+  const refreshFromCloud = useCallback(async () => {
+    if (!isSupabaseConfigured || !supabase || !applyRemoteKeyRef.current) return;
+    const { data: rows, error } = await supabase
+      .from('cms_store')
+      .select('key, data');
+    if (error) {
+      setCloudSyncStatus('error');
+      return;
+    }
+    (rows || []).forEach((row) => {
+      applyRemoteKeyRef.current(row.key, row.data, true);
+    });
+    setCloudSyncStatus('connected');
   }, []);
 
   // Hydrate from Supabase on startup & subscribe to Realtime cross-device updates
@@ -446,6 +493,8 @@ export function CmsProvider({ children }) {
       }
     };
 
+    applyRemoteKeyRef.current = applyRemoteKey;
+
     const hydrate = async () => {
       setCloudSyncStatus('connecting');
       const { data: rows, error } = await supabase
@@ -515,11 +564,37 @@ export function CmsProvider({ children }) {
       )
       .subscribe();
 
+    const pollTimer = setInterval(() => {
+      refreshFromCloud();
+    }, 15000);
+
     return () => {
       cancelled = true;
+      clearInterval(pollTimer);
       supabase.removeChannel(channel);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Cross-tab instant sync on the same browser (works even in local mode)
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e.key || !e.newValue) return;
+      try {
+        const parsed = JSON.parse(e.newValue);
+        if (e.key === KEYS.orgs && Array.isArray(parsed)) setOrganizations(parsed);
+        if (e.key === KEYS.coordinators && Array.isArray(parsed)) setCoordinators(parsed);
+        if (e.key === KEYS.activities && Array.isArray(parsed)) setActivities(parsed);
+        if (e.key === KEYS.signups && Array.isArray(parsed)) setActivitySignups(parsed);
+        if (e.key === KEYS.stories && Array.isArray(parsed)) setCitizenStories(parsed);
+        if (e.key === KEYS.proposals && Array.isArray(parsed)) setProposals(parsed);
+        if (e.key === KEYS.adminAccounts && Array.isArray(parsed)) setAdminAccounts(parsed);
+      } catch {
+        // ignore malformed storage event
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   // Sync persistence (localStorage cache + Supabase centralized DB)
@@ -1069,6 +1144,7 @@ export function CmsProvider({ children }) {
     attendanceFormConfig,
     cmsSession,
     cloudSyncStatus,
+    refreshFromCloud,
     adminAccounts,
     activeCoordinator,
     viewMode,
