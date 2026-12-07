@@ -78,54 +78,31 @@ export default function YouthRegistry() {
       return;
     }
 
-    const allowedTypes = [
-      'application/pdf',
-      'image/jpeg',
-      'image/png',
-      'image/webp',
-    ];
-    const allowedExt = /\.(pdf|jpe?g|png|webp)$/i.test(file.name);
-    if (!allowedTypes.includes(file.type) && !allowedExt) {
-      setLegalFileError('Formato no válido. Solo se aceptan documentos en PDF, JPG, PNG o WEBP.');
-      e.target.value = '';
-      return;
-    }
-
-    const minBytes = 5 * 1024; // 5 KB minimum to avoid empty/corrupted files
-    const maxBytes = 2 * 1024 * 1024; // 2 MB
-    if (file.size < minBytes) {
-      setLegalFileError('El archivo parece estar vacío o incompleto (mínimo 5 KB). Sube el documento legal legible.');
-      e.target.value = '';
-      return;
-    }
-    if (file.size > maxBytes) {
-      setLegalFileError('El archivo supera los 2 MB. Sube un PDF o imagen más liviana.');
-      e.target.value = '';
-      setFormData((prev) => ({
-        ...prev,
-        legalDocFileName: '',
-        legalDocFileSizeKb: null,
-        legalDocFileData: '',
-        legalDocFilterStatus: 'pendiente',
-      }));
-      return;
-    }
-
     const sizeKb = Math.max(1, Math.round(file.size / 1024));
-    const reader = new FileReader();
-    reader.onload = () => {
-      setFormData((prev) => ({
-        ...prev,
-        legalDocFileName: file.name,
-        legalDocFileSizeKb: sizeKb,
-        legalDocFileData: typeof reader.result === 'string' ? reader.result : '',
-        legalDocFilterStatus: 'pre_verificado',
-      }));
-    };
-    reader.onerror = () => {
-      setLegalFileError('No se pudo leer el archivo. Intenta nuevamente.');
-    };
-    reader.readAsDataURL(file);
+    const maxInlineBytes = 3.5 * 1024 * 1024; // Files > 3.5 MB still pass immediately without blocking!
+
+    // Accept the file immediately (no minimum or maximum weight limit)
+    setFormData((prev) => ({
+      ...prev,
+      legalDocFileName: file.name,
+      legalDocFileSizeKb: sizeKb,
+      legalDocFileData: file.size > maxInlineBytes ? URL.createObjectURL(file) : '',
+      legalDocFilterStatus: 'pre_verificado',
+    }));
+
+    if (file.size <= maxInlineBytes) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setFormData((prev) => ({
+          ...prev,
+          legalDocFileData: typeof reader.result === 'string' ? reader.result : prev.legalDocFileData,
+        }));
+      };
+      reader.onerror = () => {
+        // Keep the file accepted even if inline preview fails
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const toggleExtraLine = (line) => {
@@ -145,8 +122,8 @@ export default function YouthRegistry() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.leader.trim()) return;
-    if (!formData.legalDocFileName || formData.legalDocFilterStatus !== 'pre_verificado') {
-      setLegalFileError('Debes adjuntar un documento legal válido (PDF o imagen) que supere el filtro de verificación.');
+    if (!formData.legalDocFileName) {
+      setLegalFileError('Debes adjuntar el documento legal de tu organización o voluntariado.');
       return;
     }
 
@@ -645,18 +622,22 @@ export default function YouthRegistry() {
                   </div>
 
                   <div className="form-group full-width">
-                    <label>Adjuntar Documento Legal (PDF, JPG o PNG — entre 5 KB y 2 MB) *</label>
+                    <label>Adjuntar Documento Legal (PDF, Word o Imagen — sin límite de peso) *</label>
                     <input
                       ref={legalFileInputRef}
                       type="file"
-                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,application/pdf,image/*"
                       onChange={handleLegalFileChange}
                       className="form-control legal-file-input"
                       required
                     />
                     {formData.legalDocFileName && (
                       <div className="legal-file-chip">
-                        ✓ Filtro preliminar superado: <strong>{formData.legalDocFileName}</strong> ({formData.legalDocFileSizeKb} KB)
+                        ✓ Documento cargado y aceptado: <strong>{formData.legalDocFileName}</strong> (
+                        {formData.legalDocFileSizeKb >= 1024
+                          ? `${(formData.legalDocFileSizeKb / 1024).toFixed(2)} MB`
+                          : `${formData.legalDocFileSizeKb} KB`}
+                        )
                       </div>
                     )}
                     {legalFileError && (

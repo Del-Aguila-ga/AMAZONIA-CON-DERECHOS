@@ -50,7 +50,19 @@ const safeSave = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (e) {
-    console.error(e);
+    // If localStorage quota is exceeded by large inline files, save records without raw base64 blobs
+    try {
+      if (Array.isArray(value)) {
+        const compact = value.map((item) =>
+          item && typeof item === 'object' && typeof item.legalDocFileData === 'string' && item.legalDocFileData.length > 250000
+            ? { ...item, legalDocFileData: null }
+            : item
+        );
+        localStorage.setItem(key, JSON.stringify(compact));
+      }
+    } catch {
+      console.error(e);
+    }
   }
 };
 
