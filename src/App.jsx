@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CmsProvider, useCms } from './context/CmsContext';
 import TelemetryHUD from './components/TelemetryHUD';
 import Header from './components/Header';
@@ -30,7 +30,18 @@ function AppShell() {
     setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  if (viewMode === 'intranet' && cmsSession.role !== 'guest') {
+  const isIntranetActive = viewMode === 'intranet' && cmsSession.role !== 'guest';
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('intranet-native-cursor', isIntranetActive);
+    document.body.classList.toggle('intranet-native-cursor', isIntranetActive);
+    return () => {
+      document.documentElement.classList.remove('intranet-native-cursor');
+      document.body.classList.remove('intranet-native-cursor');
+    };
+  }, [isIntranetActive]);
+
+  if (isIntranetActive) {
     return (
       <div className={`app-layout beauvoir-theme beauvoir-${themeMode}`} data-beauvoir-mode={themeMode}>
         <TelemetryHUD themeMode={themeMode} onToggleTheme={toggleTheme} />

@@ -65,7 +65,11 @@
 }
 
 @media (pointer: fine) {
-  *, *::before, *::after, html, body {
+  html:not(.intranet-native-cursor),
+  html:not(.intranet-native-cursor) body,
+  html:not(.intranet-native-cursor) *,
+  html:not(.intranet-native-cursor) *::before,
+  html:not(.intranet-native-cursor) *::after {
     cursor: none !important;
   }
 }

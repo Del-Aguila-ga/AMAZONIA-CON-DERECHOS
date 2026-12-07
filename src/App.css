@@ -3927,10 +3927,37 @@
    CURSORES, BOTÓN FLECHA ARRIBA Y FUENTES CONFIABLES
    =================================================== */
 
-/* Ocultar la flecha por defecto solo cuando hay mouse (desktop) */
+/* Ocultar la flecha por defecto solo cuando hay mouse (desktop) y NO estamos en la Intranet */
 @media (pointer: fine) {
-  html, body, *, *::before, *::after {
+  html:not(.intranet-native-cursor),
+  html:not(.intranet-native-cursor) body,
+  html:not(.intranet-native-cursor) *,
+  html:not(.intranet-native-cursor) *::before,
+  html:not(.intranet-native-cursor) *::after {
     cursor: none !important;
+  }
+
+  html.intranet-native-cursor,
+  html.intranet-native-cursor body {
+    cursor: auto !important;
+  }
+
+  html.intranet-native-cursor a,
+  html.intranet-native-cursor button,
+  html.intranet-native-cursor select,
+  html.intranet-native-cursor label[for],
+  html.intranet-native-cursor input[type='checkbox'],
+  html.intranet-native-cursor input[type='file'] {
+    cursor: pointer !important;
+  }
+
+  html.intranet-native-cursor input[type='text'],
+  html.intranet-native-cursor input[type='password'],
+  html.intranet-native-cursor input[type='email'],
+  html.intranet-native-cursor input[type='number'],
+  html.intranet-native-cursor input[type='tel'],
+  html.intranet-native-cursor textarea {
+    cursor: text !important;
   }
 }
 
