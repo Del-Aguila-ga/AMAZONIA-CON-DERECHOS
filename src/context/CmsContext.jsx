@@ -323,7 +323,7 @@ export const DEFAULT_SITE_CONFIG = {
   },
 };
 
-export const ADMIN_ACCESS_CODE = 'admin-loreto-2026';
+export const ADMIN_ACCESS_CODE = '921845066';
 
 export function CmsProvider({ children }) {
   const [organizations, setOrganizations] = useState(() => {
@@ -371,9 +371,10 @@ export function CmsProvider({ children }) {
     safeLoad(KEYS.session, { role: 'guest', coordinatorId: null })
   );
 
-  const [adminSecret, setAdminSecret] = useState(() =>
-    safeLoad(KEYS.adminSecret, ADMIN_ACCESS_CODE)
-  );
+  const [adminSecret, setAdminSecret] = useState(() => {
+    const loaded = safeLoad(KEYS.adminSecret, ADMIN_ACCESS_CODE);
+    return !loaded || loaded === 'admin-loreto-2026' ? ADMIN_ACCESS_CODE : loaded;
+  });
 
   // 'public' | 'intranet'
   const [viewMode, setViewMode] = useState('public');
