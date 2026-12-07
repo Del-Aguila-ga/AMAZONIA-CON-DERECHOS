@@ -15,6 +15,7 @@ import {
   IconCheckCircle2,
   IconSparkles,
   IconAlertCircle,
+  IconAward,
 } from './Icons';
 
 const SECTION_LABELS = [
@@ -176,17 +177,37 @@ export default function IntranetWorkspace() {
     );
   };
 
+  const getCredentialSerial = (coord) =>
+    `LOR-2026-${String(coord?.orgId || coord?.id || '000001').replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase()}`;
+
+  const getInitials = (name = '') =>
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || 'AL';
+
   const buildCoordinatorMailto = (coord, code) => {
+    const credSerial = getCredentialSerial(coord);
     const subject = encodeURIComponent(
-      `[Amazonía Loretana con Derechos] Tu clave de acceso como Coordinador(a) — ${coord.orgName}`
+      `[Amazonía Loretana con Derechos] Tu Credencial Digital Loretana y Clave de Coordinador — ${coord.orgName}`
     );
     const body = encodeURIComponent(
       `Hola ${coord.name},\n\n` +
-        `Tu documento legal de la organización "${coord.orgName}" ha sido verificado y aprobado por la Administradora de Amazonía Loretana con Derechos.\n\n` +
-        `Tus credenciales para ingresar a la Intranet CMS (desde el botón "Iniciar Sesión CMS / Intranet" en el pie de página) son:\n` +
+        `Tu inscripción y documento legal de "${coord.orgName}" han sido verificados y aprobados por la Administradora de Amazonía Loretana con Derechos.\n\n` +
+        `=== CREDENCIAL DIGITAL LORETANA OFICIAL ===\n` +
+        `• Código oficial de Credencial: ${credSerial}\n` +
+        `• Organización acreditada: ${coord.orgName}\n` +
+        `• Coordinador(a) titular: ${coord.name}\n` +
+        `• Ámbito territorial: ${coord.province}\n` +
+        `• Estado: VERIFICADO LEGALMENTE (Vigencia 2026–2027)\n\n` +
+        `=== ACCESO A TU INTRANET DE COORDINADOR ===\n` +
         `• Correo registrado: ${coord.email}\n` +
-        `• Clave de Coordinador: ${code}\n\n` +
-        `Desde la Intranet podrás publicar actividades solidarias y recibir los mensajes de voluntarios interesados.\n\n` +
+        `• Clave única de Coordinador: ${code}\n\n` +
+        `Ingresa desde el botón "Iniciar Sesión CMS / Intranet" en el pie de página de la web para:\n` +
+        `1) Descargar o imprimir en PDF tu Credencial Digital Loretana oficial (pestaña "Mi Credencial Digital Oficial").\n` +
+        `2) Publicar actividades solidarias y recibir los mensajes de voluntarios.\n\n` +
         `Atentamente,\nAdministración — Amazonía Loretana con Derechos`
     );
     return `mailto:${encodeURIComponent(coord.email)}?subject=${subject}&body=${body}`;
@@ -447,14 +468,14 @@ export default function IntranetWorkspace() {
                 {coordDispatchNotice && (
                   <div className="legal-file-chip" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', width: '100%' }}>
                     <span>
-                      ✓ Documento legal verificado para <strong>{coordDispatchNotice.coord.name}</strong> ({coordDispatchNotice.coord.email}). Clave generada automáticamente: <code>{coordDispatchNotice.code}</code>
+                      ✓ Documento legal verificado para <strong>{coordDispatchNotice.coord.name}</strong> ({coordDispatchNotice.coord.email}). Clave única: <code>{coordDispatchNotice.code}</code> · Credencial Digital: <code>{getCredentialSerial(coordDispatchNotice.coord)}</code>
                     </span>
                     <div className="intranet-table-actions">
                       <a
                         href={buildCoordinatorMailto(coordDispatchNotice.coord, coordDispatchNotice.code)}
                         className="btn btn-primary btn-sm"
                       >
-                        ✉️ Enviar clave por correo ahora
+                        ✉️ Enviar Credencial y Clave al Correo
                       </a>
                       <button
                         type="button"
@@ -555,7 +576,7 @@ export default function IntranetWorkspace() {
                                       className="btn btn-primary btn-sm"
                                       onClick={() => handleVerifyAndApproveCoordinator(c.id)}
                                     >
-                                      ✓ Verificar y Enviar Clave
+                                      ✓ Verificar y Enviar Credencial + Clave
                                     </button>
                                   )}
                                   {c.status !== 'rechazado' && (
@@ -1360,6 +1381,13 @@ export default function IntranetWorkspace() {
                   >
                     Mis Actividades Solidarias ({myActivities.length})
                   </button>
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${coordTab === 'credencial' ? 'active' : ''}`}
+                    onClick={() => setCoordTab('credencial')}
+                  >
+                    🪪 Mi Credencial Digital Oficial
+                  </button>
                 </div>
 
                 {/* COORDINATOR TAB 1: VOLUNTEER ATTENDANCE AS MESSAGES TABLE */}
@@ -1651,6 +1679,143 @@ export default function IntranetWorkspace() {
                             )}
                           </tbody>
                         </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* COORDINATOR TAB 3: PERSONAL VERIFIED DIGITAL CREDENTIAL */}
+                {coordTab === 'credencial' && (
+                  <div className="intranet-card">
+                    <div className="intranet-card-head">
+                      <div>
+                        <h3>Tu Credencial Digital Loretana Oficial (Verificada)</h3>
+                        <p>
+                          Entregada tras la aprobación de tu inscripción y enviada a <strong>{activeCoordinator.email}</strong>. Descárgala o imprímela en PDF para presentarla en tus jornadas.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => window.print()}
+                      >
+                        🖨️ Imprimir / Guardar PDF
+                      </button>
+                    </div>
+
+                    <div style={{ maxWidth: '520px', margin: '10px auto' }}>
+                      <div className="id-card-element id-card-pro">
+                        <div className="id-card-pro-header">
+                          <div className="id-pro-top-row">
+                            <div className="id-pro-brand">
+                              <span className="id-pro-emblem">
+                                <IconShield size={18} />
+                              </span>
+                              <div>
+                                <span className="id-pro-org-kicker">PLATAFORMA CÍVICA REGIONAL · LORETO, PERÚ</span>
+                                <h4 className="id-pro-title">AMAZONÍA LORETANA CON DERECHOS</h4>
+                              </div>
+                            </div>
+                            <span className="id-pro-status-pill is-verified">
+                              ✓ VERIFICADO
+                            </span>
+                          </div>
+                          <div className="id-pro-subbar">
+                            <span>CREDENCIAL DIGITAL DE COORDINACIÓN Y VOLUNTARIADO</span>
+                            <span className="id-pro-serial">ID: {getCredentialSerial(activeCoordinator)}</span>
+                          </div>
+                        </div>
+
+                        <div className="id-card-pro-body">
+                          <div className="id-pro-identity-col">
+                            <div className="id-pro-monogram">
+                              <span>{getInitials(activeCoordinator.name)}</span>
+                              <span className="id-pro-verified-dot">
+                                <IconAward size={14} />
+                              </span>
+                            </div>
+                            <span className="id-pro-role-badge">Coordinador(a) Oficial</span>
+                            <div className="id-pro-validity">
+                              <span>VIGENCIA</span>
+                              <strong>2026 – 2027</strong>
+                            </div>
+                          </div>
+
+                          <div className="id-pro-details-col">
+                            <div className="id-pro-field">
+                              <span className="lbl">ORGANIZACIÓN / VOLUNTARIADO</span>
+                              <strong className="val val-org">{activeCoordinator.orgName}</strong>
+                            </div>
+                            <div className="id-pro-field-grid">
+                              <div className="id-pro-field">
+                                <span className="lbl">COORDINADOR(A) TITULAR</span>
+                                <span className="val">{activeCoordinator.name}</span>
+                              </div>
+                              <div className="id-pro-field">
+                                <span className="lbl">ÁMBITO TERRITORIAL</span>
+                                <span className="val">{activeCoordinator.province}</span>
+                              </div>
+                            </div>
+                            <div className="id-pro-field">
+                              <span className="lbl">LÍNEA PRINCIPAL DE SENSIBILIZACIÓN</span>
+                              <span className="val accent">{activeCoordinator.focusArea || 'Derechos Humanos y Sensibilización'}</span>
+                            </div>
+                            <div className="id-pro-field">
+                              <span className="lbl">ACREDITACIÓN LEGAL</span>
+                              <span className="val val-legal">
+                                {activeCoordinator.legalDocType || 'Documento legal verificado por la Administradora'}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="id-pro-alliance-strip">
+                          <span>MARCO DE ARTICULACIÓN:</span>
+                          <div className="id-pro-alliance-tags">
+                            <span>Ley N° 28238 (Voluntariado)</span>
+                            <span>Ley N° 30364</span>
+                            <span>Red Juvenil Loreto</span>
+                            <span>Enfoque Intercultural</span>
+                          </div>
+                        </div>
+
+                        <div className="id-card-pro-footer">
+                          <div className="id-pro-qr-box">
+                            <svg viewBox="0 0 64 64" width="54" height="54" role="img">
+                              <rect width="64" height="64" rx="6" fill="#ffffff" />
+                              <rect x="6" y="6" width="16" height="16" fill="#06281e" />
+                              <rect x="9" y="9" width="10" height="10" fill="#ffffff" />
+                              <rect x="12" y="12" width="4" height="4" fill="#06281e" />
+                              <rect x="42" y="6" width="16" height="16" fill="#06281e" />
+                              <rect x="45" y="9" width="10" height="10" fill="#ffffff" />
+                              <rect x="48" y="12" width="4" height="4" fill="#06281e" />
+                              <rect x="6" y="42" width="16" height="16" fill="#06281e" />
+                              <rect x="9" y="45" width="10" height="10" fill="#ffffff" />
+                              <rect x="12" y="48" width="4" height="4" fill="#06281e" />
+                              <rect x="26" y="8" width="4" height="4" fill="#0f766e" />
+                              <rect x="34" y="8" width="4" height="8" fill="#06281e" />
+                              <rect x="26" y="16" width="8" height="4" fill="#06281e" />
+                              <rect x="8" y="26" width="8" height="4" fill="#06281e" />
+                              <rect x="20" y="26" width="12" height="4" fill="#0f766e" />
+                              <rect x="36" y="24" width="6" height="6" fill="#06281e" />
+                              <rect x="46" y="26" width="12" height="4" fill="#06281e" />
+                              <rect x="12" y="34" width="10" height="4" fill="#06281e" />
+                              <rect x="28" y="34" width="8" height="8" fill="#06281e" />
+                              <rect x="42" y="34" width="6" height="4" fill="#0f766e" />
+                              <rect x="52" y="34" width="6" height="10" fill="#06281e" />
+                              <rect x="26" y="46" width="6" height="12" fill="#06281e" />
+                              <rect x="36" y="44" width="10" height="6" fill="#0f766e" />
+                              <rect x="36" y="54" width="14" height="4" fill="#06281e" />
+                              <rect x="50" y="48" width="8" height="4" fill="#06281e" />
+                            </svg>
+                            <small>{getCredentialSerial(activeCoordinator)}</small>
+                          </div>
+
+                          <div className="id-pro-sign-box">
+                            <div className="id-pro-sign-line">Administración Red Loreto</div>
+                            <small>Validación Digital • Amazonía Loretana con Derechos</small>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>

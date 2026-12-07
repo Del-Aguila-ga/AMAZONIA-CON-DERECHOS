@@ -56,32 +56,8 @@ export default function YouthRegistry() {
   const [legalFileError, setLegalFileError] = useState('');
   const legalFileInputRef = useRef(null);
 
-  const [lastRegistered, setLastRegistered] = useState(organizations[0] || null);
+  const [submittedEmail, setSubmittedEmail] = useState('');
   const [showSuccessToast, setShowSuccessToast] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
-
-  const activeCredentialOrg = lastRegistered || organizations[0] || null;
-  const credentialSerial = activeCredentialOrg
-    ? `LOR-2026-${String(activeCredentialOrg.id).replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase()}`
-    : 'LOR-2026-000001';
-
-  const getInitials = (name = '') =>
-    name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((w) => w[0]?.toUpperCase() || '')
-      .join('') || 'AL';
-
-  const handleCopyCredentialCode = () => {
-    try {
-      navigator.clipboard?.writeText(credentialSerial);
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 3000);
-    } catch {
-      setCopiedCode(false);
-    }
-  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -179,7 +155,8 @@ export default function YouthRegistry() {
         ? formData.customFocusArea.trim() || 'Sensibilización Comunitaria Multidimensional'
         : formData.focusArea;
 
-    const { org } = registerOrganizationWithCoordinator({
+    const registeredEmail = formData.email.trim();
+    registerOrganizationWithCoordinator({
       ...formData,
       focusArea: resolvedFocusArea,
       description:
@@ -188,9 +165,9 @@ export default function YouthRegistry() {
           : formData.description,
     });
 
-    setLastRegistered(org);
+    setSubmittedEmail(registeredEmail);
     setShowSuccessToast(true);
-    setActiveTab('carnet'); // Switch to credential view to show the result
+    setActiveTab('directorio');
 
     // Reset form
     setFormData({
@@ -278,7 +255,9 @@ export default function YouthRegistry() {
             <div>
               <strong>¡Inscripción y documento legal enviados a verificación!</strong>
               <p>
-                Tu documento legal superó el filtro preliminar. Cuando la <strong>Administradora valide el documento y apruebe tu cuenta</strong>, la página generará automáticamente tu clave de coordinador y la enviará a tu correo electrónico registrado.
+                Tu documento legal superó el filtro preliminar. Cuando la <strong>Administradora valide tu documento y apruebe tu cuenta</strong>, recibirás directamente en tu correo electrónico{' '}
+                {submittedEmail ? <strong>({submittedEmail})</strong> : ''} tu{' '}
+                <strong>Credencial Digital Loretana oficial</strong> y tu <strong>clave única de coordinador</strong>.
               </p>
             </div>
           </div>
@@ -709,7 +688,7 @@ export default function YouthRegistry() {
                   </div>
 
                   <button type="submit" className="btn btn-primary btn-large">
-                    <IconSparkles size={20} /> Registrar y Generar Credencial Digital de Loreto
+                    <IconSparkles size={20} /> Enviar Inscripción y Documento Legal a Verificación
                   </button>
                 </div>
               </form>
@@ -717,60 +696,44 @@ export default function YouthRegistry() {
           </div>
         )}
 
-        {/* VIEW 3: DIGITAL BADGE / CREDENTIAL (EXECUTIVE INSTITUTIONAL DESIGN) */}
-        {activeTab === 'carnet' && activeCredentialOrg && (
+        {/* VIEW 3: DIGITAL BADGE / CREDENTIAL (MODELO DE REFERENCIA — SE ENTREGA POR CORREO TRAS VERIFICACIÓN) */}
+        {activeTab === 'carnet' && (
           <div className="registry-credential-view">
             <div className="credential-container credential-container-pro">
-              {/* Left Column: Value, Selector & Actions */}
+              {/* Left Column: Delivery Flow & Alliances */}
               <div className="credential-instructions">
-                <span className="badge-kicker">ACREDITACIÓN DIGITAL VERIFICABLE · LORETO</span>
+                <span className="badge-kicker">ENTREGA EXCLUSIVA POR CORREO TRAS VERIFICACIÓN</span>
                 <h3>Credencial Digital Loretana de Coordinación y Voluntariado</h3>
                 <p>
-                  Documento digital de identificación cívica para coordinadores y colectivos verificados en la <strong>Región Loreto</strong>. Incluye código único de verificación, estado de filtro legal y respaldo de la red para presentar en colegios, municipalidades, postas y jornadas comunitarias.
+                  Para proteger la autenticidad y seguridad de la red en la <strong>Región Loreto</strong>, la credencial oficial <strong>no se genera públicamente sin revisión</strong>. Se entrega directamente al <strong>correo electrónico del coordinador</strong> una vez inscrita la organización y verificado su documento legal por la Administradora.
                 </p>
 
-                {organizations.length > 1 && (
-                  <div className="credential-org-selector">
-                    <label htmlFor="cred-org-select">Previsualizar credencial de:</label>
-                    <select
-                      id="cred-org-select"
-                      className="form-control"
-                      value={activeCredentialOrg.id}
-                      onChange={(e) => {
-                        const found = organizations.find((o) => o.id === e.target.value);
-                        if (found) setLastRegistered(found);
-                      }}
-                    >
-                      {organizations.map((o) => (
-                        <option key={o.id} value={o.id}>
-                          {o.name} — {o.leader}
-                        </option>
-                      ))}
-                    </select>
+                <div className="legal-doc-fieldset" style={{ margin: '14px 0 18px' }}>
+                  <div className="legal-doc-fieldset-head" style={{ marginBottom: '6px' }}>
+                    <IconCheckCircle2 size={18} />
+                    <div>
+                      <strong>¿Cómo recibes tu Credencial Digital oficial?</strong>
+                      <p>
+                        1) Inscribe tu organización y adjunta tu documento legal · 2) La Administradora verifica el documento en la Intranet · 3) Te enviamos a tu correo tu <strong>Credencial Digital Loretana oficial</strong> + tu <strong>clave única</strong> para descargarla en PDF cuando la necesites.
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
 
                 <div className="credential-actions-btns">
                   <button
                     type="button"
                     className="btn btn-primary"
-                    onClick={() => window.print()}
+                    onClick={() => setActiveTab('registro')}
                   >
-                    🖨️ Descargar / Imprimir PDF
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-outline"
-                    onClick={handleCopyCredentialCode}
-                  >
-                    {copiedCode ? '✓ Código copiado' : `📋 Copiar código (${credentialSerial})`}
+                    <IconSparkles size={16} /> Inscribir Organización para Recibir Credencial →
                   </button>
                   <button
                     type="button"
                     className="btn btn-outline"
                     onClick={() => setActiveTab('directorio')}
                   >
-                    Ver Directorio
+                    Ver Directorio Loretano
                   </button>
                 </div>
 
@@ -800,10 +763,9 @@ export default function YouthRegistry() {
                 </div>
               </div>
 
-              {/* Right Column: Executive High-Security PVC Digital Card */}
+              {/* Right Column: Official Sample Preview Card */}
               <div className="id-card-pro-wrap">
                 <div className="id-card-element id-card-pro">
-                  {/* Top Security Ribbon */}
                   <div className="id-card-pro-header">
                     <div className="id-pro-top-row">
                       <div className="id-pro-brand">
@@ -811,31 +773,30 @@ export default function YouthRegistry() {
                           <IconShield size={18} />
                         </span>
                         <div>
-                          <span className="id-pro-org-kicker">PLATAFORMA CÍVICA REGIONAL · LORETO, PERÚ</span>
+                          <span className="id-pro-org-kicker">MODELO OFICIAL · ENTREGA POR CORREO</span>
                           <h4 className="id-pro-title">AMAZONÍA LORETANA CON DERECHOS</h4>
                         </div>
                       </div>
-                      <span className={`id-pro-status-pill ${activeCredentialOrg.verified ? 'is-verified' : 'is-pending'}`}>
-                        {activeCredentialOrg.verified ? '✓ VERIFICADO' : '⏳ EN FILTRO LEGAL'}
+                      <span className="id-pro-status-pill is-verified">
+                        ✉️ ENVÍO POST-FILTRO
                       </span>
                     </div>
 
                     <div className="id-pro-subbar">
                       <span>CREDENCIAL DIGITAL DE COORDINACIÓN Y VOLUNTARIADO</span>
-                      <span className="id-pro-serial">ID: {credentialSerial}</span>
+                      <span className="id-pro-serial">ID: LOR-2026-XXXXXX</span>
                     </div>
                   </div>
 
-                  {/* Card Body */}
                   <div className="id-card-pro-body">
                     <div className="id-pro-identity-col">
                       <div className="id-pro-monogram">
-                        <span>{getInitials(activeCredentialOrg.leader || activeCredentialOrg.name)}</span>
+                        <span>AL</span>
                         <span className="id-pro-verified-dot" title="Acreditación digital">
                           <IconAward size={14} />
                         </span>
                       </div>
-                      <span className="id-pro-role-badge">{activeCredentialOrg.type}</span>
+                      <span className="id-pro-role-badge">Organización Juvenil</span>
                       <div className="id-pro-validity">
                         <span>VIGENCIA</span>
                         <strong>2026 – 2027</strong>
@@ -845,35 +806,34 @@ export default function YouthRegistry() {
                     <div className="id-pro-details-col">
                       <div className="id-pro-field">
                         <span className="lbl">ORGANIZACIÓN / VOLUNTARIADO</span>
-                        <strong className="val val-org">{activeCredentialOrg.name}</strong>
+                        <strong className="val val-org">Tu Organización Juvenil o Voluntariado</strong>
                       </div>
 
                       <div className="id-pro-field-grid">
                         <div className="id-pro-field">
                           <span className="lbl">COORDINADOR(A) TITULAR</span>
-                          <span className="val">{activeCredentialOrg.leader}</span>
+                          <span className="val">Nombre del Coordinador(a)</span>
                         </div>
                         <div className="id-pro-field">
                           <span className="lbl">ÁMBITO TERRITORIAL</span>
-                          <span className="val">{activeCredentialOrg.province}</span>
+                          <span className="val">Provincia de Loreto</span>
                         </div>
                       </div>
 
                       <div className="id-pro-field">
                         <span className="lbl">LÍNEA PRINCIPAL DE SENSIBILIZACIÓN</span>
-                        <span className="val accent">{activeCredentialOrg.focusArea}</span>
+                        <span className="val accent">Salud Integral, ESI y Derechos Humanos</span>
                       </div>
 
                       <div className="id-pro-field">
                         <span className="lbl">ACREDITACIÓN LEGAL</span>
                         <span className="val val-legal">
-                          {activeCredentialOrg.legalDocType || 'Acreditación institucional verificada en padrón Red Loreto'}
+                          Documento legal verificado por la Administradora
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Alliance Articulation Strip */}
                   <div className="id-pro-alliance-strip">
                     <span>MARCO DE ARTICULACIÓN:</span>
                     <div className="id-pro-alliance-tags">
@@ -884,9 +844,8 @@ export default function YouthRegistry() {
                     </div>
                   </div>
 
-                  {/* Footer with Deterministic SVG Security QR + Digital Signature */}
                   <div className="id-card-pro-footer">
-                    <div className="id-pro-qr-box" aria-label={`Código visual de verificación ${credentialSerial}`}>
+                    <div className="id-pro-qr-box" aria-label="Código visual de muestra">
                       <svg viewBox="0 0 64 64" width="54" height="54" role="img">
                         <rect width="64" height="64" rx="6" fill="#ffffff" />
                         <rect x="6" y="6" width="16" height="16" fill="#06281e" />
@@ -914,12 +873,12 @@ export default function YouthRegistry() {
                         <rect x="36" y="54" width="14" height="4" fill="#06281e" />
                         <rect x="50" y="48" width="8" height="4" fill="#06281e" />
                       </svg>
-                      <small>{credentialSerial}</small>
+                      <small>MUESTRA</small>
                     </div>
 
                     <div className="id-pro-sign-box">
                       <div className="id-pro-sign-line">Administración Red Loreto</div>
-                      <small>Validación Digital • Amazonía Loretana con Derechos</small>
+                      <small>Enviada por correo tras aprobación</small>
                     </div>
                   </div>
                 </div>
