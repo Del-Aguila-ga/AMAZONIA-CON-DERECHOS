@@ -5719,3 +5719,131 @@ html.beauvoir-dark .official-inst-badge {
   background: rgba(45, 212, 191, 0.16);
   color: #5eead4;
 }
+
+/* =========================================================
+   SECCIÓN DE BECAS Y OPORTUNIDADES (ESCASOS RECURSOS)
+   ========================================================= */
+.scholarships-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.scholarship-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.scholarship-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scholarship-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--text-main, #0f172a);
+}
+
+.scholarship-target {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-main, #1e293b);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+.scholarship-coverage {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted, #475569);
+}
+
+.scholarship-req-list {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.scholarship-req-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--text-muted, #334155);
+}
+
+.scholarship-req-list li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #0d9488;
+}
+
+.scholarship-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.scholarships-portal-banner {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 148, 136, 0.3);
+  background: rgba(13, 148, 136, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.scholarships-portal-banner strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text-main, #0f172a);
+}
+
+.scholarships-portal-banner p {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted, #475569);
+}
+
+html.beauvoir-dark .scholarship-card {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html.beauvoir-dark .scholarship-card-title,
+html.beauvoir-dark .scholarship-target,
+html.beauvoir-dark .scholarships-portal-banner strong {
+  color: #f8fafc;
+}
+
+html.beauvoir-dark .scholarship-coverage,
+html.beauvoir-dark .scholarship-req-list li,
+html.beauvoir-dark .scholarships-portal-banner p {
+  color: #cbd5e1;
+}
+
+html.beauvoir-dark .scholarships-portal-banner {
+  background: rgba(20, 184, 166, 0.09);
+  border-color: rgba(45, 212, 191, 0.3);
+}

@@ -13,6 +13,7 @@ import StoriesSection from './components/StoriesSection';
 import HelpCenter from './components/HelpCenter';
 import ProposalsSection from './components/ProposalsSection';
 import SolidarityActivities from './components/SolidarityActivities';
+import ScholarshipsSection from './components/ScholarshipsSection';
 import YouthRegistry from './components/YouthRegistry';
 import Footer from './components/Footer';
 import IndigenousGirlCursor from './components/IndigenousGirlCursor';
@@ -105,7 +106,10 @@ function AppShell() {
         {/* 11. Actividades Solidarias Abiertas (Asistencia ciudadana con mensaje al coordinador) */}
         {vis.actividades !== false && <SolidarityActivities />}
 
-        {/* 12. Formulario Público de Inscripción de Organizaciones y Coordinadores */}
+        {/* 12. Becas y Oportunidades para Jóvenes de Escasos Recursos */}
+        <ScholarshipsSection />
+
+        {/* 13. Formulario Público de Inscripción de Organizaciones y Coordinadores */}
         {vis.voluntariado !== false && <YouthRegistry />}
       </main>
 

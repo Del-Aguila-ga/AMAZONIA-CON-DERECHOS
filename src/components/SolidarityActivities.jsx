@@ -41,15 +41,15 @@ const LORETO_PLACES = [
 const OFFICIAL_LORETO_PROGRAMS = [
   {
     id: 'off-drel-siseve',
-    institution: 'DREL — Dirección Regional de Educación de Loreto',
+    institution: 'GREL / DREL — Educación de Loreto',
     title: 'Talleres de Prevención de Violencia Escolar y Soporte Socioemocional (SíseVe)',
     topic: 'Violencia Escolar y Protección Infantil',
     placeIds: ['all', 'maynas', 'belen', 'punchana', 'sanjuan', 'nauta', 'yurimaguas', 'datem', 'requena', 'ucayali', 'castilla', 'putumayo'],
     locationLabel: 'Toda la Región Loreto (GREL / UGELs y Maynas)',
     description:
-      'Jornadas oficiales de la DREL junto a las UGEL de Loreto y DIRESA Loreto sobre protocolos frente al acoso escolar, uso del portal SíseVe, protección estudiantil y derivación a Centros de Salud Mental Comunitarios.',
-    officialUrl: 'https://www.gob.pe/dreloreto',
-    officialLabel: 'Ver convocatorias en Gob.pe DREL Loreto ↗',
+      'Jornadas oficiales de la Gerencia/Dirección Regional de Educación de Loreto junto a las UGEL y DIRESA Loreto sobre protocolos frente al acoso escolar, portal SíseVe, protección estudiantil y derivación a Centros de Salud Mental Comunitarios.',
+    officialUrl: 'https://www.gob.pe/greloreto',
+    officialLabel: 'Ver portal oficial GREL/DREL Loreto ↗',
   },
   {
     id: 'off-maynas-salud',
@@ -61,7 +61,7 @@ const OFFICIAL_LORETO_PROGRAMS = [
     description:
       'Campañas municipales gratuitas con atención en medicina general, pediatría, obstetricia, odontología, vacunación, descarte de anemia y orientación social en coordinación con postas médicas (IPRESS) y SIS.',
     officialUrl: 'https://www.gob.pe/munimaynas',
-    officialLabel: 'Consultar campañas en Gob.pe Maynas ↗',
+    officialLabel: 'Ver portal oficial Muni. Maynas ↗',
   },
   {
     id: 'off-maynas-demuna',
@@ -73,7 +73,7 @@ const OFFICIAL_LORETO_PROGRAMS = [
     description:
       'Talleres formativos dirigidos a adolescentes y jóvenes sobre habilidades para la vida, prevención de conductas de riesgo, estilos de vida saludables y defensa de derechos fundamentales.',
     officialUrl: 'https://www.gob.pe/munimaynas',
-    officialLabel: 'Ver avisos de DEMUNA Maynas en Gob.pe ↗',
+    officialLabel: 'Ver avisos de Muni. Maynas ↗',
   },
   {
     id: 'off-belen-juventud',
@@ -84,8 +84,20 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Belén (Maynas, Loreto)',
     description:
       'Talleres gratuitos de liderazgo, autoestima y salud sexual responsable, junto a jornadas itinerantes con GERESA Loreto (nutrición, anemia, psicología) y trámites gratuitos de DNI con RENIEC.',
-    officialUrl: 'https://www.gob.pe/institucion/munibelen-loreto/campanas',
-    officialLabel: 'Ver campañas de Muni. Belén en Gob.pe ↗',
+    officialUrl: 'https://www.gob.pe/munibelen-loreto',
+    officialLabel: 'Ver portal oficial Muni. Belén ↗',
+  },
+  {
+    id: 'off-punchana-social',
+    institution: 'Municipalidad Distrital de Punchana',
+    title: 'Programas Sociales, Salud Comunitaria y Atención DEMUNA Punchana',
+    topic: 'Salud Integral y Salud Mental',
+    placeIds: ['punchana', 'maynas'],
+    locationLabel: 'Punchana (Maynas, Loreto)',
+    description:
+      'Campañas municipales de desarrollo social, jornadas preventivas de salud comunitaria y atención gratuita de DEMUNA para la protección de niñas, niños y adolescentes del distrito.',
+    officialUrl: 'https://www.gob.pe/munipunchana',
+    officialLabel: 'Ver portal oficial Muni. Punchana ↗',
   },
   {
     id: 'off-sanjuan-salud',
@@ -96,8 +108,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'San Juan Bautista (Maynas, Loreto)',
     description:
       'Atenciones médicas gratuitas en asentamientos humanos, sesiones demostrativas de alimentos ricos en hierro contra la anemia infantil, sensibilización escolar y programas comunitarios de juventud.',
-    officialUrl: 'https://www.gob.pe/institucion/munisanjuanbautista-loreto/campanas',
-    officialLabel: 'Ver campañas de San Juan Bautista en Gob.pe ↗',
+    officialUrl: 'https://www.gob.pe/munisanjuanbautista-loreto',
+    officialLabel: 'Ver portal oficial San Juan Bautista ↗',
   },
   {
     id: 'off-nauta-familias',
@@ -108,8 +120,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Calle Manuel Pacaya #381, Nauta (Provincia de Loreto)',
     description:
       'Servicios gratuitos de DEMUNA (apoyo psicológico, asesoría legal y protección infantil) y jornadas del programa Familias Saludables en articulación con el Centro de Salud Mental Comunitario Nauta.',
-    officialUrl: 'https://www.gob.pe/13352-municipalidad-provincial-de-loreto-nauta-mpl',
-    officialLabel: 'Ver portal oficial Muni. Loreto-Nauta ↗',
+    officialUrl: 'https://www.muninauta.gob.pe',
+    officialLabel: 'Ver web oficial Muni. Loreto-Nauta ↗',
   },
   {
     id: 'off-yurimaguas-demuna',
@@ -120,8 +132,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Plaza de Armas N° 112-114, Yurimaguas (Alto Amazonas)',
     description:
       'Jornadas médicas gratuitas para niñez, juventudes y población vulnerable junto a charlas de sensibilización, orientación psicológica y defensa de derechos desde la DEMUNA y Gerencia de Programas Sociales.',
-    officialUrl: 'https://www.gob.pe/11417-municipalidad-provincial-de-alto-amazonas-mpaa',
-    officialLabel: 'Ver portal oficial Alto Amazonas ↗',
+    officialUrl: 'https://www.munimpaa.org.pe',
+    officialLabel: 'Ver web oficial Alto Amazonas ↗',
   },
 ];
 

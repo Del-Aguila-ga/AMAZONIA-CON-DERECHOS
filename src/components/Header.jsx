@@ -96,6 +96,12 @@ export default function Header() {
               </a>
             </li>
             <li>
+              <a href="#becas" className="nav-btn-link" onClick={() => setMenuOpen(false)}>
+                <span className="nav-item-index">05</span>
+                <span>Becas y Oportunidades</span>
+              </a>
+            </li>
+            <li>
               <a href="#voluntariado" className="nav-cta" onClick={() => setMenuOpen(false)}>
                 <IconUsers size={16} /> Inscribir Organización / Coordinador
               </a>

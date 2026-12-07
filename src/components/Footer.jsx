@@ -25,6 +25,7 @@ export default function Footer() {
           <nav className="footer-nav-simple" aria-label="Navegación del pie de página">
             <a href="#pobreza" className="footer-quick-link">Pobreza Multidimensional</a>
             <a href="#derechos" className="footer-quick-link">Derechos</a>
+            <a href="#becas" className="footer-quick-link">Becas y Oportunidades</a>
             <a href="#ayuda" className="footer-quick-link urgent-link">Ayuda Urgente</a>
             <a href="#voluntariado" className="footer-quick-link">Registro Voluntariado</a>
           </nav>
