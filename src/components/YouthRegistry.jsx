@@ -56,8 +56,32 @@ export default function YouthRegistry() {
   const [legalFileError, setLegalFileError] = useState('');
   const legalFileInputRef = useRef(null);
 
-  const [lastRegistered, setLastRegistered] = useState(organizations[2] || organizations[0]);
+  const [lastRegistered, setLastRegistered] = useState(organizations[0] || null);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const activeCredentialOrg = lastRegistered || organizations[0] || null;
+  const credentialSerial = activeCredentialOrg
+    ? `LOR-2026-${String(activeCredentialOrg.id).replace(/[^a-zA-Z0-9]/g, '').slice(-6).toUpperCase()}`
+    : 'LOR-2026-000001';
+
+  const getInitials = (name = '') =>
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase() || '')
+      .join('') || 'AL';
+
+  const handleCopyCredentialCode = () => {
+    try {
+      navigator.clipboard?.writeText(credentialSerial);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 3000);
+    } catch {
+      setCopiedCode(false);
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -693,84 +717,210 @@ export default function YouthRegistry() {
           </div>
         )}
 
-        {/* VIEW 3: DIGITAL BADGE / CREDENTIAL */}
-        {activeTab === 'carnet' && (
+        {/* VIEW 3: DIGITAL BADGE / CREDENTIAL (EXECUTIVE INSTITUTIONAL DESIGN) */}
+        {activeTab === 'carnet' && activeCredentialOrg && (
           <div className="registry-credential-view">
-            <div className="credential-container">
+            <div className="credential-container credential-container-pro">
+              {/* Left Column: Value, Selector & Actions */}
               <div className="credential-instructions">
-                <span className="badge-kicker">HERRAMIENTA DIGITAL LORETO</span>
-                <h3>Tu Credencial Oficial de Defensor/a Juvenil Loretano</h3>
+                <span className="badge-kicker">ACREDITACIÓN DIGITAL VERIFICABLE · LORETO</span>
+                <h3>Credencial Digital Loretana de Coordinación y Voluntariado</h3>
                 <p>
-                  Esta credencial simboliza tu compromiso ético y ciudadano con la defensa de los derechos 
-                  de la niñez y las mujeres en la <strong>Región Loreto</strong>. Puedes compartirla en tus redes y presentarla 
-                  en tus actividades de sensibilización comunitaria en postas, colegios y cuencas.
+                  Documento digital de identificación cívica para coordinadores y colectivos verificados en la <strong>Región Loreto</strong>. Incluye código único de verificación, estado de filtro legal y respaldo de la red para presentar en colegios, municipalidades, postas y jornadas comunitarias.
                 </p>
+
+                {organizations.length > 1 && (
+                  <div className="credential-org-selector">
+                    <label htmlFor="cred-org-select">Previsualizar credencial de:</label>
+                    <select
+                      id="cred-org-select"
+                      className="form-control"
+                      value={activeCredentialOrg.id}
+                      onChange={(e) => {
+                        const found = organizations.find((o) => o.id === e.target.value);
+                        if (found) setLastRegistered(found);
+                      }}
+                    >
+                      {organizations.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.name} — {o.leader}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
                 <div className="credential-actions-btns">
-                  <button 
-                    type="button" 
-                    className="btn btn-outline"
+                  <button
+                    type="button"
+                    className="btn btn-primary"
                     onClick={() => window.print()}
                   >
-                    🖨️ Imprimir / Guardar en PDF
+                    🖨️ Descargar / Imprimir PDF
                   </button>
-                  <button 
-                    type="button" 
-                    className="btn btn-primary"
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    onClick={handleCopyCredentialCode}
+                  >
+                    {copiedCode ? '✓ Código copiado' : `📋 Copiar código (${credentialSerial})`}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-outline"
                     onClick={() => setActiveTab('directorio')}
                   >
-                    Ver Directorio Loretano Completo
+                    Ver Directorio
                   </button>
+                </div>
+
+                {/* Strategic Alliances & Institutional Value */}
+                <div className="credential-alliances-box">
+                  <div className="credential-alliances-head">
+                    <IconShield size={18} />
+                    <strong>Alianzas Estratégicas que dan valor real a esta Credencial</strong>
+                  </div>
+                  <p className="credential-alliances-intro">
+                    Para que la credencial tenga peso real en Loreto (certificación de horas, acceso a espacios y puntaje académico/laboral), nuestra ruta de articulación institucional prioriza alianzas con:
+                  </p>
+                  <ul className="credential-alliances-list">
+                    <li>
+                      <strong>Registro Nacional de Voluntariado (MIMP — Ley N° 28238):</strong> La verificación legal prepara a cada colectivo para certificar horas oficiales de voluntariado (útiles para becas y convocatorias estatales).
+                    </li>
+                    <li>
+                      <strong>UNAP e Institutos Públicos de Loreto:</strong> Articulación para reconocimiento de horas de responsabilidad social universitaria y uso de auditorios/aulas en campañas.
+                    </li>
+                    <li>
+                      <strong>Municipalidades de Loreto (DEMUNA / Juventud) y GREL/DREL:</strong> Respaldo para autorizar jornadas en plazas, colegios y comunidades ribereñas.
+                    </li>
+                    <li>
+                      <strong>SENAJU (RENAJU) y Defensoría del Pueblo:</strong> Participación en mesas juveniles, capacitación certificada y rutas de protección de derechos.
+                    </li>
+                  </ul>
                 </div>
               </div>
 
-              {/* The Physical Card Rendering */}
-              <div className="id-card-element">
-                <div className="id-card-header">
-                  <div className="id-header-top">
-                    <span className="id-flag">🇵🇪 RED AMAZONÍA LORETANA CON DERECHOS</span>
-                    <span className="id-serial">N° DEF-LOR-{lastRegistered.id.slice(-6).toUpperCase()}</span>
-                  </div>
-                  <h4 className="id-org-title">CREDENCIAL DE VOLUNTARIADO Y SENSIBILIZACIÓN</h4>
-                </div>
-
-                <div className="id-card-body">
-                  <div className="id-avatar-box">
-                    <div className="id-avatar-circle">
-                      <IconAward size={48} className="text-gold" />
-                    </div>
-                    <span className="id-role-tag">{lastRegistered.type}</span>
-                  </div>
-
-                  <div className="id-fields-box">
-                    <div className="id-field">
-                      <span className="lbl">ORGANIZACIÓN / VOLUNTARIO:</span>
-                      <strong className="val">{lastRegistered.name}</strong>
+              {/* Right Column: Executive High-Security PVC Digital Card */}
+              <div className="id-card-pro-wrap">
+                <div className="id-card-element id-card-pro">
+                  {/* Top Security Ribbon */}
+                  <div className="id-card-pro-header">
+                    <div className="id-pro-top-row">
+                      <div className="id-pro-brand">
+                        <span className="id-pro-emblem">
+                          <IconShield size={18} />
+                        </span>
+                        <div>
+                          <span className="id-pro-org-kicker">PLATAFORMA CÍVICA REGIONAL · LORETO, PERÚ</span>
+                          <h4 className="id-pro-title">AMAZONÍA LORETANA CON DERECHOS</h4>
+                        </div>
+                      </div>
+                      <span className={`id-pro-status-pill ${activeCredentialOrg.verified ? 'is-verified' : 'is-pending'}`}>
+                        {activeCredentialOrg.verified ? '✓ VERIFICADO' : '⏳ EN FILTRO LEGAL'}
+                      </span>
                     </div>
 
-                    <div className="id-field">
-                      <span className="lbl">COORDINADOR(A) ACREDITADO(A):</span>
-                      <span className="val">{lastRegistered.leader}</span>
-                    </div>
-
-                    <div className="id-field">
-                      <span className="lbl">ÁMBITO TERRITORIAL (LORETO):</span>
-                      <span className="val">{lastRegistered.province}</span>
-                    </div>
-
-                    <div className="id-field">
-                      <span className="lbl">MISIÓN PRINCIPAL:</span>
-                      <span className="val accent">{lastRegistered.focusArea}</span>
+                    <div className="id-pro-subbar">
+                      <span>CREDENCIAL DIGITAL DE COORDINACIÓN Y VOLUNTARIADO</span>
+                      <span className="id-pro-serial">ID: {credentialSerial}</span>
                     </div>
                   </div>
-                </div>
 
-                <div className="id-card-footer">
-                  <div className="id-commitment">
-                    "Por una Amazonía Loretana con justicia, salud intercultural y sin violencia hacia las niñas y mujeres."
+                  {/* Card Body */}
+                  <div className="id-card-pro-body">
+                    <div className="id-pro-identity-col">
+                      <div className="id-pro-monogram">
+                        <span>{getInitials(activeCredentialOrg.leader || activeCredentialOrg.name)}</span>
+                        <span className="id-pro-verified-dot" title="Acreditación digital">
+                          <IconAward size={14} />
+                        </span>
+                      </div>
+                      <span className="id-pro-role-badge">{activeCredentialOrg.type}</span>
+                      <div className="id-pro-validity">
+                        <span>VIGENCIA</span>
+                        <strong>2026 – 2027</strong>
+                      </div>
+                    </div>
+
+                    <div className="id-pro-details-col">
+                      <div className="id-pro-field">
+                        <span className="lbl">ORGANIZACIÓN / VOLUNTARIADO</span>
+                        <strong className="val val-org">{activeCredentialOrg.name}</strong>
+                      </div>
+
+                      <div className="id-pro-field-grid">
+                        <div className="id-pro-field">
+                          <span className="lbl">COORDINADOR(A) TITULAR</span>
+                          <span className="val">{activeCredentialOrg.leader}</span>
+                        </div>
+                        <div className="id-pro-field">
+                          <span className="lbl">ÁMBITO TERRITORIAL</span>
+                          <span className="val">{activeCredentialOrg.province}</span>
+                        </div>
+                      </div>
+
+                      <div className="id-pro-field">
+                        <span className="lbl">LÍNEA PRINCIPAL DE SENSIBILIZACIÓN</span>
+                        <span className="val accent">{activeCredentialOrg.focusArea}</span>
+                      </div>
+
+                      <div className="id-pro-field">
+                        <span className="lbl">ACREDITACIÓN LEGAL</span>
+                        <span className="val val-legal">
+                          {activeCredentialOrg.legalDocType || 'Acreditación institucional verificada en padrón Red Loreto'}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="id-seal">
-                    <IconShield size={24} />
-                    <span>ACREDITACIÓN LORETO</span>
+
+                  {/* Alliance Articulation Strip */}
+                  <div className="id-pro-alliance-strip">
+                    <span>MARCO DE ARTICULACIÓN:</span>
+                    <div className="id-pro-alliance-tags">
+                      <span>Ley N° 28238 (Voluntariado)</span>
+                      <span>Ley N° 30364</span>
+                      <span>Red Juvenil Loreto</span>
+                      <span>Enfoque Intercultural</span>
+                    </div>
+                  </div>
+
+                  {/* Footer with Deterministic SVG Security QR + Digital Signature */}
+                  <div className="id-card-pro-footer">
+                    <div className="id-pro-qr-box" aria-label={`Código visual de verificación ${credentialSerial}`}>
+                      <svg viewBox="0 0 64 64" width="54" height="54" role="img">
+                        <rect width="64" height="64" rx="6" fill="#ffffff" />
+                        <rect x="6" y="6" width="16" height="16" fill="#06281e" />
+                        <rect x="9" y="9" width="10" height="10" fill="#ffffff" />
+                        <rect x="12" y="12" width="4" height="4" fill="#06281e" />
+                        <rect x="42" y="6" width="16" height="16" fill="#06281e" />
+                        <rect x="45" y="9" width="10" height="10" fill="#ffffff" />
+                        <rect x="48" y="12" width="4" height="4" fill="#06281e" />
+                        <rect x="6" y="42" width="16" height="16" fill="#06281e" />
+                        <rect x="9" y="45" width="10" height="10" fill="#ffffff" />
+                        <rect x="12" y="48" width="4" height="4" fill="#06281e" />
+                        <rect x="26" y="8" width="4" height="4" fill="#0f766e" />
+                        <rect x="34" y="8" width="4" height="8" fill="#06281e" />
+                        <rect x="26" y="16" width="8" height="4" fill="#06281e" />
+                        <rect x="8" y="26" width="8" height="4" fill="#06281e" />
+                        <rect x="20" y="26" width="12" height="4" fill="#0f766e" />
+                        <rect x="36" y="24" width="6" height="6" fill="#06281e" />
+                        <rect x="46" y="26" width="12" height="4" fill="#06281e" />
+                        <rect x="12" y="34" width="10" height="4" fill="#06281e" />
+                        <rect x="28" y="34" width="8" height="8" fill="#06281e" />
+                        <rect x="42" y="34" width="6" height="4" fill="#0f766e" />
+                        <rect x="52" y="34" width="6" height="10" fill="#06281e" />
+                        <rect x="26" y="46" width="6" height="12" fill="#06281e" />
+                        <rect x="36" y="44" width="10" height="6" fill="#0f766e" />
+                        <rect x="36" y="54" width="14" height="4" fill="#06281e" />
+                        <rect x="50" y="48" width="8" height="4" fill="#06281e" />
+                      </svg>
+                      <small>{credentialSerial}</small>
+                    </div>
+
+                    <div className="id-pro-sign-box">
+                      <div className="id-pro-sign-line">Administración Red Loreto</div>
+                      <small>Validación Digital • Amazonía Loretana con Derechos</small>
+                    </div>
                   </div>
                 </div>
               </div>

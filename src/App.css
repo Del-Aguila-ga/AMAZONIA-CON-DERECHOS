@@ -5741,3 +5741,424 @@
 .beauvoir-dark .official-loreto-card .btn-outline:hover {
   background: rgba(13, 148, 136, 0.42) !important;
 }
+
+/* =========================================================
+   CREDENCIAL DIGITAL LORETANA PROFESIONAL + ALIANZAS
+   ========================================================= */
+.credential-container-pro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 470px);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .credential-container-pro {
+    grid-template-columns: 1fr;
+  }
+}
+
+.credential-org-selector {
+  margin-bottom: 18px;
+}
+
+.credential-org-selector label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-main, #0f172a);
+}
+
+.credential-alliances-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(13, 148, 136, 0.06);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+}
+
+.credential-alliances-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0f766e;
+  margin-bottom: 8px;
+}
+
+.credential-alliances-head strong {
+  font-size: 0.95rem;
+  color: var(--text-main, #0f172a);
+}
+
+.credential-alliances-intro {
+  font-size: 0.85rem !important;
+  margin-bottom: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.credential-alliances-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.credential-alliances-list li {
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--text-muted, #334155);
+}
+
+.credential-alliances-list li strong {
+  color: var(--text-main, #0f172a);
+}
+
+/* Executive PVC Digital ID Card */
+.id-card-pro-wrap {
+  position: relative;
+}
+
+.id-card-pro {
+  border-radius: 18px;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 22px 48px rgba(4, 28, 22, 0.24), 0 0 0 1px rgba(15, 118, 110, 0.14);
+  overflow: hidden;
+  color: #0f172a;
+}
+
+.id-card-pro-header {
+  background: linear-gradient(135deg, #04241b 0%, #0b4a3a 55%, #0e6251 100%);
+  color: #ffffff;
+  padding: 18px 20px 14px;
+  border-bottom: 3px solid #d4af37;
+}
+
+.id-pro-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.id-pro-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-pro-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.id-pro-org-kicker {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+.id-pro-title {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff !important;
+}
+
+.id-pro-status-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.id-pro-status-pill.is-verified {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border: 1px solid rgba(110, 231, 183, 0.55);
+}
+
+.id-pro-status-pill.is-pending {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.55);
+}
+
+.id-pro-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #fef08a;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.id-pro-serial {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.id-card-pro-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 500px) {
+  .id-card-pro-body {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.id-pro-identity-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-pro-monogram {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  border: 2.5px solid #d4af37;
+  color: #ffffff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(6, 78, 59, 0.28);
+}
+
+.id-pro-verified-dot {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #d4af37;
+  color: #04241b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.id-pro-role-badge {
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.id-pro-validity {
+  width: 100%;
+  text-align: center;
+  padding: 6px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.id-pro-validity span {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.id-pro-validity strong {
+  display: block;
+  font-size: 0.78rem;
+  color: #0f172a;
+}
+
+.id-pro-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.id-pro-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 500px) {
+  .id-pro-field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.id-pro-field .lbl {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.id-pro-field .val {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.id-pro-field .val-org {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #04241b;
+}
+
+.id-pro-field .val.accent {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.id-pro-field .val-legal {
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.id-pro-alliance-strip {
+  padding: 10px 20px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.id-pro-alliance-strip > span {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #475569;
+}
+
+.id-pro-alliance-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.id-pro-alliance-tags span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0f766e;
+  border: 1px solid #cbd5e1;
+}
+
+.id-card-pro-footer {
+  padding: 14px 20px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.id-pro-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-pro-qr-box small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.id-pro-sign-box {
+  text-align: right;
+}
+
+.id-pro-sign-line {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #04241b;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid #0f766e;
+  margin-bottom: 3px;
+}
+
+.id-pro-sign-box small {
+  display: block;
+  font-size: 0.66rem;
+  color: #64748b;
+}
+
+/* Dark mode support for the alliances panel & selector */
+.beauvoir-dark .credential-org-selector label,
+.beauvoir-dark .credential-alliances-head strong,
+.beauvoir-dark .credential-alliances-list li strong {
+  color: #ffffff !important;
+}
+
+.beauvoir-dark .credential-alliances-box {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(94, 234, 212, 0.35);
+}
+
+.beauvoir-dark .credential-alliances-head {
+  color: #5eead4;
+}
+
+.beauvoir-dark .credential-alliances-intro,
+.beauvoir-dark .credential-alliances-list li {
+  color: #e2e8f0 !important;
+}
+
+.beauvoir-dark .credential-org-selector .form-control {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: rgba(94, 234, 212, 0.45) !important;
+}
