@@ -14,6 +14,7 @@ create table if not exists public.cms_store (
 create or replace function public.set_cms_store_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -26,6 +27,9 @@ create trigger trg_cms_store_updated_at
 before update on public.cms_store
 for each row
 execute function public.set_cms_store_updated_at();
+
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.cms_store to anon, authenticated;
 
 -- 3. Habilitar Row Level Security (RLS) y políticas de acceso para la web pública + Intranet
 alter table public.cms_store enable row level security;
