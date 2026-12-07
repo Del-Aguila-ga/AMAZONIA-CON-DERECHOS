@@ -78,6 +78,14 @@ export const PROBLEM_TOPICS = [
   'Derechos Ambientales y Territorio',
 ];
 
+export const LEGAL_DOCUMENT_TYPES = [
+  'Partida Registral SUNARP (Asociación Civil / ONG)',
+  'Constancia de Registro Nacional de Voluntariado (MIMP)',
+  'Resolución de Reconocimiento (Municipal / Regional / Universitaria)',
+  'RUC Activo (SUNAT) de la Organización',
+  'Acta de Constitución o Carta de Aval Institucional / Comunal',
+];
+
 const INITIAL_COORDINATORS = [
   {
     id: 'coord-1',
@@ -88,6 +96,10 @@ const INITIAL_COORDINATORS = [
     orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
     province: 'Datem del Marañón (San Lorenzo)',
     accessCode: 'loreto2026',
+    legalDocType: 'Partida Registral SUNARP (Asociación Civil / ONG)',
+    legalDocNumber: 'Partida N° 11048291 - Sede Iquitos',
+    legalDocFileName: 'partida-sunarp-rejia.pdf',
+    legalDocFileData: null,
     status: 'aprobado',
     createdAt: '2026-11-10',
   },
@@ -100,6 +112,10 @@ const INITIAL_COORDINATORS = [
     orgName: 'Voluntariado Universitario Loreto con Derechos',
     province: 'Maynas (Iquitos)',
     accessCode: 'loreto2026',
+    legalDocType: 'Resolución de Reconocimiento (Municipal / Regional / Universitaria)',
+    legalDocNumber: 'Res. Rectoral UNAP N° 0312-2026',
+    legalDocFileName: 'resolucion-voluntariado-unap.pdf',
+    legalDocFileData: null,
     status: 'aprobado',
     createdAt: '2026-11-12',
   },
@@ -112,6 +128,10 @@ const INITIAL_COORDINATORS = [
     orgName: 'Guardianes de la Cuenca del Marañón',
     province: 'Loreto (Nauta)',
     accessCode: 'loreto2026',
+    legalDocType: 'Constancia de Registro Nacional de Voluntariado (MIMP)',
+    legalDocNumber: 'Reg. MIMP-LOR-2025-089',
+    legalDocFileName: 'constancia-mimp-maranon.pdf',
+    legalDocFileData: null,
     status: 'aprobado',
     createdAt: '2026-11-15',
   },
@@ -124,6 +144,10 @@ const INITIAL_COORDINATORS = [
     orgName: 'Juventud Unida del Alto Cenepa',
     province: 'Condorcanqui (El Cenepa / Nieva)',
     accessCode: 'loreto2026',
+    legalDocType: 'Acta de Constitución o Carta de Aval Institucional / Comunal',
+    legalDocNumber: 'Acta Comunal N° 014-2026-CEN',
+    legalDocFileName: 'acta-aval-comunal-cenepa.pdf',
+    legalDocFileData: null,
     status: 'pendiente',
     createdAt: '2026-12-01',
   },
@@ -460,6 +484,10 @@ export function CmsProvider({ children }) {
       description:
         orgPayload.description ||
         'Comprometidos con la sensibilización y defensa de los derechos humanos en Loreto.',
+      legalDocType: orgPayload.legalDocType || LEGAL_DOCUMENT_TYPES[0],
+      legalDocNumber: orgPayload.legalDocNumber || 'Por verificar',
+      legalDocFileName: orgPayload.legalDocFileName || '',
+      legalDocFileData: orgPayload.legalDocFileData || null,
       verified: false,
       status: 'pendiente',
       badges: ['Defensoría Juvenil Loreto', 'En Revisión Admin'],
@@ -475,6 +503,10 @@ export function CmsProvider({ children }) {
       orgName: orgPayload.name,
       province: orgPayload.province,
       focusArea: orgPayload.focusArea,
+      legalDocType: orgPayload.legalDocType || LEGAL_DOCUMENT_TYPES[0],
+      legalDocNumber: orgPayload.legalDocNumber || 'Por verificar',
+      legalDocFileName: orgPayload.legalDocFileName || '',
+      legalDocFileData: orgPayload.legalDocFileData || null,
       accessCode: accessCode.trim() || 'loreto2026',
       status: 'pendiente',
       createdAt: new Date().toISOString().slice(0, 10),

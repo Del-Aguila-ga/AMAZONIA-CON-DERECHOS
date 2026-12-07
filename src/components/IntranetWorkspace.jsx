@@ -148,7 +148,7 @@ export default function IntranetWorkspace() {
   const handleExportOrgsCsv = () => {
     exportToCsv(
       'organizaciones-coordinadores-loreto.csv',
-      ['Organización', 'Tipo', 'Coordinador', 'Correo', 'Teléfono', 'Provincia', 'Miembros', 'Estado'],
+      ['Organización', 'Tipo', 'Coordinador', 'Correo', 'Teléfono', 'Provincia', 'Miembros', 'Tipo Documento Legal', 'N° Documento Legal', 'Archivo Legal', 'Estado'],
       organizations.map((o) => [
         o.name,
         o.type,
@@ -157,9 +157,34 @@ export default function IntranetWorkspace() {
         o.phone,
         o.province,
         o.membersCount,
+        o.legalDocType || 'Registrado',
+        o.legalDocNumber || '—',
+        o.legalDocFileName || '—',
         o.verified ? 'Aprobada' : 'Pendiente / Desaprobada',
       ])
     );
+  };
+
+  const openLegalDocument = async (fileData, fileName) => {
+    if (!fileData) return;
+    try {
+      const response = await fetch(fileData);
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName || 'documento-legal';
+        a.click();
+      }
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch {
+      const a = document.createElement('a');
+      a.href = fileData;
+      a.download = fileName || 'documento-legal';
+      a.click();
+    }
   };
 
   const handleCreateActivity = (e) => {
@@ -341,6 +366,7 @@ export default function IntranetWorkspace() {
                         <th>Coordinador(a)</th>
                         <th>Organización Juvenil</th>
                         <th>Provincia</th>
+                        <th>Documento Legal</th>
                         <th>Línea de Sensibilización</th>
                         <th>Contacto</th>
                         <th>Fecha</th>
@@ -351,7 +377,7 @@ export default function IntranetWorkspace() {
                     <tbody>
                       {coordinators.length === 0 ? (
                         <tr>
-                          <td colSpan={8}>No hay coordinadores registrados.</td>
+                          <td colSpan={9}>No hay coordinadores registrados.</td>
                         </tr>
                       ) : (
                         coordinators.map((c) => (
@@ -359,6 +385,23 @@ export default function IntranetWorkspace() {
                             <td><strong>{c.name}</strong></td>
                             <td>{c.orgName}</td>
                             <td>{c.province}</td>
+                            <td className="intranet-doc-cell">
+                              <strong>{c.legalDocType || 'Sin especificar'}</strong>
+                              <small>{c.legalDocNumber || 'Pendiente de número'}</small>
+                              {c.legalDocFileData ? (
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm intranet-doc-btn"
+                                  onClick={() => openLegalDocument(c.legalDocFileData, c.legalDocFileName)}
+                                >
+                                  📄 Ver documento ({c.legalDocFileName})
+                                </button>
+                              ) : c.legalDocFileName ? (
+                                <span className="intranet-doc-badge">📄 {c.legalDocFileName}</span>
+                              ) : (
+                                <span className="intranet-doc-missing">Sin archivo adjunto</span>
+                              )}
+                            </td>
                             <td>{c.focusArea || 'General DDHH'}</td>
                             <td>
                               <div>{c.email}</div>
@@ -495,6 +538,7 @@ export default function IntranetWorkspace() {
                           <th>Tipo</th>
                           <th>Coordinador</th>
                           <th>Provincia</th>
+                          <th>Documento Legal</th>
                           <th>Miembros</th>
                           <th>Estado</th>
                           <th>Acciones</th>
@@ -507,6 +551,19 @@ export default function IntranetWorkspace() {
                             <td>{org.type}</td>
                             <td>{org.leader}</td>
                             <td>{org.province}</td>
+                            <td className="intranet-doc-cell">
+                              <strong>{org.legalDocType || 'Acreditación institucional'}</strong>
+                              <small>{org.legalDocNumber || 'Verificado en padrón'}</small>
+                              {org.legalDocFileData && (
+                                <button
+                                  type="button"
+                                  className="btn btn-outline btn-sm intranet-doc-btn"
+                                  onClick={() => openLegalDocument(org.legalDocFileData, org.legalDocFileName)}
+                                >
+                                  📄 Ver PDF/Img
+                                </button>
+                              )}
+                            </td>
                             <td>{org.membersCount}</td>
                             <td>
                               <span className={`cms-status-pill ${org.verified ? 'aprobado' : 'pendiente'}`}>

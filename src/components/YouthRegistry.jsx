@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   useCms,
   SENSITIZATION_LINE_GROUPS,
   ALL_SENSITIZATION_LINES,
+  LEGAL_DOCUMENT_TYPES,
 } from '../context/CmsContext';
 import CardCarousel from './CardCarousel';
 import imgJuventud from '../assets/real-awajun-wampis.jpg';
@@ -46,8 +47,14 @@ export default function YouthRegistry() {
     extraLines: [],
     membersCount: 15,
     accessCode: 'loreto2026',
+    legalDocType: LEGAL_DOCUMENT_TYPES[0],
+    legalDocNumber: '',
+    legalDocFileName: '',
+    legalDocFileData: '',
     description: '',
   });
+  const [legalFileError, setLegalFileError] = useState('');
+  const legalFileInputRef = useRef(null);
 
   const [lastRegistered, setLastRegistered] = useState(organizations[2] || organizations[0]);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
@@ -55,6 +62,34 @@ export default function YouthRegistry() {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleLegalFileChange = (e) => {
+    setLegalFileError('');
+    const file = e.target.files?.[0];
+    if (!file) {
+      setFormData((prev) => ({ ...prev, legalDocFileName: '', legalDocFileData: '' }));
+      return;
+    }
+    const maxBytes = 2 * 1024 * 1024; // 2 MB
+    if (file.size > maxBytes) {
+      setLegalFileError('El archivo supera los 2 MB. Sube un PDF o imagen más liviana.');
+      e.target.value = '';
+      setFormData((prev) => ({ ...prev, legalDocFileName: '', legalDocFileData: '' }));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setFormData((prev) => ({
+        ...prev,
+        legalDocFileName: file.name,
+        legalDocFileData: typeof reader.result === 'string' ? reader.result : '',
+      }));
+    };
+    reader.onerror = () => {
+      setLegalFileError('No se pudo leer el archivo. Intenta nuevamente.');
+    };
+    reader.readAsDataURL(file);
   };
 
   const toggleExtraLine = (line) => {
@@ -74,6 +109,10 @@ export default function YouthRegistry() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.leader.trim()) return;
+    if (!formData.legalDocNumber.trim() || !formData.legalDocFileName) {
+      setLegalFileError('Debes indicar el número y adjuntar el documento legal que respalda a tu organización o voluntariado.');
+      return;
+    }
 
     const resolvedFocusArea =
       formData.focusArea === '__otra__'
@@ -109,8 +148,16 @@ export default function YouthRegistry() {
       extraLines: [],
       membersCount: 15,
       accessCode: 'loreto2026',
+      legalDocType: LEGAL_DOCUMENT_TYPES[0],
+      legalDocNumber: '',
+      legalDocFileName: '',
+      legalDocFileData: '',
       description: '',
     });
+    setLegalFileError('');
+    if (legalFileInputRef.current) {
+      legalFileInputRef.current.value = '';
+    }
 
     setTimeout(() => setShowSuccessToast(false), 6000);
   };
@@ -543,6 +590,71 @@ export default function YouthRegistry() {
                       className="form-control"
                       required
                     />
+                  </div>
+                </div>
+
+                {/* Documento Legal de Acreditación */}
+                <div className="legal-doc-fieldset">
+                  <div className="legal-doc-fieldset-head">
+                    <IconShield size={18} />
+                    <div>
+                      <strong>Acreditación Legal de Organización o Voluntariado Confiable *</strong>
+                      <p>
+                        Para proteger a la ciudadanía y a la niñez, la Administradora verificará este documento antes de aprobar tu cuenta de coordinador.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="form-grid-two">
+                    <div className="form-group">
+                      <label>Tipo de Documento Legal *</label>
+                      <select
+                        name="legalDocType"
+                        value={formData.legalDocType}
+                        onChange={handleInputChange}
+                        className="form-control"
+                        required
+                      >
+                        {LEGAL_DOCUMENT_TYPES.map((docType) => (
+                          <option key={docType} value={docType}>
+                            {docType}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="form-group">
+                      <label>N° de Partida, Resolución, RUC o Registro *</label>
+                      <input
+                        type="text"
+                        name="legalDocNumber"
+                        placeholder="Ej. Partida N° 11048291 / RUC 20601234567 / Res. N° 045-2026"
+                        value={formData.legalDocNumber}
+                        onChange={handleInputChange}
+                        className="form-control"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group full-width">
+                    <label>Adjuntar Documento Legal (PDF, JPG o PNG — máx. 2 MB) *</label>
+                    <input
+                      ref={legalFileInputRef}
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.webp"
+                      onChange={handleLegalFileChange}
+                      className="form-control legal-file-input"
+                      required
+                    />
+                    {formData.legalDocFileName && (
+                      <div className="legal-file-chip">
+                        📄 Archivo cargado: <strong>{formData.legalDocFileName}</strong>
+                      </div>
+                    )}
+                    {legalFileError && (
+                      <p className="legal-file-error">{legalFileError}</p>
+                    )}
                   </div>
                 </div>
 
