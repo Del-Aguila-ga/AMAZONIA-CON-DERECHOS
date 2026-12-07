@@ -5531,23 +5531,23 @@
   color: #b45309;
 }
 
-html.beauvoir-dark .legal-doc-fieldset {
-  background: rgba(20, 184, 166, 0.08);
-  border-color: rgba(45, 212, 191, 0.32);
+.beauvoir-dark .legal-doc-fieldset {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(45, 212, 191, 0.42);
 }
 
-html.beauvoir-dark .legal-doc-fieldset-head strong {
-  color: #f8fafc;
+.beauvoir-dark .legal-doc-fieldset-head strong {
+  color: #ffffff !important;
 }
 
-html.beauvoir-dark .legal-doc-fieldset-head p {
-  color: #cbd5e1;
+.beauvoir-dark .legal-doc-fieldset-head p {
+  color: #e2e8f0 !important;
 }
 
-html.beauvoir-dark .legal-file-chip {
-  background: rgba(16, 185, 129, 0.18);
-  color: #a7f3d0;
-  border-color: rgba(52, 211, 153, 0.4);
+.beauvoir-dark .legal-file-chip {
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.45);
 }
 
 /* =========================================================
@@ -5692,32 +5692,54 @@ html.beauvoir-dark .legal-file-chip {
   border-top: 1px solid rgba(148, 163, 184, 0.2);
 }
 
-html.beauvoir-dark .activity-location-menu-bar {
-  background: rgba(20, 184, 166, 0.08);
-  border-color: rgba(45, 212, 191, 0.28);
+.beauvoir-dark .activity-location-menu-bar {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(45, 212, 191, 0.4);
 }
 
-html.beauvoir-dark .activity-location-label strong,
-html.beauvoir-dark .official-loreto-title,
-html.beauvoir-dark .official-loreto-card h4 {
-  color: #f8fafc;
-}
-
-html.beauvoir-dark .activity-location-label span,
-html.beauvoir-dark .official-loreto-subtitle,
-html.beauvoir-dark .official-loc-badge,
-html.beauvoir-dark .official-loreto-card p {
-  color: #cbd5e1;
-}
-
-html.beauvoir-dark .official-loreto-card {
-  background: rgba(15, 23, 42, 0.72);
-  border-color: rgba(148, 163, 184, 0.24);
-}
-
-html.beauvoir-dark .official-inst-badge {
-  background: rgba(45, 212, 191, 0.16);
+.beauvoir-dark .activity-location-label {
   color: #5eead4;
+}
+
+.beauvoir-dark .activity-location-label strong,
+.beauvoir-dark .official-loreto-title,
+.beauvoir-dark .official-loreto-card h4 {
+  color: #ffffff !important;
+}
+
+.beauvoir-dark .activity-location-label span,
+.beauvoir-dark .official-loreto-subtitle,
+.beauvoir-dark .official-loc-badge,
+.beauvoir-dark .official-loreto-card p {
+  color: #e2e8f0 !important;
+}
+
+.beauvoir-dark .activity-location-select {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: rgba(94, 234, 212, 0.45) !important;
+}
+
+.beauvoir-dark .official-loreto-card {
+  background: #0f172a !important;
+  border-color: rgba(94, 234, 212, 0.32) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.beauvoir-dark .official-inst-badge {
+  background: rgba(45, 212, 191, 0.22) !important;
+  color: #99f6e4 !important;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+}
+
+.beauvoir-dark .official-loreto-card .btn-outline {
+  color: #ffffff !important;
+  border-color: rgba(94, 234, 212, 0.65) !important;
+  background: rgba(13, 148, 136, 0.22) !important;
+}
+
+.beauvoir-dark .official-loreto-card .btn-outline:hover {
+  background: rgba(13, 148, 136, 0.42) !important;
 }
 
 /* =========================================================
@@ -5826,24 +5848,36 @@ html.beauvoir-dark .official-inst-badge {
   color: var(--text-muted, #475569);
 }
 
-html.beauvoir-dark .scholarship-card {
-  background: rgba(15, 23, 42, 0.78);
-  border-color: rgba(148, 163, 184, 0.24);
+.beauvoir-dark .scholarship-card {
+  background: #0f172a !important;
+  border-color: rgba(94, 234, 212, 0.32) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-html.beauvoir-dark .scholarship-card-title,
-html.beauvoir-dark .scholarship-target,
-html.beauvoir-dark .scholarships-portal-banner strong {
-  color: #f8fafc;
+.beauvoir-dark .scholarship-card-title,
+.beauvoir-dark .scholarship-target,
+.beauvoir-dark .scholarship-target strong,
+.beauvoir-dark .scholarships-portal-banner strong {
+  color: #ffffff !important;
 }
 
-html.beauvoir-dark .scholarship-coverage,
-html.beauvoir-dark .scholarship-req-list li,
-html.beauvoir-dark .scholarships-portal-banner p {
-  color: #cbd5e1;
+.beauvoir-dark .scholarship-coverage,
+.beauvoir-dark .scholarship-req-list li,
+.beauvoir-dark .scholarships-portal-banner p {
+  color: #e2e8f0 !important;
 }
 
-html.beauvoir-dark .scholarships-portal-banner {
-  background: rgba(20, 184, 166, 0.09);
-  border-color: rgba(45, 212, 191, 0.3);
+.beauvoir-dark .scholarship-req-list li svg {
+  color: #5eead4;
+}
+
+.beauvoir-dark .scholarships-portal-banner {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(94, 234, 212, 0.42) !important;
+}
+
+.beauvoir-dark .scholarships-portal-banner .btn-outline {
+  color: #ffffff !important;
+  border-color: rgba(94, 234, 212, 0.65) !important;
+  background: rgba(13, 148, 136, 0.22) !important;
 }
