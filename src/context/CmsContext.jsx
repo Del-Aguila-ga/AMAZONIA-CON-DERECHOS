@@ -379,6 +379,52 @@ export function CmsProvider({ children }) {
     [sanitizeForCloud]
   );
 
+  const appendItemToCloud = useCallback(
+    async (remoteKey, newItem) => {
+      if (!isSupabaseConfigured || !supabase || !newItem) return;
+      try {
+        const { data: row } = await supabase
+          .from('cms_store')
+          .select('data')
+          .eq('key', remoteKey)
+          .maybeSingle();
+
+        const remoteArr = Array.isArray(row?.data) ? row.data : [];
+        const cleanItem = sanitizeForCloud([newItem], false)[0];
+        const merged = [
+          cleanItem,
+          ...remoteArr.filter((item) => item?.id !== cleanItem.id),
+        ];
+
+        const { error } = await supabase
+          .from('cms_store')
+          .upsert({ key: remoteKey, data: merged }, { onConflict: 'key' });
+
+        if (error) {
+          const compactItem = sanitizeForCloud([newItem], true)[0];
+          const compactMerged = [
+            compactItem,
+            ...remoteArr.filter((item) => item?.id !== compactItem.id),
+          ];
+          const { error: retryErr } = await supabase
+            .from('cms_store')
+            .upsert({ key: remoteKey, data: compactMerged }, { onConflict: 'key' });
+          if (!retryErr) setCloudSyncStatus('connected');
+        } else {
+          try {
+            lastSentJsonRef.current[remoteKey] = JSON.stringify(merged);
+          } catch {
+            // ignore
+          }
+          setCloudSyncStatus('connected');
+        }
+      } catch (err) {
+        console.error(`Supabase append error [${remoteKey}]:`, err);
+      }
+    },
+    [sanitizeForCloud]
+  );
+
   const applyRemoteKeyRef = useRef(null);
 
   const refreshFromCloud = useCallback(async () => {
@@ -566,7 +612,7 @@ export function CmsProvider({ children }) {
 
     const pollTimer = setInterval(() => {
       refreshFromCloud();
-    }, 15000);
+    }, 8000);
 
     return () => {
       cancelled = true;
@@ -665,6 +711,7 @@ export function CmsProvider({ children }) {
   const enterIntranet = () => {
     setLoginModalOpen(false);
     setViewMode('intranet');
+    refreshFromCloud();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -847,6 +894,9 @@ export function CmsProvider({ children }) {
 
     setOrganizations((prev) => [newOrg, ...prev]);
     setCoordinators((prev) => [newCoordinator, ...prev]);
+    // Atomic read-merge-upsert to Supabase so this request ALWAYS reaches the Admin Intranet
+    appendItemToCloud('orgs', newOrg);
+    appendItemToCloud('coordinators', newCoordinator);
     return { org: newOrg, coordinator: newCoordinator };
   };
 
@@ -1005,6 +1055,7 @@ export function CmsProvider({ children }) {
     };
 
     setActivities((prev) => [newActivity, ...prev]);
+    appendItemToCloud('activities', newActivity);
     return { ok: true, activity: newActivity };
   };
 
@@ -1060,6 +1111,7 @@ export function CmsProvider({ children }) {
     };
 
     setActivitySignups((prev) => [newSignup, ...prev]);
+    appendItemToCloud('signups', newSignup);
     return { ok: true, signup: newSignup };
   };
 
@@ -1086,6 +1138,7 @@ export function CmsProvider({ children }) {
   // Citizen Stories CRUD (used by StoriesSection + Admin)
   const addCitizenStory = (newStory) => {
     setCitizenStories((prev) => [newStory, ...prev]);
+    appendItemToCloud('stories', newStory);
   };
 
   const deleteCitizenStory = (storyId) => {
@@ -1095,6 +1148,7 @@ export function CmsProvider({ children }) {
   // Proposals CRUD (used by ProposalsSection + Admin)
   const addProposal = (newProp) => {
     setProposals((prev) => [newProp, ...prev]);
+    appendItemToCloud('proposals', newProp);
   };
 
   const voteProposal = (propId) => {

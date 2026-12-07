@@ -103,7 +103,7 @@ export default function IntranetWorkspace() {
   } = useCms();
 
   // Admin active tab
-  const [adminTab, setAdminTab] = useState('coordinadores'); // 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina' | 'admins'
+  const [adminTab, setAdminTab] = useState('solicitudes'); // 'solicitudes' | 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina' | 'admins'
   // Coordinator active tab
   const [coordTab, setCoordTab] = useState('mensajes'); // 'mensajes' | 'actividades'
 
@@ -320,6 +320,58 @@ export default function IntranetWorkspace() {
   const pendingCoordsCount = coordinators.filter((c) => c.status === 'pendiente').length;
   const pendingActsCount = activities.filter((a) => a.status === 'pendiente').length;
 
+  // Unified Admin Inbox of ALL incoming requests (orgs/coordinators, activities, volunteer signups, citizen stories)
+  const unifiedInboxItems = [
+    ...coordinators
+      .filter((c) => c.status === 'pendiente')
+      .map((c) => ({
+        id: `req-coord-${c.id}`,
+        kind: 'Organización Juvenil / Coordinador',
+        badgeClass: 'pendiente',
+        sender: `${c.name} (${c.orgName})`,
+        detail: `${c.province} · ${c.legalDocType || 'Documento legal adjunto'}`,
+        contact: `${c.email} · ${c.phone}`,
+        date: c.createdAt || 'Hoy',
+        rawType: 'coordinator',
+        raw: c,
+      })),
+    ...activities
+      .filter((a) => a.status === 'pendiente')
+      .map((a) => ({
+        id: `req-act-${a.id}`,
+        kind: 'Actividad Solidaria',
+        badgeClass: 'pendiente',
+        sender: `${a.orgName} (${a.coordinatorName})`,
+        detail: `${a.title} · ${a.location}`,
+        contact: `${a.date} · ${a.time}`,
+        date: a.createdAt || 'Hoy',
+        rawType: 'activity',
+        raw: a,
+      })),
+    ...activitySignups.map((s) => ({
+      id: `req-sup-${s.id}`,
+      kind: 'Voluntario Asistente',
+      badgeClass: 'aprobado',
+      sender: s.fullName,
+      detail: `${getActivityTitle(s.activityId)} — "${s.note}"`,
+      contact: `${s.contact} · ${s.district}`,
+      date: s.createdAt || 'Hoy',
+      rawType: 'signup',
+      raw: s,
+    })),
+    ...citizenStories.map((st) => ({
+      id: `req-story-${st.id}`,
+      kind: 'Relato Ciudadano',
+      badgeClass: 'aprobado',
+      sender: st.author || 'Testigo anónimo',
+      detail: `${st.title} (${st.province || 'Loreto'})`,
+      contact: st.theme || 'Relato público',
+      date: st.date || 'Reciente',
+      rawType: 'story',
+      raw: st,
+    })),
+  ];
+
   return (
     <div className="intranet-shell">
       {/* Intranet Top Header Bar */}
@@ -424,6 +476,13 @@ export default function IntranetWorkspace() {
             <div className="cms-admin-tabs">
               <button
                 type="button"
+                className={`cms-admin-tab ${adminTab === 'solicitudes' ? 'active' : ''}`}
+                onClick={() => setAdminTab('solicitudes')}
+              >
+                📥 Bandeja de Solicitudes ({unifiedInboxItems.length})
+              </button>
+              <button
+                type="button"
                 className={`cms-admin-tab ${adminTab === 'coordinadores' ? 'active' : ''}`}
                 onClick={() => setAdminTab('coordinadores')}
               >
@@ -458,6 +517,168 @@ export default function IntranetWorkspace() {
                 🔐 Claves Administradores ({adminAccounts.length + 1})
               </button>
             </div>
+
+            {/* TAB 0: UNIFIED INCOMING REQUESTS INBOX TABLE */}
+            {adminTab === 'solicitudes' && (
+              <div className="intranet-card">
+                <div className="intranet-card-head">
+                  <div>
+                    <h3>Bandeja Unificada de Solicitudes y Envíos Recibidos</h3>
+                    <p>
+                      Aquí llegan automáticamente en tiempo real todas las inscripciones de organizaciones juveniles, propuestas de actividades, voluntarios asistentes y relatos enviados desde cualquier dispositivo.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={refreshFromCloud}
+                  >
+                    🔄 Buscar nuevas solicitudes
+                  </button>
+                </div>
+
+                {coordDispatchNotice && (
+                  <div className="legal-file-chip" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', width: '100%' }}>
+                    <span>
+                      ✓ Verificado: <strong>{coordDispatchNotice.coord.name}</strong> ({coordDispatchNotice.coord.email}) · Clave: <code>{coordDispatchNotice.code}</code> · Credencial: <code>{getCredentialSerial(coordDispatchNotice.coord)}</code>
+                    </span>
+                    <div className="intranet-table-actions">
+                      <a
+                        href={buildCoordinatorMailto(coordDispatchNotice.coord, coordDispatchNotice.code)}
+                        className="btn btn-primary btn-sm"
+                      >
+                        ✉️ Enviar Credencial y Clave al Correo
+                      </a>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => setCoordDispatchNotice(null)}
+                      >
+                        Cerrar
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="intranet-table-wrap">
+                  <table className="intranet-table">
+                    <thead>
+                      <tr>
+                        <th>Tipo de Solicitud</th>
+                        <th>Remitente / Organización</th>
+                        <th>Detalle</th>
+                        <th>Contacto / Info</th>
+                        <th>Fecha</th>
+                        <th>Acción Rápida</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {unifiedInboxItems.length === 0 ? (
+                        <tr>
+                          <td colSpan={6}>
+                            No hay solicitudes pendientes por revisar en este momento. Cuando alguien se inscriba desde la web aparecerá aquí automáticamente.
+                          </td>
+                        </tr>
+                      ) : (
+                        unifiedInboxItems.map((item) => (
+                          <tr key={item.id}>
+                            <td>
+                              <span className={`cms-status-pill ${item.badgeClass}`}>
+                                {item.kind}
+                              </span>
+                            </td>
+                            <td><strong>{item.sender}</strong></td>
+                            <td className="intranet-msg-cell">{item.detail}</td>
+                            <td><small>{item.contact}</small></td>
+                            <td>{item.date}</td>
+                            <td>
+                              <div className="intranet-table-actions">
+                                {item.rawType === 'coordinator' && (
+                                  <>
+                                    {item.raw.legalDocFileData && (
+                                      <button
+                                        type="button"
+                                        className="btn btn-outline btn-sm"
+                                        onClick={() =>
+                                          openLegalDocument(
+                                            item.raw.legalDocFileData,
+                                            item.raw.legalDocFileName
+                                          )
+                                        }
+                                      >
+                                        📄 Ver Doc
+                                      </button>
+                                    )}
+                                    <button
+                                      type="button"
+                                      className="btn btn-primary btn-sm"
+                                      onClick={() =>
+                                        handleVerifyAndApproveCoordinator(item.raw.id)
+                                      }
+                                    >
+                                      ✓ Aprobar y Enviar Clave
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() =>
+                                        updateCoordinatorStatus(item.raw.id, 'rechazado')
+                                      }
+                                    >
+                                      Desaprobar
+                                    </button>
+                                  </>
+                                )}
+                                {item.rawType === 'activity' && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="btn btn-primary btn-sm"
+                                      onClick={() =>
+                                        updateActivityStatus(item.raw.id, 'aprobada')
+                                      }
+                                    >
+                                      ✓ Aprobar Actividad
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() =>
+                                        updateActivityStatus(item.raw.id, 'rechazada')
+                                      }
+                                    >
+                                      Rechazar
+                                    </button>
+                                  </>
+                                )}
+                                {item.rawType === 'signup' && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => setAdminTab('voluntarios')}
+                                  >
+                                    Ver en Voluntarios →
+                                  </button>
+                                )}
+                                {item.rawType === 'story' && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => setAdminTab('pagina')}
+                                  >
+                                    Gestionar Relato →
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
 
             {/* TAB 1: COORDINADORES TABLE WITH LEGAL VERIFICATION FILTER */}
             {adminTab === 'coordinadores' && (
