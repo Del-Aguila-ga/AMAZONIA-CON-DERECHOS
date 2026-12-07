@@ -41,15 +41,15 @@ const LORETO_PLACES = [
 const OFFICIAL_LORETO_PROGRAMS = [
   {
     id: 'off-drel-siseve',
-    institution: 'GREL / DREL — Educación de Loreto',
+    institution: 'GREL / DREL — Gobierno Regional de Loreto',
     title: 'Talleres de Prevención de Violencia Escolar y Soporte Socioemocional (SíseVe)',
     topic: 'Violencia Escolar y Protección Infantil',
     placeIds: ['all', 'maynas', 'belen', 'punchana', 'sanjuan', 'nauta', 'yurimaguas', 'datem', 'requena', 'ucayali', 'castilla', 'putumayo'],
     locationLabel: 'Toda la Región Loreto (GREL / UGELs y Maynas)',
     description:
-      'Jornadas oficiales de la Gerencia/Dirección Regional de Educación de Loreto junto a las UGEL y DIRESA Loreto sobre protocolos frente al acoso escolar, portal SíseVe, protección estudiantil y derivación a Centros de Salud Mental Comunitarios.',
-    officialUrl: 'https://www.gob.pe/greloreto',
-    officialLabel: 'Ver portal oficial GREL/DREL Loreto ↗',
+      'Jornadas oficiales de la Dirección Regional de Educación de Loreto y el Gobierno Regional junto a las UGEL y DIRESA Loreto sobre protocolos frente al acoso escolar, portal SíseVe y salud mental estudiantil.',
+    officialUrl: 'https://www.gob.pe/institucion/regionloreto/noticias',
+    officialLabel: 'Ver noticias y talleres GORE/DREL Loreto ↗',
   },
   {
     id: 'off-maynas-salud',
@@ -60,8 +60,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Maynas (Iquitos — AA.HH. y pueblos jóvenes)',
     description:
       'Campañas municipales gratuitas con atención en medicina general, pediatría, obstetricia, odontología, vacunación, descarte de anemia y orientación social en coordinación con postas médicas (IPRESS) y SIS.',
-    officialUrl: 'https://www.gob.pe/munimaynas',
-    officialLabel: 'Ver portal oficial Muni. Maynas ↗',
+    officialUrl: 'https://www.gob.pe/institucion/munimaynas/noticias',
+    officialLabel: 'Ver talleres y campañas Muni. Maynas ↗',
   },
   {
     id: 'off-maynas-demuna',
@@ -72,8 +72,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Maynas (Iquitos)',
     description:
       'Talleres formativos dirigidos a adolescentes y jóvenes sobre habilidades para la vida, prevención de conductas de riesgo, estilos de vida saludables y defensa de derechos fundamentales.',
-    officialUrl: 'https://www.gob.pe/munimaynas',
-    officialLabel: 'Ver avisos de Muni. Maynas ↗',
+    officialUrl: 'https://www.gob.pe/institucion/munimaynas/noticias',
+    officialLabel: 'Ver noticias y talleres DEMUNA Maynas ↗',
   },
   {
     id: 'off-belen-juventud',
@@ -84,8 +84,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Belén (Maynas, Loreto)',
     description:
       'Talleres gratuitos de liderazgo, autoestima y salud sexual responsable, junto a jornadas itinerantes con GERESA Loreto (nutrición, anemia, psicología) y trámites gratuitos de DNI con RENIEC.',
-    officialUrl: 'https://www.gob.pe/munibelen-loreto',
-    officialLabel: 'Ver portal oficial Muni. Belén ↗',
+    officialUrl: 'https://www.gob.pe/institucion/munibelen-loreto/noticias',
+    officialLabel: 'Ver noticias y talleres Muni. Belén ↗',
   },
   {
     id: 'off-punchana-social',
@@ -96,8 +96,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'Punchana (Maynas, Loreto)',
     description:
       'Campañas municipales de desarrollo social, jornadas preventivas de salud comunitaria y atención gratuita de DEMUNA para la protección de niñas, niños y adolescentes del distrito.',
-    officialUrl: 'https://www.gob.pe/munipunchana',
-    officialLabel: 'Ver portal oficial Muni. Punchana ↗',
+    officialUrl: 'https://www.gob.pe/institucion/munipunchana/noticias',
+    officialLabel: 'Ver noticias y talleres Muni. Punchana ↗',
   },
   {
     id: 'off-sanjuan-salud',
@@ -108,8 +108,8 @@ const OFFICIAL_LORETO_PROGRAMS = [
     locationLabel: 'San Juan Bautista (Maynas, Loreto)',
     description:
       'Atenciones médicas gratuitas en asentamientos humanos, sesiones demostrativas de alimentos ricos en hierro contra la anemia infantil, sensibilización escolar y programas comunitarios de juventud.',
-    officialUrl: 'https://www.gob.pe/munisanjuanbautista-loreto',
-    officialLabel: 'Ver portal oficial San Juan Bautista ↗',
+    officialUrl: 'https://www.gob.pe/institucion/munisanjuanbautista-loreto/noticias',
+    officialLabel: 'Ver noticias y talleres San Juan Bautista ↗',
   },
   {
     id: 'off-nauta-familias',
@@ -447,7 +447,7 @@ export default function SolidarityActivities() {
                 {placeFilter !== 'all' ? ` — ${selectedPlaceObj.label}` : ''}
               </h3>
               <p className="official-loreto-subtitle">
-                Iniciativas públicas verificadas en portales oficiales del Estado Peruano (gob.pe). Ingresa al enlace institucional de cada entidad para consultar fechas y cronogramas actualizados.
+                Enlaces directos a la sección oficial de <strong>Noticias y Talleres</strong> en Gob.pe de cada municipalidad y del Gobierno Regional de Loreto, donde publican sus convocatorias, campañas médicas y talleres más recientes.
               </p>
             </div>
           </div>
