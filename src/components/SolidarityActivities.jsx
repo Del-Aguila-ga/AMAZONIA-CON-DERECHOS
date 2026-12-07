@@ -157,8 +157,22 @@ export default function SolidarityActivities() {
         {publicActivities.length === 0 ? (
           <div className="no-orgs-found">
             <IconUsers size={38} />
-            <h3>No hay actividades activas en esta línea</h3>
-            <p>Prueba seleccionar otra problemática en los filtros superiores.</p>
+            {activities.filter((a) => a.status === 'aprobada').length === 0 ? (
+              <>
+                <h3>Aún no hay actividades solidarias publicadas</h3>
+                <p>
+                  En esta sección solo se publican actividades <strong>100% reales</strong> propuestas por organizaciones juveniles verificadas y aprobadas por la Administradora.
+                </p>
+                <a href="#voluntariado" className="btn btn-primary btn-sm" style={{ marginTop: '12px' }}>
+                  Inscribir mi organización juvenil para publicar actividades
+                </a>
+              </>
+            ) : (
+              <>
+                <h3>No hay actividades activas en esta línea</h3>
+                <p>Prueba seleccionar otra problemática en los filtros superiores.</p>
+              </>
+            )}
           </div>
         ) : (
           <CardCarousel

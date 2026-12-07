@@ -175,144 +175,12 @@ const INITIAL_COORDINATORS = [
   },
 ];
 
-const INITIAL_ACTIVITIES = [
-  {
-    id: 'act-1',
-    title: 'Jornada Comunitaria de Agua Segura y Filtros Caseros en Belén',
-    topic: 'Agua Segura y Saneamiento Fluvial',
-    description:
-      'Armado y entrega gratuita de filtros bioarena y charlas de prevención de parasitosis infantil para familias de palafitos en la Zona Baja de Belén. Abierto a vecinos, estudiantes y ciudadanos sin pertenecer a un voluntariado.',
-    date: '2026-12-12',
-    time: '08:30 AM',
-    location: 'Embarcadero Zona Baja de Belén, Iquitos (Maynas)',
-    modality: 'Presencial en comunidad',
-    slots: 35,
-    imageKey: 'belen',
-    orgId: 'org-4',
-    orgName: 'Guardianes de la Cuenca del Marañón',
-    coordinatorId: 'coord-3',
-    coordinatorName: 'Marcos Curitima',
-    status: 'aprobada',
-    featured: true,
-    createdAt: '2026-11-28',
-  },
-  {
-    id: 'act-2',
-    title: 'Feria Itinerante: Rutas de Denuncia Línea 100 y Protección Escolar',
-    topic: 'Violencia Escolar y Protección Infantil',
-    description:
-      'Difusión de folletos bilingües (Awajún, Kukama y Castellano), orientación psicológica inicial y mapeo de albergues seguros junto a madres y estudiantes.',
-    date: '2026-12-15',
-    time: '09:00 AM',
-    location: 'Plaza de Armas de San Lorenzo, Datem del Marañón',
-    modality: 'Presencial intercultural',
-    slots: 40,
-    imageKey: 'escuela',
-    orgId: 'org-1',
-    orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
-    coordinatorId: 'coord-1',
-    coordinatorName: 'Katsun Antunish',
-    status: 'aprobada',
-    featured: true,
-    createdAt: '2026-11-29',
-  },
-  {
-    id: 'act-3',
-    title: 'Brigada Solidaria de Orientación VIH/TARV y Consultorio Legal UNAP',
-    topic: 'Salud Intercultural y Prevención VIH/TARV',
-    description:
-      'Acompañamiento ciudadano para pruebas rápidas confidenciales, información sobre tratamiento TARV gratuito (Línea 113) y redacción de quejas ante Defensoría del Pueblo por desabastecimiento.',
-    date: '2026-12-19',
-    time: '03:00 PM',
-    location: 'Malecón de Nauta / Embarcadero Río Marañón',
-    modality: 'Brigada fluvial abierta',
-    slots: 30,
-    imageKey: 'posta',
-    orgId: 'org-3',
-    orgName: 'Voluntariado Universitario Loreto con Derechos',
-    coordinatorId: 'coord-2',
-    coordinatorName: 'Camila Rengifo Pinedo',
-    status: 'aprobada',
-    featured: false,
-    createdAt: '2026-11-30',
-  },
-  {
-    id: 'act-4',
-    title: 'Colecta Solidaria de Kits Escolares y Útiles de Higiene para Cuencas',
-    topic: 'Educación Bilingüe y Residencias Seguras',
-    description:
-      'Acopio ciudadano en Iquitos y despacho en lancha hacia escuelas secundarias rurales del río Tigre y Alto Marañón. Cualquier persona puede sumarse donando 1 hora de empaque o materiales.',
-    date: '2026-12-22',
-    time: '10:00 AM',
-    location: 'Centro Cívico / Plaza 28 de Julio, Iquitos',
-    modality: 'Acopio ciudadano abierto',
-    slots: 50,
-    imageKey: 'lancha',
-    orgId: 'org-3',
-    orgName: 'Voluntariado Universitario Loreto con Derechos',
-    coordinatorId: 'coord-2',
-    coordinatorName: 'Camila Rengifo Pinedo',
-    status: 'aprobada',
-    featured: false,
-    createdAt: '2026-12-01',
-  },
-  {
-    id: 'act-5',
-    title: 'Asamblea Juvenil de Vigilancia de Albergues en Alto Amazonas',
-    topic: 'Violencia Escolar y Protección Infantil',
-    description:
-      'Propuesta enviada por voceros juveniles para conformar comités de vigilancia ciudadana junto a padres de familia y rondas.',
-    date: '2026-12-26',
-    time: '04:00 PM',
-    location: 'Yurimaguas, Alto Amazonas',
-    modality: 'Presencial abierto a vecinos',
-    slots: 45,
-    imageKey: 'escuela',
-    orgId: 'org-1',
-    orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
-    coordinatorId: 'coord-1',
-    coordinatorName: 'Katsun Antunish',
-    status: 'pendiente',
-    featured: false,
-    createdAt: '2026-12-02',
-  },
-];
+const DEMO_ACTIVITY_IDS = new Set(['act-1', 'act-2', 'act-3', 'act-4', 'act-5']);
+const DEMO_SIGNUP_IDS = new Set(['sup-1', 'sup-2', 'sup-3']);
 
-const INITIAL_SIGNUPS = [
-  {
-    id: 'sup-1',
-    activityId: 'act-1',
-    fullName: 'Lucía Paredes Ríos',
-    contact: '965 201 445',
-    district: 'Punchana, Maynas',
-    availability: 'Mañana completa',
-    note: 'Hola coordinador, no pertenezco a ningún colectivo pero quiero apoyar repartiendo filtros en Belén.',
-    readByCoordinator: false,
-    createdAt: '2026-12-01',
-  },
-  {
-    id: 'sup-2',
-    activityId: 'act-1',
-    fullName: 'Jhonatan Tamani',
-    contact: 'jtamani@gmail.com',
-    district: 'Belén, Iquitos',
-    availability: 'Todo el horario',
-    note: 'Tengo disponibilidad desde las 8 AM y conozco los embarcaderos de Zona Baja.',
-    readByCoordinator: true,
-    createdAt: '2026-12-01',
-  },
-  {
-    id: 'sup-3',
-    activityId: 'act-2',
-    fullName: 'Elena Shajian',
-    contact: '942 889 102',
-    district: 'San Lorenzo',
-    availability: 'Todo el horario',
-    note: 'Hola, puedo apoyar traduciendo los folletos de la Línea 100 al awajún durante la feria.',
-    readByCoordinator: false,
-    createdAt: '2026-12-01',
-  },
-];
+const INITIAL_ACTIVITIES = [];
+
+const INITIAL_SIGNUPS = [];
 
 export const DEFAULT_ATTENDANCE_FORM_CONFIG = {
   enabled: true,
@@ -374,12 +242,18 @@ export function CmsProvider({ children }) {
       return { ...c, accessCode: code };
     });
   });
-  const [activities, setActivities] = useState(() =>
-    safeLoad(KEYS.activities, INITIAL_ACTIVITIES)
-  );
-  const [activitySignups, setActivitySignups] = useState(() =>
-    safeLoad(KEYS.signups, INITIAL_SIGNUPS)
-  );
+  const [activities, setActivities] = useState(() => {
+    const loaded = safeLoad(KEYS.activities, INITIAL_ACTIVITIES);
+    return Array.isArray(loaded)
+      ? loaded.filter((a) => !DEMO_ACTIVITY_IDS.has(a.id))
+      : [];
+  });
+  const [activitySignups, setActivitySignups] = useState(() => {
+    const loaded = safeLoad(KEYS.signups, INITIAL_SIGNUPS);
+    return Array.isArray(loaded)
+      ? loaded.filter((s) => !DEMO_SIGNUP_IDS.has(s.id) && !DEMO_ACTIVITY_IDS.has(s.activityId))
+      : [];
+  });
   const [citizenStories, setCitizenStories] = useState(() => {
     const loaded = safeLoad(KEYS.stories, []);
     return Array.isArray(loaded) ? loaded : [];
