@@ -104,8 +104,8 @@ export default function IntranetWorkspace() {
 
   // Admin active tab
   const [adminTab, setAdminTab] = useState('solicitudes'); // 'solicitudes' | 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina' | 'admins'
-  // Coordinator active tab
-  const [coordTab, setCoordTab] = useState('mensajes'); // 'mensajes' | 'actividades'
+  // Coordinator active tab (starts directly on easy publish tab)
+  const [coordTab, setCoordTab] = useState('publicar'); // 'publicar' | 'actividades' | 'mensajes' | 'credencial'
 
   // Coordinator filter in Admin tab + key dispatch feedback
   const [coordFilter, setCoordFilter] = useState('all'); // 'all' | 'pendiente' | 'aprobado' | 'rechazado'
@@ -134,6 +134,8 @@ export default function IntranetWorkspace() {
     modality: 'Presencial abierta a ciudadanos',
     slots: 30,
     imageKey: 'belen',
+    customImageUrl: '',
+    customImageName: '',
     description: '',
   };
   const [activityForm, setActivityForm, clearActivityDraft] = usePersistentDraft(
@@ -142,6 +144,65 @@ export default function IntranetWorkspace() {
   );
   const [coordNotice, setCoordNotice] = useState('');
   const [coordError, setCoordError] = useState('');
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const getPhotoSrcByKey = (key) =>
+    PHOTO_OPTIONS.find((p) => p.key === key)?.src || imgBelen;
+
+  const compressActivityImage = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 960;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const width = Math.round(img.width * scale);
+          const height = Math.round(img.height * scale);
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          resolve(compressedDataUrl);
+        };
+        img.onerror = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        img.src = typeof reader.result === 'string' ? reader.result : '';
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  const handleActivityPhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    setCoordError('');
+    try {
+      const compressed = await compressActivityImage(file);
+      setActivityForm((prev) => ({
+        ...prev,
+        customImageUrl: compressed,
+        customImageName: file.name,
+      }));
+    } catch {
+      setCoordError('No se pudo procesar la imagen. Intenta con otra foto JPG o PNG.');
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const getContactHref = (contact = '') => {
+    const clean = contact.trim();
+    if (clean.includes('@')) return `mailto:${clean}`;
+    const digits = clean.replace(/[^\d]/g, '');
+    if (digits.length >= 9) {
+      const withCountry = digits.startsWith('51') ? digits : `51${digits}`;
+      return `https://wa.me/${withCountry}`;
+    }
+    return `tel:${clean}`;
+  };
 
   const statusLabel = (st) => {
     if (st === 'aprobado' || st === 'aprobada') return 'Aprobado';
@@ -1616,7 +1677,46 @@ export default function IntranetWorkspace() {
               </div>
             ) : (
               <>
+                {/* Friendly 3-step visual guide for coordinators */}
+                <div className="coord-guide-steps">
+                  <div className="coord-guide-step">
+                    <span className="coord-guide-num">1</span>
+                    <div>
+                      <strong>Publica tu actividad y sube tu foto</strong>
+                      <span>Completa los datos y adjunta una foto real desde tu celular o PC.</span>
+                    </div>
+                  </div>
+                  <div className="coord-guide-step">
+                    <span className="coord-guide-num">2</span>
+                    <div>
+                      <strong>Aprobación rápida de Administradora</strong>
+                      <span>Tu actividad entra en revisión y al aprobarse se publica en la web.</span>
+                    </div>
+                  </div>
+                  <div className="coord-guide-step">
+                    <span className="coord-guide-num">3</span>
+                    <div>
+                      <strong>Recibe voluntarios como mensajes</strong>
+                      <span>Quienes se sumen aparecerán en "Mensajes de Voluntarios" listos para contactar.</span>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="cms-admin-tabs">
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${coordTab === 'publicar' ? 'active' : ''}`}
+                    onClick={() => setCoordTab('publicar')}
+                  >
+                    ➕ Publicar Actividad y Foto
+                  </button>
+                  <button
+                    type="button"
+                    className={`cms-admin-tab ${coordTab === 'actividades' ? 'active' : ''}`}
+                    onClick={() => setCoordTab('actividades')}
+                  >
+                    📋 Mis Actividades ({myActivities.length})
+                  </button>
                   <button
                     type="button"
                     className={`cms-admin-tab ${coordTab === 'mensajes' ? 'active' : ''}`}
@@ -1626,28 +1726,272 @@ export default function IntranetWorkspace() {
                   </button>
                   <button
                     type="button"
-                    className={`cms-admin-tab ${coordTab === 'actividades' ? 'active' : ''}`}
-                    onClick={() => setCoordTab('actividades')}
-                  >
-                    Mis Actividades Solidarias ({myActivities.length})
-                  </button>
-                  <button
-                    type="button"
                     className={`cms-admin-tab ${coordTab === 'credencial' ? 'active' : ''}`}
                     onClick={() => setCoordTab('credencial')}
                   >
-                    🪪 Mi Credencial Digital Oficial
+                    🪪 Mi Credencial Digital
                   </button>
                 </div>
 
-                {/* COORDINATOR TAB 1: VOLUNTEER ATTENDANCE AS MESSAGES TABLE */}
+                {/* COORDINATOR TAB 1: EASY PUBLISH WITH CUSTOM PHOTO + LIVE PREVIEW */}
+                {coordTab === 'publicar' && (
+                  <div className="intranet-card">
+                    <div className="intranet-card-head">
+                      <div>
+                        <h3>
+                          <IconSparkles size={18} /> Publicar Nueva Actividad Solidaria
+                        </h3>
+                        <p>
+                          Llena estos campos sencillos y sube tu propia foto. A la derecha verás en vivo cómo aparecerá en la página web.
+                        </p>
+                      </div>
+                    </div>
+
+                    {coordNotice && (
+                      <div className="stories-publish-toast" role="status">
+                        <IconCheckCircle2 size={18} />
+                        <span>{coordNotice}</span>
+                      </div>
+                    )}
+                    {coordError && (
+                      <div className="story-form-error" role="alert">
+                        {coordError}
+                      </div>
+                    )}
+
+                    <div className="coord-publish-layout">
+                      <form onSubmit={handleCreateActivity}>
+                        <div className="form-grid-two">
+                          <div className="form-group full-width">
+                            <label>1. ¿Cómo se llama tu actividad? *</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. Jornada de Salud Mental y Arte Juvenil en Iquitos"
+                              value={activityForm.title}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, title: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>2. Problemática que atiende *</label>
+                            <select
+                              className="form-control"
+                              value={activityForm.topic}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, topic: e.target.value }))
+                              }
+                            >
+                              {PROBLEM_TOPICS.map((t) => (
+                                <option key={t} value={t}>{t}</option>
+                              ))}
+                            </select>
+                          </div>
+
+                          <div className="form-group">
+                            <label>3. Lugar exacto (distrito / cuenca) *</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. Plaza 28 de Julio, Iquitos (Maynas)"
+                              value={activityForm.location}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, location: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>4. Fecha</label>
+                            <input
+                              type="date"
+                              className="form-control"
+                              value={activityForm.date}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, date: e.target.value }))
+                              }
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>5. Hora</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. 09:00 AM"
+                              value={activityForm.time}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, time: e.target.value }))
+                              }
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>6. Modalidad</label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="Ej. Presencial abierta a ciudadanos"
+                              value={activityForm.modality}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, modality: e.target.value }))
+                              }
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label>7. Cupos disponibles</label>
+                            <input
+                              type="number"
+                              min={5}
+                              max={500}
+                              className="form-control"
+                              value={activityForm.slots}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, slots: e.target.value }))
+                              }
+                            />
+                          </div>
+
+                          <div className="form-group full-width">
+                            <label>8. Explica qué harán y cómo pueden ayudar los ciudadanos *</label>
+                            <textarea
+                              rows={3}
+                              className="form-control"
+                              placeholder="Cuenta brevemente de qué trata la jornada, qué llevar y cómo pueden sumarse personas que no pertenecen a un voluntariado..."
+                              value={activityForm.description}
+                              onChange={(e) =>
+                                setActivityForm((p) => ({ ...p, description: e.target.value }))
+                              }
+                              required
+                            />
+                          </div>
+                        </div>
+
+                        {/* Upload Own Photo */}
+                        <div className="form-group full-width" style={{ marginTop: '12px' }}>
+                          <label>9. Sube tu propia foto o afiche de la actividad (desde celular o PC)</label>
+                          <div className="coord-upload-dropzone">
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="form-control legal-file-input"
+                              onChange={handleActivityPhotoUpload}
+                            />
+                            {uploadingPhoto && <small>Optimizando imagen para publicar...</small>}
+                            {activityForm.customImageUrl ? (
+                              <div className="coord-upload-preview-row">
+                                <img
+                                  src={activityForm.customImageUrl}
+                                  alt="Foto subida por coordinador"
+                                  className="coord-upload-thumb"
+                                />
+                                <div>
+                                  <strong>✓ Foto propia lista: {activityForm.customImageName || 'Imagen cargada'}</strong>
+                                  <div>
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      style={{ marginTop: '6px' }}
+                                      onClick={() =>
+                                        setActivityForm((p) => ({
+                                          ...p,
+                                          customImageUrl: '',
+                                          customImageName: '',
+                                        }))
+                                      }
+                                    >
+                                      Quitar foto propia
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <small>
+                                Si aún no tienes foto propia, puedes elegir abajo una imagen referencial de Loreto:
+                              </small>
+                            )}
+                          </div>
+                        </div>
+
+                        {!activityForm.customImageUrl && (
+                          <div className="form-group full-width" style={{ marginTop: '10px' }}>
+                            <div className="story-photo-picker">
+                              {PHOTO_OPTIONS.map((p) => (
+                                <button
+                                  key={p.key}
+                                  type="button"
+                                  className={`story-photo-choice ${activityForm.imageKey === p.key ? 'active' : ''}`}
+                                  onClick={() =>
+                                    setActivityForm((prev) => ({ ...prev, imageKey: p.key }))
+                                  }
+                                >
+                                  <img src={p.src} alt={p.label} />
+                                  <span>{p.label}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        <div style={{ marginTop: '16px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                          <button type="submit" className="btn btn-primary">
+                            🚀 Enviar Actividad para Aprobación
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-outline"
+                            onClick={() => setCoordTab('actividades')}
+                          >
+                            Ver Mis Actividades ({myActivities.length})
+                          </button>
+                        </div>
+                      </form>
+
+                      {/* Live Preview Card */}
+                      <aside className="coord-live-preview-box" aria-label="Vista previa de tu actividad">
+                        <span className="coord-live-preview-kicker">👁️ VISTA PREVIA EN VIVO</span>
+                        <div className="coord-preview-card">
+                          <div className="coord-preview-media">
+                            <img
+                              src={activityForm.customImageUrl || getPhotoSrcByKey(activityForm.imageKey)}
+                              alt="Vista previa de actividad"
+                            />
+                            <span className="activity-date-pill">
+                              📅 {activityForm.date || 'Fecha'} · {activityForm.time || 'Hora'}
+                            </span>
+                          </div>
+                          <div className="coord-preview-body">
+                            <span className="story-tab-badge">{activityForm.topic}</span>
+                            <h4>{activityForm.title.trim() || 'Título de tu actividad solidaria'}</h4>
+                            <p>
+                              {activityForm.description.trim() ||
+                                'Aquí aparecerá la descripción de tu actividad para que los ciudadanos de Loreto se animen a participar.'}
+                            </p>
+                            <div className="coord-preview-meta">
+                              <span>📍 {activityForm.location.trim() || 'Lugar o cuenca en Loreto'}</span>
+                              <span>👥 {activityForm.slots || 30} cupos · {activityForm.modality}</span>
+                              <span>🏢 {activeCoordinator.orgName}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </aside>
+                    </div>
+                  </div>
+                )}
+
+                {/* COORDINATOR TAB 2: VOLUNTEER ATTENDANCE AS MESSAGES TABLE */}
                 {coordTab === 'mensajes' && (
                   <div className="intranet-card">
                     <div className="intranet-card-head">
                       <div>
                         <h3>Bandeja de Mensajes — Voluntarios / Ciudadanos que Asisten a tus Actividades</h3>
                         <p>
-                          Cada ciudadano que llena el formulario <em>"Asistir a la actividad"</em> aparece aquí como mensaje para que coordines con él.
+                          Cada ciudadano que llena el formulario <em>"Asistir a la actividad"</em> aparece aquí como mensaje para que coordines con él en un clic.
                         </p>
                       </div>
                     </div>
@@ -1663,7 +2007,7 @@ export default function IntranetWorkspace() {
                             <th>Distrito y Turno</th>
                             <th>Contacto</th>
                             <th>Fecha</th>
-                            <th>Acción</th>
+                            <th>Acciones</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1696,13 +2040,23 @@ export default function IntranetWorkspace() {
                                 <td><strong>{msg.contact}</strong></td>
                                 <td>{msg.createdAt}</td>
                                 <td>
-                                  <button
-                                    type="button"
-                                    className="btn btn-outline btn-sm"
-                                    onClick={() => toggleSignupRead(msg.id)}
-                                  >
-                                    {msg.readByCoordinator ? 'Marcar nuevo' : '✓ Marcar leído'}
-                                  </button>
+                                  <div className="intranet-table-actions">
+                                    <a
+                                      href={getContactHref(msg.contact)}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="btn btn-primary btn-sm"
+                                    >
+                                      💬 Contactar
+                                    </a>
+                                    <button
+                                      type="button"
+                                      className="btn btn-outline btn-sm"
+                                      onClick={() => toggleSignupRead(msg.id)}
+                                    >
+                                      {msg.readByCoordinator ? 'Marcar nuevo' : '✓ Leído'}
+                                    </button>
+                                  </div>
                                 </td>
                               </tr>
                             ))
@@ -1713,223 +2067,95 @@ export default function IntranetWorkspace() {
                   </div>
                 )}
 
-                {/* COORDINATOR TAB 2: PUBLISH & TRACK ACTIVITIES TABLE */}
+                {/* COORDINATOR TAB 3: TRACK MY ACTIVITIES TABLE */}
                 {coordTab === 'actividades' && (
-                  <div className="intranet-stack">
-                    <div className="intranet-card">
-                      <h3>
-                        <IconSparkles size={18} /> Enviar Nueva Actividad Solidaria (Con Aprobación de Admin)
-                      </h3>
-                      <p className="cms-card-hint">
-                        Al enviarla entra en estado <strong>Pendiente</strong> hasta que la Administradora la apruebe en la Intranet.
-                      </p>
-
-                      {coordNotice && (
-                        <div className="stories-publish-toast" role="status">
-                          <IconCheckCircle2 size={18} />
-                          <span>{coordNotice}</span>
-                        </div>
-                      )}
-                      {coordError && (
-                        <div className="story-form-error" role="alert">
-                          {coordError}
-                        </div>
-                      )}
-
-                      <form onSubmit={handleCreateActivity}>
-                        <div className="form-grid-two">
-                          <div className="form-group full-width">
-                            <label>Título de la Actividad Solidaria *</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              placeholder="Ej. Campaña de Agua Segura en Nanay"
-                              value={activityForm.title}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, title: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Problemática vinculada *</label>
-                            <select
-                              className="form-control"
-                              value={activityForm.topic}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, topic: e.target.value }))
-                              }
-                            >
-                              {PROBLEM_TOPICS.map((t) => (
-                                <option key={t} value={t}>{t}</option>
-                              ))}
-                            </select>
-                          </div>
-                          <div className="form-group">
-                            <label>Lugar / Cuenca exacta *</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              placeholder="Ej. Plaza Bolognesi, Iquitos"
-                              value={activityForm.location}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, location: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Fecha</label>
-                            <input
-                              type="date"
-                              className="form-control"
-                              value={activityForm.date}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, date: e.target.value }))
-                              }
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Hora</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={activityForm.time}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, time: e.target.value }))
-                              }
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Modalidad</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={activityForm.modality}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, modality: e.target.value }))
-                              }
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>Cupos ciudadanos</label>
-                            <input
-                              type="number"
-                              min={5}
-                              max={500}
-                              className="form-control"
-                              value={activityForm.slots}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, slots: e.target.value }))
-                              }
-                            />
-                          </div>
-                          <div className="form-group full-width">
-                            <label>Descripción de la actividad *</label>
-                            <textarea
-                              rows={3}
-                              className="form-control"
-                              value={activityForm.description}
-                              onChange={(e) =>
-                                setActivityForm((p) => ({ ...p, description: e.target.value }))
-                              }
-                              required
-                            />
-                          </div>
-                        </div>
-
-                        <div className="form-group full-width" style={{ marginTop: '10px' }}>
-                          <label>Fotografía real de contexto</label>
-                          <div className="story-photo-picker">
-                            {PHOTO_OPTIONS.map((p) => (
-                              <button
-                                key={p.key}
-                                type="button"
-                                className={`story-photo-choice ${activityForm.imageKey === p.key ? 'active' : ''}`}
-                                onClick={() =>
-                                  setActivityForm((prev) => ({ ...prev, imageKey: p.key }))
-                                }
-                              >
-                                <img src={p.src} alt={p.label} />
-                                <span>{p.label}</span>
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div style={{ marginTop: '14px' }}>
-                          <button type="submit" className="btn btn-primary btn-sm">
-                            Enviar Actividad para Aprobación
-                          </button>
-                        </div>
-                      </form>
+                  <div className="intranet-card">
+                    <div className="intranet-card-head">
+                      <div>
+                        <h3>Tabla de Actividades de tu Organización ({myActivities.length})</h3>
+                        <p>Revisa el estado de aprobación de tus actividades y cuántos ciudadanos se han sumado.</p>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => setCoordTab('publicar')}
+                      >
+                        ➕ Publicar Nueva Actividad
+                      </button>
                     </div>
-
-                    <div className="intranet-card">
-                      <h3>Tabla de Actividades de tu Organización ({myActivities.length})</h3>
-                      <div className="intranet-table-wrap">
-                        <table className="intranet-table">
-                          <thead>
+                    <div className="intranet-table-wrap">
+                      <table className="intranet-table">
+                        <thead>
+                          <tr>
+                            <th>Actividad y Foto</th>
+                            <th>Problemática</th>
+                            <th>Fecha y Lugar</th>
+                            <th>Voluntarios / Cupo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {myActivities.length === 0 ? (
                             <tr>
-                              <th>Actividad</th>
-                              <th>Problemática</th>
-                              <th>Fecha y Lugar</th>
-                              <th>Mensajes / Cupo</th>
-                              <th>Estado</th>
-                              <th>Acciones</th>
+                              <td colSpan={6}>
+                                Aún no has publicado actividades solidarias. Pulsa <strong>"➕ Publicar Nueva Actividad"</strong> para enviar la primera con tu propia foto.
+                              </td>
                             </tr>
-                          </thead>
-                          <tbody>
-                            {myActivities.length === 0 ? (
-                              <tr>
-                                <td colSpan={6}>Aún no has enviado actividades solidarias.</td>
-                              </tr>
-                            ) : (
-                              myActivities.map((act) => {
-                                const count = activitySignups.filter(
-                                  (s) => s.activityId === act.id
-                                ).length;
-                                return (
-                                  <tr key={act.id}>
-                                    <td><strong>{act.title}</strong></td>
-                                    <td>{act.topic}</td>
-                                    <td>
-                                      <div>{act.date} · {act.time}</div>
-                                      <small>{act.location}</small>
-                                    </td>
-                                    <td>{count} / {act.slots}</td>
-                                    <td>
-                                      <span className={`cms-status-pill ${act.status}`}>
-                                        {statusLabel(act.status)}
-                                      </span>
-                                    </td>
-                                    <td>
-                                      <div className="intranet-table-actions">
-                                        {act.status === 'aprobada' && (
-                                          <button
-                                            type="button"
-                                            className="btn btn-outline btn-sm"
-                                            onClick={() => updateActivityStatus(act.id, 'pausada')}
-                                          >
-                                            Pausar
-                                          </button>
-                                        )}
+                          ) : (
+                            myActivities.map((act) => {
+                              const count = activitySignups.filter(
+                                (s) => s.activityId === act.id
+                              ).length;
+                              return (
+                                <tr key={act.id}>
+                                  <td>
+                                    <div className="intranet-activity-title-cell">
+                                      <img
+                                        src={act.customImageUrl || getPhotoSrcByKey(act.imageKey)}
+                                        alt={act.title}
+                                        className="intranet-activity-thumb"
+                                      />
+                                      <strong>{act.title}</strong>
+                                    </div>
+                                  </td>
+                                  <td>{act.topic}</td>
+                                  <td>
+                                    <div>{act.date} · {act.time}</div>
+                                    <small>{act.location}</small>
+                                  </td>
+                                  <td>{count} / {act.slots}</td>
+                                  <td>
+                                    <span className={`cms-status-pill ${act.status}`}>
+                                      {statusLabel(act.status)}
+                                    </span>
+                                  </td>
+                                  <td>
+                                    <div className="intranet-table-actions">
+                                      {act.status === 'aprobada' && (
                                         <button
                                           type="button"
-                                          className="btn btn-sm story-delete-citizen-btn"
-                                          onClick={() => deleteActivity(act.id)}
+                                          className="btn btn-outline btn-sm"
+                                          onClick={() => updateActivityStatus(act.id, 'pausada')}
                                         >
-                                          Retirar
+                                          Pausar
                                         </button>
-                                      </div>
-                                    </td>
-                                  </tr>
-                                );
-                              })
-                            )}
-                          </tbody>
-                        </table>
-                      </div>
+                                      )}
+                                      <button
+                                        type="button"
+                                        className="btn btn-sm story-delete-citizen-btn"
+                                        onClick={() => deleteActivity(act.id)}
+                                      >
+                                        Retirar
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })
+                          )}
+                        </tbody>
+                      </table>
                     </div>
                   </div>
                 )}

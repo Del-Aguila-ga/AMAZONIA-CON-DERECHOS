@@ -334,7 +334,15 @@ export function CmsProvider({ children }) {
           item.legalDocFileData.startsWith('blob:') ||
           item.legalDocFileData.length > maxDataLen
         ) {
-          return { ...item, legalDocFileData: null };
+          item = { ...item, legalDocFileData: null };
+        }
+      }
+      if (typeof item.customImageUrl === 'string') {
+        if (
+          item.customImageUrl.startsWith('blob:') ||
+          item.customImageUrl.length > maxDataLen
+        ) {
+          item = { ...item, customImageUrl: '' };
         }
       }
       return item;
@@ -1045,6 +1053,8 @@ export function CmsProvider({ children }) {
       modality: activityData.modality || 'Presencial abierto',
       slots: Math.max(5, parseInt(activityData.slots, 10) || 25),
       imageKey: activityData.imageKey || 'belen',
+      customImageUrl: activityData.customImageUrl || '',
+      customImageName: activityData.customImageName || '',
       orgId: coord?.orgId || 'admin-red',
       orgName: coord?.orgName || 'Administración General Amazonía',
       coordinatorId: coord?.id || 'admin',

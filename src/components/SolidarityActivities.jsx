@@ -360,7 +360,7 @@ export default function SolidarityActivities() {
                 <article key={act.id} className="solidarity-activity-card">
                   <div className="activity-card-media">
                     <img
-                      src={ACTIVITY_PHOTOS[act.imageKey] || imgBelen}
+                      src={act.customImageUrl || ACTIVITY_PHOTOS[act.imageKey] || imgBelen}
                       alt={act.title}
                       loading="lazy"
                     />
