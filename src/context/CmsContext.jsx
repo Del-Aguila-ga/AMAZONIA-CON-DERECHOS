@@ -17,15 +17,21 @@ const KEYS = {
   adminAccounts: 'amazonia_cms_admin_accounts',
 };
 
-const generateCoordinatorAccessCode = () => {
+const generateCoordinatorAccessCode = (existingCodes = new Set()) => {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let partA = '';
-  let partB = '';
-  for (let i = 0; i < 4; i += 1) {
-    partA += chars.charAt(Math.floor(Math.random() * chars.length));
-    partB += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return `LOR-${partA}-${partB}`;
+  let candidate = '';
+  let attempts = 0;
+  do {
+    let partA = '';
+    let partB = '';
+    for (let i = 0; i < 4; i += 1) {
+      partA += chars.charAt(Math.floor(Math.random() * chars.length));
+      partB += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    candidate = `LOR-${partA}-${partB}`;
+    attempts += 1;
+  } while (existingCodes.has(candidate) && attempts < 100);
+  return candidate;
 };
 
 const safeLoad = (key, fallback) => {
@@ -107,11 +113,12 @@ const INITIAL_COORDINATORS = [
     orgId: 'org-1',
     orgName: 'Red Juvenil Indígena por la Amazonía (REJIA)',
     province: 'Datem del Marañón (San Lorenzo)',
-    accessCode: 'loreto2026',
+    accessCode: 'LOR-RJ84-K2M9',
     legalDocType: 'Partida Registral SUNARP (Asociación Civil / ONG)',
-    legalDocNumber: 'Partida N° 11048291 - Sede Iquitos',
     legalDocFileName: 'partida-sunarp-rejia.pdf',
     legalDocFileData: null,
+    legalDocVerified: true,
+    emailDispatchStatus: 'enviado',
     status: 'aprobado',
     createdAt: '2026-11-10',
   },
@@ -123,11 +130,12 @@ const INITIAL_COORDINATORS = [
     orgId: 'org-3',
     orgName: 'Voluntariado Universitario Loreto con Derechos',
     province: 'Maynas (Iquitos)',
-    accessCode: 'loreto2026',
+    accessCode: 'LOR-UN39-P7Q4',
     legalDocType: 'Resolución de Reconocimiento (Municipal / Regional / Universitaria)',
-    legalDocNumber: 'Res. Rectoral UNAP N° 0312-2026',
     legalDocFileName: 'resolucion-voluntariado-unap.pdf',
     legalDocFileData: null,
+    legalDocVerified: true,
+    emailDispatchStatus: 'enviado',
     status: 'aprobado',
     createdAt: '2026-11-12',
   },
@@ -139,11 +147,12 @@ const INITIAL_COORDINATORS = [
     orgId: 'org-4',
     orgName: 'Guardianes de la Cuenca del Marañón',
     province: 'Loreto (Nauta)',
-    accessCode: 'loreto2026',
+    accessCode: 'LOR-GM62-W5T8',
     legalDocType: 'Constancia de Registro Nacional de Voluntariado (MIMP)',
-    legalDocNumber: 'Reg. MIMP-LOR-2025-089',
     legalDocFileName: 'constancia-mimp-maranon.pdf',
     legalDocFileData: null,
+    legalDocVerified: true,
+    emailDispatchStatus: 'enviado',
     status: 'aprobado',
     createdAt: '2026-11-15',
   },
@@ -155,11 +164,12 @@ const INITIAL_COORDINATORS = [
     orgId: 'org-pending-demo',
     orgName: 'Juventud Unida del Alto Cenepa',
     province: 'Condorcanqui (El Cenepa / Nieva)',
-    accessCode: 'loreto2026',
+    accessCode: '',
     legalDocType: 'Acta de Constitución o Carta de Aval Institucional / Comunal',
-    legalDocNumber: 'Acta Comunal N° 014-2026-CEN',
     legalDocFileName: 'acta-aval-comunal-cenepa.pdf',
     legalDocFileData: null,
+    legalDocVerified: false,
+    emailDispatchStatus: 'pendiente',
     status: 'pendiente',
     createdAt: '2026-12-01',
   },
@@ -345,9 +355,25 @@ export function CmsProvider({ children }) {
       : INITIAL_YOUTH_ORGS.map((o) => ({ ...o, status: 'aprobado' }));
   });
 
-  const [coordinators, setCoordinators] = useState(() =>
-    safeLoad(KEYS.coordinators, INITIAL_COORDINATORS)
-  );
+  const [coordinators, setCoordinators] = useState(() => {
+    const loaded = safeLoad(KEYS.coordinators, INITIAL_COORDINATORS);
+    const list = Array.isArray(loaded) ? loaded : INITIAL_COORDINATORS;
+    const usedCodes = new Set();
+    return list.map((c) => {
+      if (c.status === 'pendiente') {
+        return {
+          ...c,
+          accessCode: c.accessCode === 'loreto2026' ? '' : c.accessCode || '',
+        };
+      }
+      let code = c.accessCode || '';
+      if (c.status === 'aprobado' && (!code || code === 'loreto2026' || usedCodes.has(code))) {
+        code = generateCoordinatorAccessCode(usedCodes);
+      }
+      if (code) usedCodes.add(code);
+      return { ...c, accessCode: code };
+    });
+  });
   const [activities, setActivities] = useState(() =>
     safeLoad(KEYS.activities, INITIAL_ACTIVITIES)
   );
@@ -643,9 +669,17 @@ export function CmsProvider({ children }) {
     const target = coordinators.find((c) => c.id === coordinatorId);
     if (!target) return null;
 
+    const usedCodes = new Set([
+      adminSecret,
+      ...adminAccounts.map((a) => a.password),
+      ...coordinators.map((c) => c.accessCode).filter(Boolean),
+    ]);
+
     const generatedCode =
       nextStatus === 'aprobado'
-        ? target.accessCode || generateCoordinatorAccessCode()
+        ? target.accessCode && target.accessCode !== 'loreto2026'
+          ? target.accessCode
+          : generateCoordinatorAccessCode(usedCodes)
         : target.accessCode || '';
     const today = new Date().toISOString().slice(0, 10);
 
