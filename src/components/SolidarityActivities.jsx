@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useCms, PROBLEM_TOPICS } from '../context/CmsContext';
+import { usePersistentDraft } from '../hooks/usePersistentDraft';
 import CardCarousel from './CardCarousel';
 import imgBelen from '../assets/real-belen-palafitos.jpg';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
@@ -158,13 +159,17 @@ export default function SolidarityActivities() {
     }
   });
 
-  const [joinForm, setJoinForm] = useState({
+  const INITIAL_JOIN_FORM = {
     fullName: '',
     contact: '',
     district: '',
     availability: 'Horario completo',
     note: '',
-  });
+  };
+  const [joinForm, setJoinForm, clearJoinDraft] = usePersistentDraft(
+    'amazonia_draft_activity_join',
+    INITIAL_JOIN_FORM
+  );
   const [joinError, setJoinError] = useState('');
   const [toastMsg, setToastMsg] = useState('');
 
@@ -197,13 +202,6 @@ export default function SolidarityActivities() {
 
   const handleOpenJoin = (activity) => {
     setJoinError('');
-    setJoinForm({
-      fullName: '',
-      contact: '',
-      district: '',
-      availability: 'Horario completo',
-      note: '',
-    });
     setJoiningActivity(activity);
   };
 
@@ -227,6 +225,7 @@ export default function SolidarityActivities() {
     setToastMsg(
       `¡Gracias, ${res.signup.fullName}! Tu solicitud y mensaje fueron enviados al coordinador de "${joiningActivity.title}".`
     );
+    clearJoinDraft();
     setJoiningActivity(null);
     setTimeout(() => setToastMsg(''), 6000);
   };

@@ -5,6 +5,7 @@ import {
   ALL_SENSITIZATION_LINES,
   LEGAL_DOCUMENT_TYPES,
 } from '../context/CmsContext';
+import { usePersistentDraft } from '../hooks/usePersistentDraft';
 import CardCarousel from './CardCarousel';
 import imgJuventud from '../assets/real-awajun-wampis.jpg';
 import { 
@@ -34,8 +35,8 @@ export default function YouthRegistry() {
   const [selectedProvinceFilter, setSelectedProvinceFilter] = useState('all');
   const [selectedFocusFilter, setSelectedFocusFilter] = useState('all');
 
-  // Form State
-  const [formData, setFormData] = useState({
+  // Form State (auto-saved draft so page refresh never erases user input)
+  const INITIAL_REGISTRY_FORM = {
     type: 'Organización Juvenil',
     name: '',
     leader: '',
@@ -52,7 +53,11 @@ export default function YouthRegistry() {
     legalDocFileData: '',
     legalDocFilterStatus: 'pendiente',
     description: '',
-  });
+  };
+  const [formData, setFormData, clearRegistryDraft] = usePersistentDraft(
+    'amazonia_draft_youth_registry',
+    INITIAL_REGISTRY_FORM
+  );
   const [legalFileError, setLegalFileError] = useState('');
   const legalFileInputRef = useRef(null);
 
@@ -146,25 +151,8 @@ export default function YouthRegistry() {
     setShowSuccessToast(true);
     setActiveTab('directorio');
 
-    // Reset form
-    setFormData({
-      type: 'Organización Juvenil',
-      name: '',
-      leader: '',
-      email: '',
-      phone: '',
-      province: 'Maynas (Iquitos)',
-      focusArea: ALL_SENSITIZATION_LINES[0],
-      customFocusArea: '',
-      extraLines: [],
-      membersCount: 15,
-      legalDocType: LEGAL_DOCUMENT_TYPES[0],
-      legalDocFileName: '',
-      legalDocFileSizeKb: null,
-      legalDocFileData: '',
-      legalDocFilterStatus: 'pendiente',
-      description: '',
-    });
+    // Reset form & clear saved draft
+    clearRegistryDraft();
     setLegalFileError('');
     if (legalFileInputRef.current) {
       legalFileInputRef.current.value = '';

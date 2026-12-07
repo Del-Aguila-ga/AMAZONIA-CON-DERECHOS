@@ -3,6 +3,7 @@ import {
   useCms,
   PROBLEM_TOPICS,
 } from '../context/CmsContext';
+import { usePersistentDraft } from '../hooks/usePersistentDraft';
 import imgBelen from '../assets/real-belen-palafitos.jpg';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
 import imgPosta from '../assets/real/real-nauta-loreto.jpg';
@@ -109,17 +110,21 @@ export default function IntranetWorkspace() {
   const [coordFilter, setCoordFilter] = useState('all'); // 'all' | 'pendiente' | 'aprobado' | 'rechazado'
   const [coordDispatchNotice, setCoordDispatchNotice] = useState(null);
 
-  // Create additional administrator accounts/passwords
-  const [newAdminForm, setNewAdminForm] = useState({
+  // Create additional administrator accounts/passwords (draft persisted)
+  const INITIAL_NEW_ADMIN_FORM = {
     name: '',
     roleLabel: 'Co-Administrador(a)',
     password: '',
-  });
+  };
+  const [newAdminForm, setNewAdminForm, clearNewAdminDraft] = usePersistentDraft(
+    'amazonia_draft_intranet_new_admin',
+    INITIAL_NEW_ADMIN_FORM
+  );
   const [newAdminMsg, setNewAdminMsg] = useState('');
   const [revealedAdminIds, setRevealedAdminIds] = useState({});
 
-  // Coordinator create activity form
-  const [activityForm, setActivityForm] = useState({
+  // Coordinator create activity form (draft persisted)
+  const INITIAL_ACTIVITY_FORM = {
     title: '',
     topic: PROBLEM_TOPICS[0],
     date: '2026-12-20',
@@ -129,7 +134,11 @@ export default function IntranetWorkspace() {
     slots: 30,
     imageKey: 'belen',
     description: '',
-  });
+  };
+  const [activityForm, setActivityForm, clearActivityDraft] = usePersistentDraft(
+    'amazonia_draft_intranet_activity',
+    INITIAL_ACTIVITY_FORM
+  );
   const [coordNotice, setCoordNotice] = useState('');
   const [coordError, setCoordError] = useState('');
 
@@ -265,17 +274,7 @@ export default function IntranetWorkspace() {
     setCoordNotice(
       `Actividad "${res.activity.title}" enviada en estado Pendiente para aprobación de la Administradora.`
     );
-    setActivityForm({
-      title: '',
-      topic: PROBLEM_TOPICS[0],
-      date: '2026-12-20',
-      time: '09:00 AM',
-      location: '',
-      modality: 'Presencial abierta a ciudadanos',
-      slots: 30,
-      imageKey: 'belen',
-      description: '',
-    });
+    clearActivityDraft();
     setTimeout(() => setCoordNotice(''), 6000);
   };
 
@@ -296,7 +295,7 @@ export default function IntranetWorkspace() {
       setNewAdminMsg(`⚠️ ${res.error}`);
       return;
     }
-    setNewAdminForm({ name: '', roleLabel: 'Co-Administrador(a)', password: '' });
+    clearNewAdminDraft();
     setNewAdminMsg(`✓ Contraseña creada para ${res.account.name}. Ya puede ingresar por el acceso de Administradora.`);
     setTimeout(() => setNewAdminMsg(''), 5500);
   };

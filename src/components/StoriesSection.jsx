@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { STORIES_DATA } from '../data/platformData';
 import { useCms } from '../context/CmsContext';
+import { usePersistentDraft } from '../hooks/usePersistentDraft';
 import CardCarousel from './CardCarousel';
 import imgEscuela from '../assets/real/real-colegio-awajun.jpg';
 import imgPosta from '../assets/real/real-nauta-loreto.jpg';
@@ -92,7 +93,7 @@ export default function StoriesSection() {
 
   const [openStoryId, setOpenStoryId] = useState(null);
   const [isComposerOpen, setIsComposerOpen] = useState(false);
-  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [formData, setFormData, clearStoryDraft] = usePersistentDraft('amazonia_draft_citizen_story', INITIAL_FORM);
   const [formError, setFormError] = useState('');
   const [publishNotice, setPublishNotice] = useState('');
 
@@ -210,7 +211,7 @@ export default function StoriesSection() {
 
     addCitizenStory(newStory);
     setLightsCount((prev) => ({ ...prev, [newStory.id]: 1 }));
-    setFormData(INITIAL_FORM);
+    clearStoryDraft();
     setFormError('');
     setIsComposerOpen(false);
     setOpenStoryId(newStory.id);

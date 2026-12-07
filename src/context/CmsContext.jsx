@@ -306,9 +306,15 @@ export function CmsProvider({ children }) {
     return Array.isArray(loaded) ? loaded : [];
   });
 
-  // 'public' | 'intranet'
-  const [viewMode, setViewMode] = useState('public');
+  // 'public' | 'intranet' (persisted so refresh doesn't kick user out of Intranet)
+  const [viewMode, setViewMode] = useState(() => {
+    const savedMode = safeLoad('amazonia_cms_view_mode', 'public');
+    const savedSession = safeLoad(KEYS.session, { role: 'guest' });
+    return savedMode === 'intranet' && savedSession?.role !== 'guest' ? 'intranet' : 'public';
+  });
   const [loginModalOpen, setLoginModalOpen] = useState(false);
+
+  useEffect(() => safeSave('amazonia_cms_view_mode', viewMode), [viewMode]);
 
   // Supabase centralized sync status: 'local' | 'connecting' | 'connected' | 'error'
   const [cloudSyncStatus, setCloudSyncStatus] = useState(
@@ -349,7 +355,15 @@ export function CmsProvider({ children }) {
 
     let cancelled = false;
 
-    const applyRemoteKey = (remoteKey, remoteData) => {
+    const mergeById = (remoteArr, localArr) => {
+      if (!Array.isArray(remoteArr)) return localArr;
+      if (!Array.isArray(localArr) || localArr.length === 0) return remoteArr;
+      const remoteIds = new Set(remoteArr.map((item) => item?.id).filter(Boolean));
+      const localOnly = localArr.filter((item) => item?.id && !remoteIds.has(item.id));
+      return [...localOnly, ...remoteArr];
+    };
+
+    const applyRemoteKey = (remoteKey, remoteData, mergeLocal = false) => {
       if (remoteData === undefined || remoteData === null) return;
       let serialized = '';
       try {
@@ -357,37 +371,45 @@ export function CmsProvider({ children }) {
       } catch {
         return;
       }
-      if (lastSentJsonRef.current[remoteKey] === serialized) return;
+      if (!mergeLocal && lastSentJsonRef.current[remoteKey] === serialized) return;
       lastSentJsonRef.current[remoteKey] = serialized;
 
       isHydratingRef.current = true;
       try {
         switch (remoteKey) {
           case 'orgs':
-            if (Array.isArray(remoteData)) setOrganizations(remoteData);
+            if (Array.isArray(remoteData)) {
+              setOrganizations((prev) => (mergeLocal ? mergeById(remoteData, prev) : remoteData));
+            }
             break;
           case 'coordinators':
-            if (Array.isArray(remoteData)) setCoordinators(remoteData);
+            if (Array.isArray(remoteData)) {
+              setCoordinators((prev) => (mergeLocal ? mergeById(remoteData, prev) : remoteData));
+            }
             break;
           case 'activities':
             if (Array.isArray(remoteData)) {
-              setActivities(remoteData.filter((a) => !DEMO_ACTIVITY_IDS.has(a.id)));
+              const cleanRemote = remoteData.filter((a) => !DEMO_ACTIVITY_IDS.has(a.id));
+              setActivities((prev) => (mergeLocal ? mergeById(cleanRemote, prev) : cleanRemote));
             }
             break;
           case 'signups':
             if (Array.isArray(remoteData)) {
-              setActivitySignups(
-                remoteData.filter(
-                  (s) => !DEMO_SIGNUP_IDS.has(s.id) && !DEMO_ACTIVITY_IDS.has(s.activityId)
-                )
+              const cleanRemote = remoteData.filter(
+                (s) => !DEMO_SIGNUP_IDS.has(s.id) && !DEMO_ACTIVITY_IDS.has(s.activityId)
               );
+              setActivitySignups((prev) => (mergeLocal ? mergeById(cleanRemote, prev) : cleanRemote));
             }
             break;
           case 'stories':
-            if (Array.isArray(remoteData)) setCitizenStories(remoteData);
+            if (Array.isArray(remoteData)) {
+              setCitizenStories((prev) => (mergeLocal ? mergeById(remoteData, prev) : remoteData));
+            }
             break;
           case 'proposals':
-            if (Array.isArray(remoteData) && remoteData.length > 0) setProposals(remoteData);
+            if (Array.isArray(remoteData) && remoteData.length > 0) {
+              setProposals((prev) => (mergeLocal ? mergeById(remoteData, prev) : remoteData));
+            }
             break;
           case 'siteConfig':
             if (typeof remoteData === 'object') {
@@ -410,7 +432,9 @@ export function CmsProvider({ children }) {
             }
             break;
           case 'adminAccounts':
-            if (Array.isArray(remoteData)) setAdminAccounts(remoteData);
+            if (Array.isArray(remoteData)) {
+              setAdminAccounts((prev) => (mergeLocal ? mergeById(remoteData, prev) : remoteData));
+            }
             break;
           default:
             break;
@@ -439,7 +463,7 @@ export function CmsProvider({ children }) {
       const foundKeys = new Set();
       (rows || []).forEach((row) => {
         foundKeys.add(row.key);
-        applyRemoteKey(row.key, row.data);
+        applyRemoteKey(row.key, row.data, true);
       });
 
       // Seed missing keys into centralized DB on very first connection

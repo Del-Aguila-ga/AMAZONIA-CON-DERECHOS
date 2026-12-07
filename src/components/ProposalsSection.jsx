@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { useCms } from '../context/CmsContext';
+import { usePersistentDraft } from '../hooks/usePersistentDraft';
 import CardCarousel from './CardCarousel';
 import { IconThumbsUp, IconCheckCircle2, IconSparkles, IconChevronRight } from './Icons';
 
 export default function ProposalsSection() {
   const { proposals, addProposal, voteProposal } = useCms();
-  const [supportedMap, setSupportedMap] = useState({});
-  const [newProposalText, setNewProposalText] = useState('');
-  const [newProposalAuthor, setNewProposalAuthor] = useState('');
+  const [supportedMap, setSupportedMap] = usePersistentDraft('amazonia_supported_proposals_map', {});
+  const [newProposalText, setNewProposalText, clearProposalText] = usePersistentDraft('amazonia_draft_proposal_text', '');
+  const [newProposalAuthor, setNewProposalAuthor, clearProposalAuthor] = usePersistentDraft('amazonia_draft_proposal_author', '');
   const [submittedFeedback, setSubmittedFeedback] = useState(false);
 
   const handleSupport = (id) => {
@@ -32,8 +33,8 @@ export default function ProposalsSection() {
 
     addProposal(newObj);
     setSupportedMap(prev => ({ ...prev, [newObj.id]: true }));
-    setNewProposalText('');
-    setNewProposalAuthor('');
+    clearProposalText();
+    clearProposalAuthor();
     setSubmittedFeedback(true);
     setTimeout(() => setSubmittedFeedback(false), 4000);
   };
