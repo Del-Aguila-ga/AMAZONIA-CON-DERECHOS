@@ -14,6 +14,7 @@ const KEYS = {
   attendanceForm: 'amazonia_cms_attendance_form',
   session: 'amazonia_cms_session',
   adminSecret: 'amazonia_cms_admin_secret',
+  adminAccounts: 'amazonia_cms_admin_accounts',
 };
 
 const safeLoad = (key, fallback) => {
@@ -376,6 +377,11 @@ export function CmsProvider({ children }) {
     return !loaded || loaded === 'admin-loreto-2026' ? ADMIN_ACCESS_CODE : loaded;
   });
 
+  const [adminAccounts, setAdminAccounts] = useState(() => {
+    const loaded = safeLoad(KEYS.adminAccounts, []);
+    return Array.isArray(loaded) ? loaded : [];
+  });
+
   // 'public' | 'intranet'
   const [viewMode, setViewMode] = useState('public');
   const [loginModalOpen, setLoginModalOpen] = useState(false);
@@ -391,6 +397,7 @@ export function CmsProvider({ children }) {
   useEffect(() => safeSave(KEYS.attendanceForm, attendanceFormConfig), [attendanceFormConfig]);
   useEffect(() => safeSave(KEYS.session, cmsSession), [cmsSession]);
   useEffect(() => safeSave(KEYS.adminSecret, adminSecret), [adminSecret]);
+  useEffect(() => safeSave(KEYS.adminAccounts, adminAccounts), [adminAccounts]);
 
   const activeCoordinator = useMemo(
     () => coordinators.find((c) => c.id === cmsSession.coordinatorId) || null,
@@ -421,12 +428,31 @@ export function CmsProvider({ children }) {
 
   // Auth actions
   const loginAsAdmin = (code) => {
-    if (code.trim() !== adminSecret) {
-      return { ok: false, error: 'Clave privada de Administradora incorrecta.' };
+    const cleanCode = code.trim();
+    if (cleanCode === adminSecret) {
+      setCmsSession({
+        role: 'admin',
+        coordinatorId: null,
+        adminName: 'Administradora Principal',
+        isOwnerAdmin: true,
+      });
+      enterIntranet();
+      return { ok: true };
     }
-    setCmsSession({ role: 'admin', coordinatorId: null });
-    enterIntranet();
-    return { ok: true };
+    const matchedAdmin = adminAccounts.find(
+      (acc) => acc.active && acc.password === cleanCode
+    );
+    if (matchedAdmin) {
+      setCmsSession({
+        role: 'admin',
+        coordinatorId: null,
+        adminName: matchedAdmin.name,
+        isOwnerAdmin: false,
+      });
+      enterIntranet();
+      return { ok: true };
+    }
+    return { ok: false, error: 'Clave privada de Administradora incorrecta o cuenta suspendida.' };
   };
 
   const updateAdminSecret = (currentCode, nextCode) => {
@@ -438,6 +464,45 @@ export function CmsProvider({ children }) {
     }
     setAdminSecret(nextCode.trim());
     return { ok: true };
+  };
+
+  const createAdminAccount = ({ name, roleLabel, password }) => {
+    const cleanName = (name || '').trim();
+    const cleanPass = (password || '').trim();
+    if (cleanName.length < 2) {
+      return { ok: false, error: 'Ingresa el nombre del administrador(a).' };
+    }
+    if (cleanPass.length < 6) {
+      return { ok: false, error: 'La contraseña debe tener al menos 6 caracteres.' };
+    }
+    if (
+      cleanPass === adminSecret ||
+      adminAccounts.some((acc) => acc.password === cleanPass)
+    ) {
+      return { ok: false, error: 'Esa contraseña ya está en uso por otro administrador.' };
+    }
+    const newAccount = {
+      id: `adm-${Date.now()}`,
+      name: cleanName,
+      roleLabel: (roleLabel || '').trim() || 'Co-Administrador(a)',
+      password: cleanPass,
+      active: true,
+      createdAt: new Date().toISOString().slice(0, 10),
+    };
+    setAdminAccounts((prev) => [newAccount, ...prev]);
+    return { ok: true, account: newAccount };
+  };
+
+  const toggleAdminAccountStatus = (accountId) => {
+    setAdminAccounts((prev) =>
+      prev.map((acc) =>
+        acc.id === accountId ? { ...acc, active: !acc.active } : acc
+      )
+    );
+  };
+
+  const deleteAdminAccount = (accountId) => {
+    setAdminAccounts((prev) => prev.filter((acc) => acc.id !== accountId));
   };
 
   const loginAsCoordinator = (email, accessCode) => {
@@ -770,6 +835,7 @@ export function CmsProvider({ children }) {
     siteConfig,
     attendanceFormConfig,
     cmsSession,
+    adminAccounts,
     activeCoordinator,
     viewMode,
     loginModalOpen,
@@ -779,6 +845,9 @@ export function CmsProvider({ children }) {
     exitIntranet,
     loginAsAdmin,
     updateAdminSecret,
+    createAdminAccount,
+    toggleAdminAccountStatus,
+    deleteAdminAccount,
     loginAsCoordinator,
     quickLoginCoordinator,
     logoutCms,

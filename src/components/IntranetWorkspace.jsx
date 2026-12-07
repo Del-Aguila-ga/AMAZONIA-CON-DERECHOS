@@ -72,10 +72,14 @@ export default function IntranetWorkspace() {
     siteConfig,
     attendanceFormConfig,
     cmsSession,
+    adminAccounts,
     activeCoordinator,
     exitIntranet,
     logoutCms,
     updateAdminSecret,
+    createAdminAccount,
+    toggleAdminAccountStatus,
+    deleteAdminAccount,
     updateCoordinatorStatus,
     deleteCoordinator,
     deleteOrganization,
@@ -96,13 +100,22 @@ export default function IntranetWorkspace() {
   } = useCms();
 
   // Admin active tab
-  const [adminTab, setAdminTab] = useState('coordinadores'); // 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina'
+  const [adminTab, setAdminTab] = useState('coordinadores'); // 'coordinadores' | 'voluntarios' | 'actividades' | 'pagina' | 'admins'
   // Coordinator active tab
   const [coordTab, setCoordTab] = useState('mensajes'); // 'mensajes' | 'actividades'
 
   // Admin password change
   const [secretForm, setSecretForm] = useState({ current: '', next: '' });
   const [secretMsg, setSecretMsg] = useState('');
+
+  // Create additional administrator accounts/passwords
+  const [newAdminForm, setNewAdminForm] = useState({
+    name: '',
+    roleLabel: 'Co-Administrador(a)',
+    password: '',
+  });
+  const [newAdminMsg, setNewAdminMsg] = useState('');
+  const [revealedAdminIds, setRevealedAdminIds] = useState({});
 
   // Coordinator create activity form
   const [activityForm, setActivityForm] = useState({
@@ -232,6 +245,32 @@ export default function IntranetWorkspace() {
     setTimeout(() => setSecretMsg(''), 4500);
   };
 
+  const handleGenerateAdminPassword = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let generated = 'ADM-';
+    for (let i = 0; i < 8; i += 1) {
+      generated += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setNewAdminForm((p) => ({ ...p, password: generated }));
+  };
+
+  const handleCreateAdminAccount = (e) => {
+    e.preventDefault();
+    setNewAdminMsg('');
+    const res = createAdminAccount(newAdminForm);
+    if (!res.ok) {
+      setNewAdminMsg(`⚠️ ${res.error}`);
+      return;
+    }
+    setNewAdminForm({ name: '', roleLabel: 'Co-Administrador(a)', password: '' });
+    setNewAdminMsg(`✓ Contraseña creada para ${res.account.name}. Ya puede ingresar por el acceso de Administradora.`);
+    setTimeout(() => setNewAdminMsg(''), 5500);
+  };
+
+  const toggleRevealAdminPass = (id) => {
+    setRevealedAdminIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   // Coordinator filtered data
   const myActivities = activeCoordinator
     ? activities.filter(
@@ -258,7 +297,9 @@ export default function IntranetWorkspace() {
             </span>
             <strong>
               {cmsSession.role === 'admin'
-                ? 'Panel de Administradora Única'
+                ? cmsSession.adminName && cmsSession.adminName !== 'Administradora Principal'
+                  ? `Panel Admin · ${cmsSession.adminName}`
+                  : 'Panel de Administradora Única'
                 : `Intranet Coordinador · ${activeCoordinator?.orgName || ''}`}
             </strong>
           </div>
@@ -346,6 +387,13 @@ export default function IntranetWorkspace() {
                 onClick={() => setAdminTab('pagina')}
               >
                 Gestión Web y Contenidos
+              </button>
+              <button
+                type="button"
+                className={`cms-admin-tab ${adminTab === 'admins' ? 'active' : ''}`}
+                onClick={() => setAdminTab('admins')}
+              >
+                🔐 Claves Administradores ({adminAccounts.length + 1})
               </button>
             </div>
 
@@ -989,9 +1037,174 @@ export default function IntranetWorkspace() {
                   </div>
                 </div>
 
-                {/* Change Admin Key */}
+                {/* End Gestión Web */}
+              </div>
+            )}
+
+            {/* TAB 5: CREAR Y GESTIONAR CONTRASEÑAS DE ADMINISTRADORES */}
+            {adminTab === 'admins' && (
+              <div className="intranet-stack">
+                {/* Create New Administrator Password */}
                 <div className="intranet-card">
-                  <h3>Cambiar Clave Privada de Administradora</h3>
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Crear Contraseña para Nuevo Administrador</h3>
+                      <p>
+                        Como Administradora Única puedes crear, activar, suspender o eliminar contraseñas para otros administradores autorizados.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={handleGenerateAdminPassword}
+                    >
+                      🎲 Generar Clave Segura
+                    </button>
+                  </div>
+
+                  {newAdminMsg && <p className="cms-card-hint">{newAdminMsg}</p>}
+
+                  <form onSubmit={handleCreateAdminAccount} className="form-grid-two">
+                    <div className="form-group">
+                      <label>Nombre del Administrador(a) *</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Ej. María Gómez / Equipo Moderación"
+                        value={newAdminForm.name}
+                        onChange={(e) =>
+                          setNewAdminForm((p) => ({ ...p, name: e.target.value }))
+                        }
+                        required
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Cargo / Rol asignado</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Ej. Co-Administrador / Verificador Legal"
+                        value={newAdminForm.roleLabel}
+                        onChange={(e) =>
+                          setNewAdminForm((p) => ({ ...p, roleLabel: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div className="form-group full-width">
+                      <label>Contraseña de acceso a la Intranet (mín. 6 caracteres) *</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Escribe la contraseña o pulsa 'Generar Clave Segura'"
+                        value={newAdminForm.password}
+                        onChange={(e) =>
+                          setNewAdminForm((p) => ({ ...p, password: e.target.value }))
+                        }
+                        required
+                      />
+                    </div>
+                    <div className="form-group full-width">
+                      <button type="submit" className="btn btn-primary btn-sm">
+                        + Crear Contraseña de Administrador
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                {/* Table of Administrators & Passwords */}
+                <div className="intranet-card">
+                  <div className="intranet-card-head">
+                    <div>
+                      <h3>Tabla de Administradores y Contraseñas Activas</h3>
+                      <p>Control total de quién tiene acceso al panel de administración.</p>
+                    </div>
+                  </div>
+
+                  <div className="intranet-table-wrap">
+                    <table className="intranet-table">
+                      <thead>
+                        <tr>
+                          <th>Administrador(a)</th>
+                          <th>Cargo / Rol</th>
+                          <th>Contraseña</th>
+                          <th>Estado</th>
+                          <th>Creada</th>
+                          <th>Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Administradora Principal (Creadora)</strong></td>
+                          <td>Control Total / Propietaria</td>
+                          <td><em>Clave maestra privada</em></td>
+                          <td>
+                            <span className="cms-status-pill aprobado">Activa</span>
+                          </td>
+                          <td>Principal</td>
+                          <td>
+                            <span className="intranet-doc-badge">Protegida</span>
+                          </td>
+                        </tr>
+                        {adminAccounts.length === 0 ? (
+                          <tr>
+                            <td colSpan={6}>
+                              Aún no has creado contraseñas para administradores adicionales.
+                            </td>
+                          </tr>
+                        ) : (
+                          adminAccounts.map((acc) => (
+                            <tr key={acc.id}>
+                              <td><strong>{acc.name}</strong></td>
+                              <td>{acc.roleLabel}</td>
+                              <td>
+                                <div className="intranet-table-actions">
+                                  <code>
+                                    {revealedAdminIds[acc.id] ? acc.password : '••••••••'}
+                                  </code>
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm intranet-doc-btn"
+                                    onClick={() => toggleRevealAdminPass(acc.id)}
+                                  >
+                                    {revealedAdminIds[acc.id] ? 'Ocultar' : 'Ver'}
+                                  </button>
+                                </div>
+                              </td>
+                              <td>
+                                <span className={`cms-status-pill ${acc.active ? 'aprobado' : 'rechazado'}`}>
+                                  {acc.active ? 'Activa' : 'Suspendida'}
+                                </span>
+                              </td>
+                              <td>{acc.createdAt}</td>
+                              <td>
+                                <div className="intranet-table-actions">
+                                  <button
+                                    type="button"
+                                    className="btn btn-outline btn-sm"
+                                    onClick={() => toggleAdminAccountStatus(acc.id)}
+                                  >
+                                    {acc.active ? 'Suspender' : 'Activar'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm story-delete-citizen-btn"
+                                    onClick={() => deleteAdminAccount(acc.id)}
+                                  >
+                                    Eliminar
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Change Principal Admin Key */}
+                <div className="intranet-card">
+                  <h3>Cambiar Clave Privada de Administradora Principal</h3>
                   {secretMsg && <p className="cms-card-hint">{secretMsg}</p>}
                   <form onSubmit={handleChangeAdminSecret} className="form-grid-two">
                     <div className="form-group">
@@ -1021,7 +1234,7 @@ export default function IntranetWorkspace() {
                     </div>
                     <div className="form-group full-width">
                       <button type="submit" className="btn btn-primary btn-sm">
-                        Actualizar Clave
+                        Actualizar Clave Principal
                       </button>
                     </div>
                   </form>
