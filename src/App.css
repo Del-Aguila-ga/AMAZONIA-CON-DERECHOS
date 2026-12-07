@@ -5549,3 +5549,173 @@ html.beauvoir-dark .legal-file-chip {
   color: #a7f3d0;
   border-color: rgba(52, 211, 153, 0.4);
 }
+
+/* =========================================================
+   MENÚ DE LUGARES CERCANOS Y CAMPAÑAS OFICIALES LORETO/DREL
+   ========================================================= */
+.activity-location-menu-bar {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  background: rgba(13, 148, 136, 0.05);
+}
+
+.activity-location-menu-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.activity-location-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--primary, #0f766e);
+}
+
+.activity-location-label strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text-main, #0f172a);
+}
+
+.activity-location-label span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted, #475569);
+}
+
+.activity-location-select {
+  min-width: 240px;
+  max-width: 320px;
+  font-weight: 600;
+}
+
+.activity-location-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.official-loreto-block {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.official-loreto-head {
+  margin-bottom: 20px;
+}
+
+.official-loreto-title {
+  margin: 8px 0 6px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main, #0f172a);
+}
+
+.official-loreto-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted, #475569);
+  max-width: 780px;
+}
+
+.official-loreto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.official-loreto-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.official-loreto-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.official-inst-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+}
+
+.official-loc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted, #475569);
+}
+
+.official-loreto-card h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--text-main, #0f172a);
+}
+
+.official-loreto-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted, #475569);
+  flex: 1;
+}
+
+.official-loreto-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+html.beauvoir-dark .activity-location-menu-bar {
+  background: rgba(20, 184, 166, 0.08);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+html.beauvoir-dark .activity-location-label strong,
+html.beauvoir-dark .official-loreto-title,
+html.beauvoir-dark .official-loreto-card h4 {
+  color: #f8fafc;
+}
+
+html.beauvoir-dark .activity-location-label span,
+html.beauvoir-dark .official-loreto-subtitle,
+html.beauvoir-dark .official-loc-badge,
+html.beauvoir-dark .official-loreto-card p {
+  color: #cbd5e1;
+}
+
+html.beauvoir-dark .official-loreto-card {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+html.beauvoir-dark .official-inst-badge {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}

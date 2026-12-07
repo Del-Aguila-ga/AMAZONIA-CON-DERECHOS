@@ -23,6 +23,108 @@ const ACTIVITY_PHOTOS = {
   tigre: imgTigre,
 };
 
+const LORETO_PLACES = [
+  { id: 'all', label: 'Todos los lugares de Loreto', keywords: [] },
+  { id: 'maynas', label: 'Maynas (Iquitos)', keywords: ['maynas', 'iquitos'] },
+  { id: 'belen', label: 'Belén (Maynas)', keywords: ['belén', 'belen'] },
+  { id: 'punchana', label: 'Punchana (Maynas)', keywords: ['punchana'] },
+  { id: 'sanjuan', label: 'San Juan Bautista (Maynas)', keywords: ['san juan'] },
+  { id: 'nauta', label: 'Loreto (Nauta)', keywords: ['nauta', 'loreto (nauta)', 'marañón', 'maranon'] },
+  { id: 'yurimaguas', label: 'Alto Amazonas (Yurimaguas)', keywords: ['alto amazonas', 'yurimaguas'] },
+  { id: 'datem', label: 'Datem del Marañón (San Lorenzo)', keywords: ['datem', 'san lorenzo'] },
+  { id: 'requena', label: 'Requena', keywords: ['requena'] },
+  { id: 'ucayali', label: 'Ucayali (Contamana)', keywords: ['contamana', 'ucayali'] },
+  { id: 'castilla', label: 'Mariscal Ramón Castilla', keywords: ['castilla', 'caballococha'] },
+  { id: 'putumayo', label: 'Putumayo', keywords: ['putumayo', 'estrecho'] },
+];
+
+const OFFICIAL_LORETO_PROGRAMS = [
+  {
+    id: 'off-drel-siseve',
+    institution: 'DREL — Dirección Regional de Educación de Loreto',
+    title: 'Talleres de Prevención de Violencia Escolar y Soporte Socioemocional (SíseVe)',
+    topic: 'Violencia Escolar y Protección Infantil',
+    placeIds: ['all', 'maynas', 'belen', 'punchana', 'sanjuan', 'nauta', 'yurimaguas', 'datem', 'requena', 'ucayali', 'castilla', 'putumayo'],
+    locationLabel: 'Toda la Región Loreto (GREL / UGELs y Maynas)',
+    description:
+      'Jornadas oficiales de la DREL junto a las UGEL de Loreto y DIRESA Loreto sobre protocolos frente al acoso escolar, uso del portal SíseVe, protección estudiantil y derivación a Centros de Salud Mental Comunitarios.',
+    officialUrl: 'https://www.gob.pe/dreloreto',
+    officialLabel: 'Ver convocatorias en Gob.pe DREL Loreto ↗',
+  },
+  {
+    id: 'off-maynas-salud',
+    institution: 'Municipalidad Provincial de Maynas',
+    title: 'Campañas Gratuitas de Salud Integral y Acción Cívica Multisectorial',
+    topic: 'Salud Integral y Salud Mental',
+    placeIds: ['maynas', 'belen', 'punchana', 'sanjuan'],
+    locationLabel: 'Maynas (Iquitos — AA.HH. y pueblos jóvenes)',
+    description:
+      'Campañas municipales gratuitas con atención en medicina general, pediatría, obstetricia, odontología, vacunación, descarte de anemia y orientación social en coordinación con postas médicas (IPRESS) y SIS.',
+    officialUrl: 'https://www.gob.pe/munimaynas',
+    officialLabel: 'Consultar campañas en Gob.pe Maynas ↗',
+  },
+  {
+    id: 'off-maynas-demuna',
+    institution: 'Municipalidad Provincial de Maynas — DEMUNA',
+    title: 'Talleres Preventivos Juveniles DEMUNA y Habla Franco (DEVIDA)',
+    topic: 'Derechos Humanos y Prevención de la Violencia',
+    placeIds: ['maynas', 'belen', 'punchana', 'sanjuan'],
+    locationLabel: 'Maynas (Iquitos)',
+    description:
+      'Talleres formativos dirigidos a adolescentes y jóvenes sobre habilidades para la vida, prevención de conductas de riesgo, estilos de vida saludables y defensa de derechos fundamentales.',
+    officialUrl: 'https://www.gob.pe/munimaynas',
+    officialLabel: 'Ver avisos de DEMUNA Maynas en Gob.pe ↗',
+  },
+  {
+    id: 'off-belen-juventud',
+    institution: 'Municipalidad Distrital de Belén',
+    title: 'Centro de Desarrollo Juvenil, Salud Sexual y Campañas contra la Anemia',
+    topic: 'Educación Sexual Integral (ESI)',
+    placeIds: ['belen', 'maynas'],
+    locationLabel: 'Belén (Maynas, Loreto)',
+    description:
+      'Talleres gratuitos de liderazgo, autoestima y salud sexual responsable, junto a jornadas itinerantes con GERESA Loreto (nutrición, anemia, psicología) y trámites gratuitos de DNI con RENIEC.',
+    officialUrl: 'https://www.gob.pe/institucion/munibelen-loreto/campanas',
+    officialLabel: 'Ver campañas de Muni. Belén en Gob.pe ↗',
+  },
+  {
+    id: 'off-sanjuan-salud',
+    institution: 'Municipalidad Distrital de San Juan Bautista',
+    title: 'Campañas Descentralizadas de Salud Integral, Nutrición y Juventud',
+    topic: 'Pobreza Multidimensional y Seguridad Alimentaria',
+    placeIds: ['sanjuan', 'maynas'],
+    locationLabel: 'San Juan Bautista (Maynas, Loreto)',
+    description:
+      'Atenciones médicas gratuitas en asentamientos humanos, sesiones demostrativas de alimentos ricos en hierro contra la anemia infantil, sensibilización escolar y programas comunitarios de juventud.',
+    officialUrl: 'https://www.gob.pe/institucion/munisanjuanbautista-loreto/campanas',
+    officialLabel: 'Ver campañas de San Juan Bautista en Gob.pe ↗',
+  },
+  {
+    id: 'off-nauta-familias',
+    institution: 'Municipalidad Provincial de Loreto - Nauta',
+    title: 'Programa "Familias Saludables" y Orientación Psicológica/Legal DEMUNA Nauta',
+    topic: 'Salud Integral y Salud Mental',
+    placeIds: ['nauta'],
+    locationLabel: 'Calle Manuel Pacaya #381, Nauta (Provincia de Loreto)',
+    description:
+      'Servicios gratuitos de DEMUNA (apoyo psicológico, asesoría legal y protección infantil) y jornadas del programa Familias Saludables en articulación con el Centro de Salud Mental Comunitario Nauta.',
+    officialUrl: 'https://www.gob.pe/13352-municipalidad-provincial-de-loreto-nauta-mpl',
+    officialLabel: 'Ver portal oficial Muni. Loreto-Nauta ↗',
+  },
+  {
+    id: 'off-yurimaguas-demuna',
+    institution: 'Municipalidad Provincial de Alto Amazonas',
+    title: 'Campañas Médicas Gratuitas y Talleres Preventivos DEMUNA Alto Amazonas',
+    topic: 'Asesoría Legal y Línea 100',
+    placeIds: ['yurimaguas'],
+    locationLabel: 'Plaza de Armas N° 112-114, Yurimaguas (Alto Amazonas)',
+    description:
+      'Jornadas médicas gratuitas para niñez, juventudes y población vulnerable junto a charlas de sensibilización, orientación psicológica y defensa de derechos desde la DEMUNA y Gerencia de Programas Sociales.',
+    officialUrl: 'https://www.gob.pe/11417-municipalidad-provincial-de-alto-amazonas-mpaa',
+    officialLabel: 'Ver portal oficial Alto Amazonas ↗',
+  },
+];
+
 export default function SolidarityActivities() {
   const {
     activities,
@@ -33,6 +135,7 @@ export default function SolidarityActivities() {
   } = useCms();
 
   const [topicFilter, setTopicFilter] = useState('all');
+  const [placeFilter, setPlaceFilter] = useState('all');
   const [joiningActivity, setJoiningActivity] = useState(null);
   const [mySignupIds, setMySignupIds] = useState(() => {
     try {
@@ -53,12 +156,29 @@ export default function SolidarityActivities() {
   const [joinError, setJoinError] = useState('');
   const [toastMsg, setToastMsg] = useState('');
 
+  const selectedPlaceObj = useMemo(
+    () => LORETO_PLACES.find((p) => p.id === placeFilter) || LORETO_PLACES[0],
+    [placeFilter]
+  );
+
   const publicActivities = useMemo(() => {
     return activities
       .filter((a) => a.status === 'aprobada')
       .filter((a) => topicFilter === 'all' || a.topic === topicFilter)
+      .filter((a) => {
+        if (placeFilter === 'all') return true;
+        const loc = (a.location || '').toLowerCase();
+        return selectedPlaceObj.keywords.some((kw) => loc.includes(kw));
+      })
       .sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [activities, topicFilter]);
+  }, [activities, topicFilter, placeFilter, selectedPlaceObj]);
+
+  const filteredOfficialPrograms = useMemo(() => {
+    return OFFICIAL_LORETO_PROGRAMS.filter((prog) => {
+      if (placeFilter === 'all') return true;
+      return prog.placeIds.includes(placeFilter);
+    });
+  }, [placeFilter]);
 
   const getParticipantsCount = (activityId) =>
     activitySignups.filter((s) => s.activityId === activityId).length;
@@ -133,6 +253,44 @@ export default function SolidarityActivities() {
           </div>
         )}
 
+        {/* Menú de Lugares de Loreto para encontrar actividades cercanas */}
+        <div className="activity-location-menu-bar">
+          <div className="activity-location-menu-head">
+            <div className="activity-location-label">
+              <IconMapPin size={18} />
+              <div>
+                <strong>Buscar actividades cercanas por lugar en Loreto</strong>
+                <span>Filtra jornadas de organizaciones juveniles, municipalidades y DREL según tu provincia o distrito.</span>
+              </div>
+            </div>
+            <select
+              aria-label="Seleccionar lugar de Loreto para encontrar actividades cercanas"
+              className="form-control activity-location-select"
+              value={placeFilter}
+              onChange={(e) => setPlaceFilter(e.target.value)}
+            >
+              {LORETO_PLACES.map((place) => (
+                <option key={place.id} value={place.id}>
+                  📍 {place.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="activity-location-pills" role="group" aria-label="Accesos rápidos por lugar">
+            {LORETO_PLACES.slice(0, 8).map((place) => (
+              <button
+                key={place.id}
+                type="button"
+                className={`activity-filter-pill ${placeFilter === place.id ? 'active' : ''}`}
+                onClick={() => setPlaceFilter(place.id)}
+              >
+                {place.id === 'all' ? '🌎 Todos' : `📍 ${place.label}`}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Quick Topic Filter Pills */}
         <div className="activity-topic-filters" role="tablist" aria-label="Filtrar actividades por problemática">
           <button
@@ -159,9 +317,9 @@ export default function SolidarityActivities() {
             <IconUsers size={38} />
             {activities.filter((a) => a.status === 'aprobada').length === 0 ? (
               <>
-                <h3>Aún no hay actividades solidarias publicadas</h3>
+                <h3>Aún no hay actividades de organizaciones juveniles publicadas</h3>
                 <p>
-                  En esta sección solo se publican actividades <strong>100% reales</strong> propuestas por organizaciones juveniles verificadas y aprobadas por la Administradora.
+                  Aquí solo se publican actividades <strong>100% reales</strong> propuestas por organizaciones juveniles verificadas y aprobadas por la Administradora. Mientras tanto, revisa abajo las campañas oficiales vigentes de la <strong>DREL y Municipalidades de Loreto</strong>.
                 </p>
                 <a href="#voluntariado" className="btn btn-primary btn-sm" style={{ marginTop: '12px' }}>
                   Inscribir mi organización juvenil para publicar actividades
@@ -169,8 +327,8 @@ export default function SolidarityActivities() {
               </>
             ) : (
               <>
-                <h3>No hay actividades activas en esta línea</h3>
-                <p>Prueba seleccionar otra problemática en los filtros superiores.</p>
+                <h3>No hay actividades juveniles en {selectedPlaceObj.label} con este filtro</h3>
+                <p>Prueba elegir otro lugar de Loreto o selecciona "Todos los lugares de Loreto".</p>
               </>
             )}
           </div>
@@ -264,6 +422,50 @@ export default function SolidarityActivities() {
             })}
           </CardCarousel>
         )}
+
+        {/* PROGRAMAS Y CAMPAÑAS OFICIALES VERIFICADAS (DREL Y MUNICIPALIDADES DE LORETO) */}
+        <div className="official-loreto-block">
+          <div className="official-loreto-head">
+            <div>
+              <span className="section-kicker kicker-green">
+                FUENTES OFICIALES GOB.PE • MUNICIPALIDADES DE LORETO Y DREL
+              </span>
+              <h3 className="official-loreto-title">
+                Programas y Campañas Reales de Municipalidades de Loreto y DREL
+                {placeFilter !== 'all' ? ` — ${selectedPlaceObj.label}` : ''}
+              </h3>
+              <p className="official-loreto-subtitle">
+                Iniciativas públicas verificadas en portales oficiales del Estado Peruano (gob.pe). Ingresa al enlace institucional de cada entidad para consultar fechas y cronogramas actualizados.
+              </p>
+            </div>
+          </div>
+
+          <div className="official-loreto-grid">
+            {filteredOfficialPrograms.map((prog) => (
+              <article key={prog.id} className="official-loreto-card">
+                <div className="official-loreto-card-top">
+                  <span className="official-inst-badge">🏛️ {prog.institution}</span>
+                  <span className="official-loc-badge">
+                    <IconMapPin size={13} /> {prog.locationLabel}
+                  </span>
+                </div>
+                <h4>{prog.title}</h4>
+                <p>{prog.description}</p>
+                <div className="official-loreto-card-foot">
+                  <span className="story-tab-badge">{prog.topic}</span>
+                  <a
+                    href={prog.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm"
+                  >
+                    {prog.officialLabel}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* FLOATING CITIZEN ATTENDANCE FORM MODAL (Controlled by Admin Intranet) */}
