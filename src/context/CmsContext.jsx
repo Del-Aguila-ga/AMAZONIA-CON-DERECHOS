@@ -37,38 +37,29 @@ const safeSave = (key, value) => {
 
 export const SENSITIZATION_LINE_GROUPS = [
   {
-    group: 'Salud Física, Mental y Sexual',
+    group: 'Salud y Bienestar',
     items: [
-      'Salud Mental Comunitaria, Duelo y Acompañamiento Psicológico',
-      'Educación Sexual Integral (ESI) y Prevención del Embarazo Adolescente',
-      'Salud Intercultural, Prevención de VIH/ITS y Acceso a TARV',
-      'Lucha contra la Anemia, Desnutrición Crónica y Seguridad Alimentaria',
+      'Salud Integral y Salud Mental',
+      'Educación Sexual Integral (ESI)',
+      'Salud Intercultural y Prevención de VIH / ITS',
+      'Seguridad Alimentaria y Nutrición',
     ],
   },
   {
-    group: 'Protección, Justicia y Derechos Humanos',
+    group: 'Derechos Humanos y Protección',
     items: [
-      'Sensibilización en Derechos Humanos y Ley 30364 (Violencia y Trata)',
-      'Vigilancia y Protección en Residencias Escolares y Albergues Rurales',
-      'Asesoría Legal Gratuita, Identidad (DNI) y Acceso a la Justicia',
-      'Talleres en Lenguas Originarias (Awajún, Wampís, Kukama, Kichwa)',
+      'Derechos Humanos y Prevención de la Violencia',
+      'Protección Infantil y Escolar',
+      'Asesoría Legal y Acceso a la Justicia',
     ],
   },
   {
-    group: 'Pobreza Multidimensional, Educación y Juventud',
+    group: 'Pobreza Multidimensional, Educación y Territorio',
     items: [
-      'Pobreza Multidimensional, Empleabilidad Juvenil y Medios de Vida',
-      'Continuidad Escolar, Brecha Digital Rural y Becas Amazónicas',
-      'Participación Ciudadana Juvenil y Liderazgo Comunitario',
-    ],
-  },
-  {
-    group: 'Servicios Básicos, Agua y Territorio',
-    items: [
-      'Agua Segura, Saneamiento Fluvial y Prevención de Parasitosis',
-      'Vivienda Digna, Gestión de Riesgos ante Inundaciones y Crecientes',
-      'Justicia Ambiental, Derrames, Deforestación y Defensa del Territorio',
-      'Conectividad Fluvial, Electrificación Rural y Acceso a Postas Médicas',
+      'Pobreza Multidimensional y Oportunidades Juveniles',
+      'Educación Intercultural y Continuidad Escolar',
+      'Agua Segura, Saneamiento y Servicios Básicos',
+      'Derechos Ambientales y Defensa del Territorio',
     ],
   },
 ];
@@ -77,14 +68,14 @@ export const ALL_SENSITIZATION_LINES = SENSITIZATION_LINE_GROUPS.flatMap((g) => 
 
 export const PROBLEM_TOPICS = [
   'Violencia Escolar y Protección Infantil',
-  'Salud Mental Comunitaria y Soporte Psicológico',
-  'Educación Sexual Integral (ESI) y Prevención',
+  'Salud Integral y Salud Mental',
+  'Educación Sexual Integral (ESI)',
   'Salud Intercultural y Prevención VIH/TARV',
   'Pobreza Multidimensional y Seguridad Alimentaria',
   'Agua Segura y Saneamiento Fluvial',
   'Asesoría Legal y Línea 100',
   'Educación Bilingüe y Residencias Seguras',
-  'Justicia Ambiental y Defensa Territorial',
+  'Derechos Ambientales y Territorio',
 ];
 
 const INITIAL_COORDINATORS = [

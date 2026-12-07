@@ -248,17 +248,17 @@ export default function YouthRegistry() {
                     onChange={(e) => setSelectedFocusFilter(e.target.value)}
                   >
                     <option value="all">Todas las Líneas de Acción</option>
-                    <option value="Salud Mental">Salud Mental y Soporte Psicológico</option>
+                    <option value="Salud Integral">Salud Integral y Salud Mental</option>
                     <option value="Educación Sexual">Educación Sexual Integral (ESI)</option>
-                    <option value="VIH">Salud y Prevención de VIH / ITS</option>
-                    <option value="Pobreza Multidimensional">Pobreza Multidimensional y Medios de Vida</option>
-                    <option value="Anemia">Anemia y Seguridad Alimentaria</option>
-                    <option value="Derechos Humanos">Derechos Humanos y Ley 30364</option>
-                    <option value="Escolar">Protección Escolar y Albergues</option>
-                    <option value="Agua">Agua Segura y Saneamiento</option>
-                    <option value="Ambiental">Justicia Ambiental y Territorio</option>
-                    <option value="Lenguas">Lenguas Originarias e Interculturalidad</option>
-                    <option value="Legal">Asesoría Legal e Incidencia</option>
+                    <option value="VIH">Salud Intercultural y VIH / ITS</option>
+                    <option value="Alimentaria">Seguridad Alimentaria y Nutrición</option>
+                    <option value="Derechos Humanos">Derechos Humanos y Violencia</option>
+                    <option value="Escolar">Protección Infantil y Escolar</option>
+                    <option value="Legal">Asesoría Legal y Justicia</option>
+                    <option value="Pobreza Multidimensional">Pobreza Multidimensional</option>
+                    <option value="Educación Intercultural">Educación Intercultural</option>
+                    <option value="Agua">Agua Segura y Servicios Básicos</option>
+                    <option value="Ambiental">Derechos Ambientales y Territorio</option>
                   </select>
                 </div>
               </div>
@@ -489,16 +489,17 @@ export default function YouthRegistry() {
                     <label>Otras problemáticas que también atienden (opcional, hasta 4):</label>
                     <div className="extra-lines-pills">
                       {[
-                        'Salud Mental',
+                        'Salud Integral y Salud Mental',
                         'Educación Sexual Integral (ESI)',
+                        'Salud Intercultural y VIH / ITS',
+                        'Seguridad Alimentaria y Nutrición',
+                        'Derechos Humanos y Violencia',
+                        'Protección Infantil y Escolar',
+                        'Asesoría Legal y Justicia',
                         'Pobreza Multidimensional',
-                        'Prevención VIH / TARV',
-                        'Anemia y Nutrición',
-                        'Violencia de Género (Ley 30364)',
-                        'Agua Segura',
-                        'Lenguas Originarias',
-                        'Justicia Ambiental',
-                        'Asesoría Legal',
+                        'Educación Intercultural',
+                        'Agua Segura y Servicios Básicos',
+                        'Derechos Ambientales',
                       ].map((tag) => {
                         const isSelected = formData.extraLines.includes(tag);
                         return (
