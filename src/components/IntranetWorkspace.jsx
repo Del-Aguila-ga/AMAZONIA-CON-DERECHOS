@@ -73,6 +73,7 @@ export default function IntranetWorkspace() {
     siteConfig,
     attendanceFormConfig,
     cmsSession,
+    cloudSyncStatus,
     adminAccounts,
     activeCoordinator,
     exitIntranet,
@@ -338,6 +339,24 @@ export default function IntranetWorkspace() {
           </div>
 
           <div className="intranet-topbar-actions">
+            <span
+              className={`cms-status-pill ${
+                cloudSyncStatus === 'connected'
+                  ? 'aprobado'
+                  : cloudSyncStatus === 'error'
+                  ? 'rechazado'
+                  : 'pendiente'
+              }`}
+              title="Estado de la base de datos centralizada en Supabase"
+            >
+              {cloudSyncStatus === 'connected'
+                ? '☁️ Supabase en vivo'
+                : cloudSyncStatus === 'connecting'
+                ? '🔄 Conectando Supabase...'
+                : cloudSyncStatus === 'error'
+                ? '⚠️ Error Supabase'
+                : '💻 Modo local (falta .env Supabase)'}
+            </span>
             <button type="button" className="btn btn-outline btn-sm" onClick={exitIntranet}>
               ← Volver a la Página Web
             </button>

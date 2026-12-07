@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { INITIAL_YOUTH_ORGS, PROPOSALS_DATA } from '../data/platformData';
+import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 
 const CmsContext = createContext(null);
 
@@ -297,18 +298,242 @@ export function CmsProvider({ children }) {
   const [viewMode, setViewMode] = useState('public');
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
-  // Sync persistence
-  useEffect(() => safeSave(KEYS.orgs, organizations), [organizations]);
-  useEffect(() => safeSave(KEYS.coordinators, coordinators), [coordinators]);
-  useEffect(() => safeSave(KEYS.activities, activities), [activities]);
-  useEffect(() => safeSave(KEYS.signups, activitySignups), [activitySignups]);
-  useEffect(() => safeSave(KEYS.stories, citizenStories), [citizenStories]);
-  useEffect(() => safeSave(KEYS.proposals, proposals), [proposals]);
-  useEffect(() => safeSave(KEYS.siteConfig, siteConfig), [siteConfig]);
-  useEffect(() => safeSave(KEYS.attendanceForm, attendanceFormConfig), [attendanceFormConfig]);
+  // Supabase centralized sync status: 'local' | 'connecting' | 'connected' | 'error'
+  const [cloudSyncStatus, setCloudSyncStatus] = useState(
+    isSupabaseConfigured ? 'connecting' : 'local'
+  );
+  const cloudReadyRef = useRef(false);
+  const isHydratingRef = useRef(false);
+  const lastSentJsonRef = useRef({});
+
+  const pushKeyToCloud = useCallback((remoteKey, data) => {
+    if (!isSupabaseConfigured || !supabase) return;
+    if (!cloudReadyRef.current || isHydratingRef.current) return;
+    let serialized = '';
+    try {
+      serialized = JSON.stringify(data);
+    } catch {
+      return;
+    }
+    if (lastSentJsonRef.current[remoteKey] === serialized) return;
+    lastSentJsonRef.current[remoteKey] = serialized;
+
+    supabase
+      .from('cms_store')
+      .upsert({ key: remoteKey, data }, { onConflict: 'key' })
+      .then(({ error }) => {
+        if (error) {
+          console.error(`Supabase sync error [${remoteKey}]:`, error.message);
+          setCloudSyncStatus('error');
+        } else {
+          setCloudSyncStatus('connected');
+        }
+      });
+  }, []);
+
+  // Hydrate from Supabase on startup & subscribe to Realtime cross-device updates
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return undefined;
+
+    let cancelled = false;
+
+    const applyRemoteKey = (remoteKey, remoteData) => {
+      if (remoteData === undefined || remoteData === null) return;
+      let serialized = '';
+      try {
+        serialized = JSON.stringify(remoteData);
+      } catch {
+        return;
+      }
+      if (lastSentJsonRef.current[remoteKey] === serialized) return;
+      lastSentJsonRef.current[remoteKey] = serialized;
+
+      isHydratingRef.current = true;
+      try {
+        switch (remoteKey) {
+          case 'orgs':
+            if (Array.isArray(remoteData)) setOrganizations(remoteData);
+            break;
+          case 'coordinators':
+            if (Array.isArray(remoteData)) setCoordinators(remoteData);
+            break;
+          case 'activities':
+            if (Array.isArray(remoteData)) {
+              setActivities(remoteData.filter((a) => !DEMO_ACTIVITY_IDS.has(a.id)));
+            }
+            break;
+          case 'signups':
+            if (Array.isArray(remoteData)) {
+              setActivitySignups(
+                remoteData.filter(
+                  (s) => !DEMO_SIGNUP_IDS.has(s.id) && !DEMO_ACTIVITY_IDS.has(s.activityId)
+                )
+              );
+            }
+            break;
+          case 'stories':
+            if (Array.isArray(remoteData)) setCitizenStories(remoteData);
+            break;
+          case 'proposals':
+            if (Array.isArray(remoteData) && remoteData.length > 0) setProposals(remoteData);
+            break;
+          case 'siteConfig':
+            if (typeof remoteData === 'object') {
+              setSiteConfig({
+                ...DEFAULT_SITE_CONFIG,
+                ...remoteData,
+                visibleSections: {
+                  ...DEFAULT_SITE_CONFIG.visibleSections,
+                  ...(remoteData?.visibleSections || {}),
+                },
+              });
+            }
+            break;
+          case 'attendanceForm':
+            if (typeof remoteData === 'object') {
+              setAttendanceFormConfig({
+                ...DEFAULT_ATTENDANCE_FORM_CONFIG,
+                ...remoteData,
+              });
+            }
+            break;
+          case 'adminAccounts':
+            if (Array.isArray(remoteData)) setAdminAccounts(remoteData);
+            break;
+          default:
+            break;
+        }
+      } finally {
+        setTimeout(() => {
+          isHydratingRef.current = false;
+        }, 0);
+      }
+    };
+
+    const hydrate = async () => {
+      setCloudSyncStatus('connecting');
+      const { data: rows, error } = await supabase
+        .from('cms_store')
+        .select('key, data');
+
+      if (cancelled) return;
+      if (error) {
+        console.error('Supabase initial load error:', error.message);
+        setCloudSyncStatus('error');
+        cloudReadyRef.current = false;
+        return;
+      }
+
+      const foundKeys = new Set();
+      (rows || []).forEach((row) => {
+        foundKeys.add(row.key);
+        applyRemoteKey(row.key, row.data);
+      });
+
+      // Seed missing keys into centralized DB on very first connection
+      const initialEntries = [
+        ['orgs', organizations],
+        ['coordinators', coordinators],
+        ['activities', activities],
+        ['signups', activitySignups],
+        ['stories', citizenStories],
+        ['proposals', proposals],
+        ['siteConfig', siteConfig],
+        ['attendanceForm', attendanceFormConfig],
+        ['adminAccounts', adminAccounts],
+      ];
+
+      const toSeed = initialEntries
+        .filter(([k]) => !foundKeys.has(k))
+        .map(([k, val]) => {
+          try {
+            lastSentJsonRef.current[k] = JSON.stringify(val);
+          } catch {
+            // ignore
+          }
+          return { key: k, data: val };
+        });
+
+      if (toSeed.length > 0) {
+        await supabase.from('cms_store').upsert(toSeed, { onConflict: 'key' });
+      }
+
+      if (!cancelled) {
+        cloudReadyRef.current = true;
+        setCloudSyncStatus('connected');
+      }
+    };
+
+    hydrate();
+
+    const channel = supabase
+      .channel('amazonia-cms-store-realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'cms_store' },
+        (payload) => {
+          if (payload?.new?.key) {
+            applyRemoteKey(payload.new.key, payload.new.data);
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      cancelled = true;
+      supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sync persistence (localStorage cache + Supabase centralized DB)
+  useEffect(() => {
+    safeSave(KEYS.orgs, organizations);
+    pushKeyToCloud('orgs', organizations);
+  }, [organizations, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.coordinators, coordinators);
+    pushKeyToCloud('coordinators', coordinators);
+  }, [coordinators, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.activities, activities);
+    pushKeyToCloud('activities', activities);
+  }, [activities, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.signups, activitySignups);
+    pushKeyToCloud('signups', activitySignups);
+  }, [activitySignups, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.stories, citizenStories);
+    pushKeyToCloud('stories', citizenStories);
+  }, [citizenStories, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.proposals, proposals);
+    pushKeyToCloud('proposals', proposals);
+  }, [proposals, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.siteConfig, siteConfig);
+    pushKeyToCloud('siteConfig', siteConfig);
+  }, [siteConfig, pushKeyToCloud]);
+
+  useEffect(() => {
+    safeSave(KEYS.attendanceForm, attendanceFormConfig);
+    pushKeyToCloud('attendanceForm', attendanceFormConfig);
+  }, [attendanceFormConfig, pushKeyToCloud]);
+
   useEffect(() => safeSave(KEYS.session, cmsSession), [cmsSession]);
   useEffect(() => safeSave(KEYS.adminSecret, adminSecret), [adminSecret]);
-  useEffect(() => safeSave(KEYS.adminAccounts, adminAccounts), [adminAccounts]);
+
+  useEffect(() => {
+    safeSave(KEYS.adminAccounts, adminAccounts);
+    pushKeyToCloud('adminAccounts', adminAccounts);
+  }, [adminAccounts, pushKeyToCloud]);
 
   const activeCoordinator = useMemo(
     () => coordinators.find((c) => c.id === cmsSession.coordinatorId) || null,
@@ -807,6 +1032,7 @@ export function CmsProvider({ children }) {
     siteConfig,
     attendanceFormConfig,
     cmsSession,
+    cloudSyncStatus,
     adminAccounts,
     activeCoordinator,
     viewMode,
